@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aarin Husain · Travel, Lifestyle &amp; Hotel Photographer</title>
+<meta name="description" content="Aarin Husain is a travel, lifestyle and hotel photographer and filmmaker based in Jaisalmer, Jaipur and Mumbai, working worldwide.">
+<meta name="theme-color" content="#0E1116">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Aarin Husain · Photographer">
+<meta property="og:description" content="Travel, lifestyle and hotel photography and films. Jaisalmer · Jaipur · Mumbai.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/media/447de8199ec88243e27ad3dc2bd58f28.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E1116'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23F4EEE3'%3EAH%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="/media/447de8199ec88243e27ad3dc2bd58f28.jpg" imagesrcset="/media/447de8199ec88243e27ad3dc2bd58f28.jpg 800w, /media/08aa23b971f4b0a51b6143ceb8eac307.jpg 1440w" imagesizes="100vw" fetchpriority="high">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap">
+<style id="css">
+/* Layout: full-bleed photo bands under a fixed header, text kept to a centred 1280px column; one committed night palette (single dark theme by choice). Review tools are quiet utility panels in the same tokens. */
+:root{
+  --ink:#0E1116; --ink-2:#1A1D22; --ink-3:#232831; --line:#2A2F38;
+  --sand:#E9E1D3; --bone:#F4EEE3; --dust:#CFC6B6; --muted:#A89F91;
+  --ember:#D9A066; --dark-ink:#14171C; --sand-label:#6B5B45; --danger:#E58A7A; --ok:#9CC79A;
+  --display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --body:'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --head:76px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--sand);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--ember)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:1280px;margin:0 auto}
+.eyebrow{margin:0;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ember)}
+.label{font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;color:var(--bone)}
+.todo{color:var(--muted);font-style:italic}
+section[id]{scroll-margin-top:calc(var(--head) + env(safe-area-inset-top,0px))}
+#home{scroll-margin-top:0}
+.view-pad{padding-top:calc(var(--head) + env(safe-area-inset-top,0px))}
+
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);transition:background .35s ease,border-color .35s ease;border-bottom:1px solid transparent}
+.top.solid{background:rgba(14,17,22,.92);border-bottom-color:var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.top-in{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:.04em;line-height:1;color:var(--bone);padding:8px 0}
+.nav{display:flex;flex-wrap:wrap;gap:0 26px;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+.nav a{padding:12px 0;color:var(--bone);position:relative}
+.nav a.on{color:var(--ember)}
+.menu-btn{display:none;align-items:center;gap:10px;min-height:44px;padding:0 4px;border:0;background:transparent;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--bone)}
+.menu-btn svg{width:22px;height:22px}
+.menu{position:fixed;inset:0;z-index:40;background:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:max(24px,env(safe-area-inset-bottom,0px));overflow-y:auto}
+.menu-top{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.menu-links{display:flex;flex-direction:column;padding-block:20px 28px}
+.menu-links a{font-family:var(--display);font-size:clamp(34px,9vw,52px);line-height:1.1;color:var(--bone);padding:8px 0;border-bottom:1px solid rgba(42,47,56,.6)}
+.menu-links a.on{color:var(--ember)}
+.menu-foot{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dust)}
+.menu-foot a{padding:10px 0}
+
+/* hero */
+.hero{position:relative;height:max(560px,min(92vh,980px));height:max(560px,min(92svh,980px));overflow:hidden;background:var(--ink)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,14,.6) 0%,rgba(8,10,14,0) 20%,rgba(8,10,14,0) 45%,rgba(8,10,14,.82) 100%)}
+.hero-text{position:absolute;z-index:2;left:0;right:0;bottom:calc(84px + 3vh)}
+.hero-text .col{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.hero-text h1{font-size:clamp(50px,7.5vw,112px);line-height:.98;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero-text p{margin:16px 0 0;font-size:15px;letter-spacing:.04em;color:var(--bone);max-width:44ch}
+.hero-foot{position:absolute;z-index:2;left:0;right:0;bottom:10px}
+.hero-foot .col{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.caption{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone)}
+.caption span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caption .ar{transition:transform .3s ease}
+.caption:hover .ar{transform:translateX(4px)}
+.dots{display:flex;flex:0 0 auto}
+.dots button{width:40px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.dots span{display:block;width:22px;height:2px;background:rgba(244,238,227,.4);transition:background .3s}
+.dots button[aria-current="true"] span{background:var(--bone)}
+
+/* intro + trio */
+.statement{padding-block:clamp(72px,10vw,140px) clamp(48px,7vw,96px);text-align:center}
+.statement .in{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.statement p.big{margin:0;font-family:var(--display);font-size:clamp(28px,3.4vw,44px);line-height:1.25;color:var(--bone);text-wrap:balance}
+.statement p.big.todo{color:var(--muted)}
+.section{padding-block:0 clamp(80px,10vw,140px)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}
+.trio .it{position:relative;min-width:0}
+.trio img,.trio video{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--ink-2)}
+.tag{position:absolute;left:14px;bottom:14px;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--sand);padding:4px 8px}
+
+/* portfolios marquee */
+.cats-wrap{padding-block:0 clamp(80px,10vw,140px)}
+.cats-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:28px}
+.cats-head h2{font-size:clamp(32px,3.4vw,40px)}
+.cats-tools{display:flex;align-items:center;gap:14px}
+.cats-tools p{margin:0;font-size:14px;color:var(--muted)}
+.arrows{display:flex;gap:8px}
+.arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--bone);display:grid;place-items:center;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
+.arrow:hover{border-color:var(--ember);color:var(--ember)}
+.arrow[aria-pressed="true"]{background:var(--sand);border-color:var(--sand);color:var(--dark-ink)}
+.arrow svg{width:18px;height:18px}
+.marquee{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.marquee.dragging{cursor:grabbing}
+.cats{display:flex;gap:clamp(10px,1.2vw,16px);width:max-content;will-change:transform}
+.cat{position:relative;display:block;flex:0 0 auto;width:clamp(230px,21vw,300px);aspect-ratio:3/5;overflow:hidden;background:var(--ink-2);isolation:isolate;cursor:pointer;border:0;padding:0;color:var(--bone);text-align:left}
+.cat img,.cat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s ease;filter:saturate(.9) brightness(.82);z-index:-2;-webkit-user-drag:none;pointer-events:none}
+.cat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,10,14,0) 35%,rgba(8,10,14,.85) 100%)}
+.cat .in{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;gap:8px}
+.cat .k{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--dust)}
+.cat .n{font-family:var(--display);font-size:clamp(30px,2.6vw,42px);line-height:1;color:var(--bone)}
+.cat .b{font-size:13px;line-height:1.45;color:var(--dust);max-width:24ch}
+.cat .rule{display:block;height:1px;width:28px;background:var(--ember);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.cat:hover img,.cat:hover video,.cat:focus-visible img,.cat:focus-visible video{transform:scale(1.06);filter:saturate(1) brightness(.95)}
+.cat:hover .rule,.cat:focus-visible .rule{width:72px}
+
+/* selected work */
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}
+.head h2{font-size:clamp(32px,3.4vw,40px)}
+.head a{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--dust);font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.chip:hover{color:var(--bone);border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--sand);border-color:var(--sand);color:var(--dark-ink)}
+.chip .c{opacity:.6;margin-left:6px}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:48px 32px}
+.card{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card .ph{position:relative;overflow:hidden;background:var(--ink-2);aspect-ratio:4/5;max-width:100%}
+.card img,.card video{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.card:hover img{transform:scale(1.03)}
+.card .t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.card .t .label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .n{font-family:var(--display);font-size:26px;line-height:1.2;color:var(--bone)}
+.card:hover .n{color:var(--ember)}
+.work.list{display:flex;flex-direction:column;gap:clamp(40px,5vw,64px)}
+.pr{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0;padding-bottom:0}
+.pr .info{display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:4px}
+.pr .info .n{font-family:var(--display);font-size:clamp(28px,3vw,40px);line-height:1.1;color:var(--bone);text-wrap:balance}
+.pr .info .d{margin:0;font-size:14px;color:var(--muted)}
+.pr .go{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);transition:border-color .3s,color .3s}
+.pr .go:hover{border-color:var(--ember);color:var(--ember)}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent;min-width:0;-webkit-overflow-scrolling:touch}
+.strip a{flex:0 0 auto;display:block;height:clamp(240px,28vw,380px);overflow:hidden;background:var(--ink-2);scroll-snap-align:start}
+.strip img,.strip video{height:100%;width:auto;object-fit:cover;transition:transform .8s ease}
+.strip a:hover img{transform:scale(1.03)}
+.empty{margin:0;padding:40px 24px;border:1px dashed var(--line);text-align:center;color:var(--muted)}
+
+/* about + contact + footer */
+.about{padding-block:clamp(80px,10vw,140px)}
+.about .in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(32px,6vw,96px);align-items:center}
+.about .pic{flex:1 1 300px;width:100%;max-width:460px;aspect-ratio:4/5;object-fit:cover;object-position:40% 50%;background:var(--ink-2)}
+.about .txt{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.about h2{font-size:clamp(36px,4vw,56px);line-height:1.1}
+.about p{margin:0;max-width:60ch;color:var(--dust)}
+.about b{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
+.contact{background:var(--sand);color:var(--dark-ink);padding-block:clamp(80px,10vw,140px);text-align:center}
+.contact .eyebrow{color:var(--sand-label)}
+.contact h2{color:var(--dark-ink);font-size:clamp(40px,6vw,88px);line-height:1;margin:16px 0 36px}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--dark-ink);background:transparent;color:var(--dark-ink);cursor:pointer}
+.btn.fill{background:var(--dark-ink);color:var(--bone)}
+.btn:hover{color:var(--sand-label)}
+.btn.fill:hover{color:var(--ember)}
+.mail{display:inline-flex;align-items:stretch;border:1px solid var(--dark-ink);background:var(--dark-ink);min-height:48px;max-width:100%}
+.mail .t{display:flex;align-items:center;padding:0 18px;color:var(--bone);font-size:14px;letter-spacing:.04em;user-select:all;-webkit-user-select:all;min-width:0;overflow-wrap:anywhere}
+.mail .t.todo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--dust)}
+.mail button{border:0;border-left:1px solid #3a3f48;background:transparent;color:var(--ember);padding:0 16px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;min-width:84px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-block:32px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.foot nav{display:flex;gap:20px}
+.foot a{padding:4px 0}
+
+/* project view */
+.p-title{padding-block:clamp(48px,7vw,104px) clamp(36px,5vw,64px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.p-title h1{font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:.02em;text-transform:uppercase}
+.p-title .credit{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(19px,2vw,22px);color:var(--dust)}
+.p-title .note{margin:8px 0 0;max-width:62ch;color:var(--dust)}
+.stack{display:flex;flex-direction:column;gap:clamp(12px,2.4vw,32px)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,32px)}
+.row.tall{grid-template-columns:repeat(3,minmax(0,1fr))}
+.row.one{grid-template-columns:minmax(0,1fr)}
+.row.solo{grid-template-columns:minmax(0,760px);justify-content:center}
+.row.solo-t{grid-template-columns:minmax(0,440px);justify-content:center}
+.row img,.row video{width:100%;object-fit:cover;background:var(--ink-2)}
+.r34{aspect-ratio:3/4}.r45{aspect-ratio:4/5}.r169{aspect-ratio:16/9}.r916{aspect-ratio:9/16}
+.quote{margin:0;padding-block:clamp(40px,7vw,96px);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.quote::before{content:"";display:block;width:40px;height:1px;background:var(--ember)}
+.quote p{margin:0;max-width:22ch;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(28px,4.4vw,60px);line-height:1.12;color:var(--bone);text-wrap:balance}
+.meta{padding-block:clamp(40px,6vw,80px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:14px;color:var(--dust)}
+.meta b{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-block:clamp(32px,5vw,64px)}
+.pn a{display:flex;flex-direction:column;gap:4px;padding:8px 0;min-width:0}
+.pn a:last-child{text-align:right;margin-left:auto}
+.pn .n{font-family:var(--display);font-size:clamp(22px,2.4vw,28px);color:var(--bone)}
+
+/* shared buttons + fields */
+.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--ink-2);color:var(--bone);font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.sbtn:hover{border-color:var(--muted);color:var(--bone)}
+.sbtn.primary{background:var(--ember);border-color:var(--ember);color:var(--dark-ink)}
+.sbtn.primary:hover{background:#E6B27E;color:var(--dark-ink)}
+.sbtn.danger{color:var(--danger);border-color:#5A3530}
+.sbtn:disabled{opacity:.45;cursor:not-allowed}
+.sbtn.sm{min-height:36px;padding:0 12px;font-size:11px;letter-spacing:.1em}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f label{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dust)}
+.f textarea{width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--line);background:var(--ink);color:var(--bone);font:16px/1.4 var(--body);resize:vertical}
+.hint{font-size:12px;color:var(--muted)}
+.status{font-size:14px;color:var(--dust);min-height:1.4em;margin:0}
+.status.err{color:var(--danger)}
+.p-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+
+/* client review */
+.rv{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(20,23,28,.96);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.rv-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.rv-t{font-size:13px;color:var(--dust);min-width:0}
+.rv-t b{color:var(--ember);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin-right:8px}
+.rv-acts{display:flex;gap:8px;flex-wrap:wrap}
+body.reviewing{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.scrimx{position:fixed;inset:0;z-index:49;background:rgba(5,6,8,.6)}
+.sheet{position:fixed;z-index:50;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 32px));max-height:min(86vh,760px);overflow-y:auto;background:var(--ink-2);border:1px solid var(--line);padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:16px}
+.sheet h2{font-size:30px}
+.sheet .sh-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.x{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--bone);cursor:pointer;flex:0 0 auto}
+.x svg{width:16px;height:16px}
+.ctx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--dust)}
+.ctx b{color:var(--bone);font-weight:600}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.notes li{border:1px solid var(--line);padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
+.notes .c{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);overflow-wrap:anywhere}
+.notes .tx{grid-column:1;font-size:14px;color:var(--bone);white-space:pre-wrap;overflow-wrap:anywhere}
+.notes button{grid-row:1/3;grid-column:2}
+.pick-hint{position:fixed;z-index:45;left:50%;transform:translateX(-50%);top:calc(var(--head) + env(safe-area-inset-top,0px) + 12px);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;background:var(--sand);color:var(--dark-ink);font-size:13px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:calc(100vw - 32px)}
+.pick-hint button{min-height:36px;padding:0 12px;border:1px solid var(--dark-ink);background:transparent;color:var(--dark-ink);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+body.picking main img,body.picking main video,body.picking .cat{cursor:crosshair;outline:2px dashed rgba(217,160,102,.85);outline-offset:-3px}
+.toast{position:fixed;z-index:60;left:50%;top:calc(var(--head) + env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);background:var(--sand);color:var(--dark-ink);padding:10px 16px;font-size:14px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:calc(100vw - 32px)}
+
+/* tablet and below: menu instead of inline nav */
+@media (max-width:960px){
+  .nav{display:none}
+  .menu-btn{display:inline-flex}
+}
+/* phones */
+@media (max-width:640px){
+  :root{--head:64px}
+  .mark{font-size:26px}
+  .hero-text{bottom:88px}
+  .hero-text .col{align-items:flex-start;text-align:left}
+  .hero-text p{font-size:14px}
+  .dots button{width:30px}
+  .dots span{width:16px}
+  .trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+  .trio::-webkit-scrollbar{display:none}
+  .trio .it{flex:0 0 74vw;scroll-snap-align:center}
+  .cat{width:62vw}
+  .cats-tools p{display:none}
+  .arrow{width:44px;height:44px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));margin-bottom:24px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto}
+  .caption{font-size:11px;letter-spacing:.12em}
+  .work{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .card{gap:10px}
+  .card .n{font-size:19px;line-height:1.15}
+  .card .t .label{font-size:9.5px;letter-spacing:.16em}
+  .pr{grid-template-columns:minmax(0,1fr);gap:16px}
+  .strip a{height:300px}
+  .row.tall{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row.solo,.row.solo-t{grid-template-columns:minmax(0,1fr)}
+  .quote p{font-size:clamp(26px,7.4vw,34px)}
+  .btns{flex-direction:column;align-items:stretch}
+  .mail{justify-content:space-between}
+  .foot{flex-direction:column;gap:8px}
+  .sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:88vh;border-left:0;border-right:0;border-bottom:0;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+  .rv-t .long{display:none}
+}
+@media (min-width:641px) and (max-width:900px){
+  .work{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide,.card img,.cat img,.cat video,.strip img,.top{transition:none}
+}
+</style>
+</head>
+<body>
+
+<template id="page">
+<header class="top" id="top">
+  <div class="top-in wrap">
+    <a class="mark" href="#home" aria-label="Aarin Husain, home">AH</a>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span>Menu</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-top wrap">
+    <a class="mark" href="#home" aria-label="Aarin Husain, home">AH</a>
+    <button type="button" class="menu-btn" id="menu-close" style="display:inline-flex"><span>Close</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5 5 17" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  </div>
+  <nav class="menu-links wrap" id="menu-links" aria-label="Main"></nav>
+  <div class="menu-foot wrap" id="menu-foot"></div>
+</div>
+
+<main>
+<div id="home-view">
+  <section id="home" class="hero" aria-label="Featured photographs" data-rv="Top photos">
+    <div id="slides"></div>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="hero-text wrap">
+      <div class="col">
+        <h1>Aarin Husain</h1>
+        <p>Travel, lifestyle &amp; hotel photography and films. Jaisalmer · Jaipur · Mumbai. Working worldwide.</p>
+      </div>
+    </div>
+    <div class="hero-foot wrap">
+      <div class="col">
+        <a class="caption" id="caption" href="#desert"><span class="t" id="caption-t">Desert Nights · Jaisalmer</span><span class="ar" aria-hidden="true">→</span></a>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement wrap" data-rv="Intro line">
+    <div class="in">
+      <p class="eyebrow">From the Thar to the Himalaya</p>
+      <p class="big" id="site-statement"></p>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-label="Highlights" data-rv="Photo trio">
+    <div class="col trio" id="trio"></div>
+  </section>
+
+  <section id="portfolios" class="cats-wrap" aria-labelledby="cats-title" data-rv="Portfolios">
+    <div class="wrap"><div class="col">
+      <div class="cats-head"><h2 id="cats-title">Portfolios</h2>
+        <div class="cats-tools"><p>Drag, or pick one to see its projects.</p>
+          <div class="arrows">
+            <button type="button" class="arrow" id="mq-prev" aria-label="Move portfolios to the right" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button type="button" class="arrow" id="mq-next" aria-label="Move portfolios to the left" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="marquee" id="marquee"><div class="cats" id="cats-track"></div></div>
+  </section>
+
+  <section id="work" class="section wrap" data-rv="Selected work">
+    <div class="col">
+      <div class="head"><h2>Selected work</h2><a href="#portfolios">Browse portfolios</a></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+      <div class="work" id="work-grid"></div>
+    </div>
+  </section>
+
+  <section id="about" class="about wrap" data-rv="About">
+    <div class="in">
+      <img class="pic" sizes="(max-width:640px) 100vw, 460px" srcset="/media/23c24698da9f9315ef7124fd14dbd1ec.jpg 800w, /media/295a95943db278b01df35181211c9acb.jpg 1080w" src="/media/23c24698da9f9315ef7124fd14dbd1ec.jpg" alt="Aarin Husain with a backpack, looking out over snowy mountains" loading="lazy" decoding="async">
+      <div class="txt">
+        <p class="eyebrow">About</p>
+        <h2>Jaisalmer, Jaipur &amp; Mumbai.</h2>
+        <p id="site-bio"></p>
+        <p id="site-featured-row"><b>Featured in</b> · <span id="site-featured"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact wrap" data-rv="Contact">
+    <p class="eyebrow">Have a project in mind?</p>
+    <h2>Let’s work together.</h2>
+    <div class="btns" id="contact-btns"></div>
+  </section>
+</div>
+
+<div id="project-view" class="view-pad" hidden>
+  <div class="wrap"><div class="col">
+    <section class="p-title" data-rv="Project title">
+      <a class="eyebrow" id="p-cat" href="#work" style="padding:8px 0"></a>
+      <h1 id="p-title"></h1>
+      <p class="credit" id="p-credit"></p>
+      <p class="note" id="p-note"></p>
+    </section>
+    <div class="stack" id="p-rows"></div>
+    <div class="meta">
+      <span><b>Shoot location</b> · <span id="p-loc"></span></span>
+      <span><b>Year</b> · <span id="p-year"></span></span>
+    </div>
+    <nav class="pn" aria-label="More projects">
+      <a id="p-prev" href="#work"><span class="label">Previous</span><span class="n"></span></a>
+      <a id="p-next" href="#work"><span class="label">Next</span><span class="n"></span></a>
+    </nav>
+  </div></div>
+  <section class="contact wrap">
+    <p class="eyebrow">Aarin Husain · travel, lifestyle &amp; hotel photographer and filmmaker</p>
+    <h2>Have a project in mind?</h2>
+    <div class="btns"><a class="btn fill" href="#contact">Let’s work together</a></div>
+  </section>
+</div>
+
+</main>
+
+<footer class="foot wrap">
+  <span>© 2026 Aarin Husain</span>
+  <span>Jaisalmer · Jaipur · Mumbai · Working worldwide</span>
+  <nav aria-label="Footer"><a href="https://www.instagram.com/akclixx" target="_blank" rel="noopener" id="foot-ig">Instagram</a></nav>
+</footer>
+
+<div class="rv" id="rv" hidden>
+  <div class="rv-in wrap">
+    <span class="rv-t"><b>Review</b><span id="rv-count">No notes yet</span><span class="long"> · Add a note on anything you would like changed.</span></span>
+    <span class="rv-acts">
+      <button type="button" class="sbtn sm primary" id="rv-add">Add a note</button>
+      <button type="button" class="sbtn sm" id="rv-send">Send notes</button>
+      <button type="button" class="sbtn sm" id="rv-exit" aria-label="Hide the review bar">Hide</button>
+    </span>
+  </div>
+</div>
+<div class="pick-hint" id="rv-pick-hint" hidden><span>Tap the photo you mean</span><button type="button" id="rv-pick-cancel">Cancel</button></div>
+<div class="scrimx" id="rv-scrim" hidden></div>
+<div class="sheet" id="rv-sheet" role="dialog" aria-modal="true" aria-labelledby="rv-h" hidden>
+  <div class="sh-head"><h2 id="rv-h">Add a note</h2><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+  <div class="ctx"><span>About: <b id="rv-ctx"></b></span><button type="button" class="sbtn sm" id="rv-pick">Point at a photo</button></div>
+  <div class="f"><label for="rv-text">What would you like changed?</label><textarea id="rv-text" maxlength="1000" placeholder="e.g. Swap this photo for the one from the sunset shoot."></textarea></div>
+  <p class="status" id="rv-err" role="alert"></p>
+  <div class="p-actions"><button type="button" class="sbtn" data-close>Cancel</button><button type="button" class="sbtn primary" id="rv-save">Save note</button></div>
+  <ol class="notes" id="rv-list"></ol>
+</div>
+<div class="sheet" id="rv-out" role="dialog" aria-modal="true" aria-labelledby="rv-out-h" hidden>
+  <div class="sh-head"><h2 id="rv-out-h">Send your notes</h2><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+  <p class="hint" style="margin:0;font-size:14px">Your notes are saved on this device until you clear them. Send them on WhatsApp, or copy and paste them anywhere.</p>
+  <div class="f"><label for="rv-all">Your notes</label><textarea id="rv-all" readonly style="min-height:200px"></textarea></div>
+  <p class="status" id="rv-out-msg" role="status"></p>
+  <div class="p-actions">
+    <button type="button" class="sbtn danger" id="rv-clear">Clear all</button>
+    <button type="button" class="sbtn" id="rv-copy">Copy notes</button>
+    <a class="sbtn primary" id="rv-wa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+</template>
+
+<script type="application/json" id="data">{"projects":[{"id":"nepal","title":"Nepal","kind":"Travel","place":"Nepal","credit":"[Personal project, or commissioned by client]","note":"","lines":["Some places don’t ask to be photographed. They ask you to slow down.","Wind, stone and prayer flags: the whole alphabet of the mountains.","Every lane here leads somewhere older."],"loc":"[Mustang region, Nepal — confirm]","year":"","cover":"3112b29ad12e80b49ab8dfeed6400120","media":[{"id":"419a5747f9b0a2ec0b3881077be749f5","t":"v","o":"t","alt":"Clouds through an aeroplane window on the flight in"},{"id":"cb13a64ac89cf2d2a4606e0fcb5c04f9","t":"i","o":"t","alt":"Snow peak breaking through dark cloud"},{"id":"451ad6b97c53c651a08469ee93388a95","t":"i","o":"t","alt":"Snow-capped peak above a pine-covered ridge"},{"id":"05e02a0a94540510c58ecfdd0fcb301f","t":"i","o":"t","alt":"A mountain airstrip under a wide blue sky"},{"id":"2bbaf1e530f6931d9f6db423b4d456a9","t":"i","o":"t","alt":"A jeep crossing a stony riverbed below eroded cliffs"},{"id":"b9790cd65d8dc48634c906ad198d324b","t":"i","o":"t","alt":"Black and white view of a stone village beneath bare mountains"},{"id":"330a5981c3fb58213240799af53cd105","t":"i","o":"t","alt":"Black and white canyon walls carved by wind and water"},{"id":"b39d9abb7253966cb3b2cfd8a348c4a1","t":"i","o":"t","alt":"A golden stupa and prayer flags against the sky"},{"id":"06e055ad739fb832fc970f319c074ae0","t":"i","o":"t","alt":"Prayer flags over a chorten on a dry hillside"},{"id":"2b97f63fae9940b7745eb984f6181b12","t":"i","o":"t","alt":"Prayer flags strung above a whitewashed village street"},{"id":"3112b29ad12e80b49ab8dfeed6400120","t":"i","o":"t","alt":"A small child walking down a sunlit stone lane"},{"id":"4952a69592566714565a3687711e26fa","t":"i","o":"t","alt":"A narrow whitewashed lane with wooden windows"},{"id":"e7547d5b7ab36f43c4ad730009d6f64c","t":"i","o":"t","alt":"Stone steps climbing between painted village houses"},{"id":"ce9a88741e19d619eef4cee42e1d88c7","t":"i","o":"t","alt":"Village children posing for the camera"},{"id":"ab8bad22eb97c985ccca83c9f07151bb","t":"i","o":"t","alt":"A traveller looking over a village and the valley beyond"}]},{"id":"hotel-diaries","title":"Hotel Diaries","kind":"Hotels","place":"Rajasthan","credit":"[Personal stays, or commissioned by the hotels — confirm]","note":"","lines":["Raffles Udaipur · Fairmont Jaipur","Suryagarh, Jaisalmer","Moustache Escapes"],"loc":"Udaipur · Jaipur · Jaisalmer","year":"","cover":"0e3c1ce48d36f3bc72cd40c2faa13df5","media":[{"id":"9118e5e75443285004c68865f5163815","t":"v","o":"t","alt":"A twin suite with canopied beds at Raffles Udaipur"},{"id":"d8cf4ef01f98083d567a828be01802b2","t":"i","o":"t","alt":"A sunlit lounge with tall windows at Raffles Udaipur"},{"id":"715a37893e03fa83577cdae1d443842b","t":"i","o":"t","alt":"The sandstone façade of Fairmont Jaipur at sunset"},{"id":"0e3c1ce48d36f3bc72cd40c2faa13df5","t":"i","o":"t","alt":"Suryagarh’s golden sandstone courtyard lit at night"},{"id":"6de7ad66dc0c4e238b10f8e40cdf9456","t":"v","o":"t","alt":"A plunge pool on a sandstone terrace at Suryagarh"},{"id":"c90e6dd381c13bebc61d9507993241bb","t":"i","o":"t","alt":"A lantern-lit dinner setting on the Thar desert sand"},{"id":"67970707d14a2ed0620037e47438fc5d","t":"i","o":"t","alt":"An infinity pool looking out over a lake and old city"}]},{"id":"heritage-stay","title":"[Hotel name]","kind":"Hotels","place":"Rajasthan","credit":"[Commissioned by hotel name, or personal stay]","note":"","lines":["Good hotels are built. Great ones are lit.","Every room has an hour it was made for."],"loc":"[Hotel, city], Rajasthan","year":"","cover":"28a6d2b473fb83baa1623989be819815","media":[{"id":"28a6d2b473fb83baa1623989be819815","t":"i","o":"t","alt":"A stone garden path lit at dusk"},{"id":"e17c14b254b0f09a262e3af185070351","t":"i","o":"t","alt":"A thatched courtyard lounge glowing at twilight"},{"id":"cf4ed155b0635791c38c2d2522ad5d48","t":"i","o":"t","alt":"A candle and rose petals in a lamplit library"},{"id":"ed4b7dda5b5b8d96637db64aa68f36ff","t":"i","o":"t","alt":"A library room with a brass fire bowl and carpets"},{"id":"b4a02e7ae2f4c71d9354c215aeecafe2","t":"i","o":"t","alt":"A guest in a red painted room with arched windows"},{"id":"3ef1db49d72b3d2bf1f93a79a43a307b","t":"i","o":"t","alt":"A sandstone gateway with a doorman beyond"}]},{"id":"ladakh","title":"Living Traditions of Ladakh","kind":"Travel","place":"Ladakh","credit":"[Personal project, or commissioned by client]","note":"","lines":["Travel dispels illusion.","Up here, the wind carries every prayer a little further.","Some roads don’t end. They just grow quieter."],"loc":"Leh, Ladakh","year":"","cover":"6a3f910f8637d8802886b968b49a22fa","media":[{"id":"8edd753fa93dd8e9bcdc1b8cc609156c","t":"v","o":"l","alt":"Silhouette overlooking snow-streaked Himalayan mountains"},{"id":"20cdf63e6b9bcd40874fa4ef955a0477","t":"i","o":"p","alt":"Prayer flags fluttering over a Leh street"},{"id":"6a3f910f8637d8802886b968b49a22fa","t":"i","o":"p","alt":"Narrow lane in Leh old town"},{"id":"a7e191028b00fba0916b886f9af11b3e","t":"i","o":"p","alt":"Prayer wheel at a small shop lit orange at night"}]},{"id":"spiti","title":"Spiti Valley","kind":"Travel","place":"Himachal","credit":"[Personal project, or commissioned by client]","note":"","lines":["Travel dispels illusion. Spiti dispels the rest.","The higher you climb, the less you need.","Above four thousand metres, even silence has a sound."],"loc":"Spiti Valley, Himachal Pradesh","year":"","cover":"2fc494fba06f71b1fe61ae3233bbb720","media":[{"id":"bcc6d7ffed91c07ba13000e0b0753479","t":"v","o":"l","alt":"A lone figure walking past a hut under a stormy Himalayan sky"},{"id":"2fc494fba06f71b1fe61ae3233bbb720","t":"i","o":"p","alt":"Spiti Valley collage: monastery, young monk and portraits"},{"id":"55afdc8c74151990b43a275c18e0c940","t":"i","o":"p","alt":"Eroded rock spires against a dark sky"}]},{"id":"palace","title":"Palaces of Rajasthan","kind":"Rajasthan","place":"","credit":"[Personal project, or commissioned by client]","note":"","loc":"[Palace, city], Rajasthan","year":"","cover":"09a032b31a1c84b089236ea0efa3c430","media":[{"id":"69222d274b4125b870b7c678f7d38ab4","t":"i","o":"p","alt":"Ornate palace archway with a red carpet and lanterns"},{"id":"09a032b31a1c84b089236ea0efa3c430","t":"i","o":"p","alt":"Palace hotel courtyard at night with a decorated elephant"},{"id":"99e28d684c0bc2fe5d8fb92a9a7b08fd","t":"i","o":"p","alt":"Groom in a white sherwani during a fire ceremony in the palace courtyard"}]},{"id":"udaipur","title":"City Focus: Udaipur","kind":"Editorial","place":"Udaipur","credit":"Published in Cultured Traveller","note":"","loc":"Udaipur, Rajasthan","year":"","cover":"3923b10fa44e9e9982b946021ecb2c38","media":[{"id":"3923b10fa44e9e9982b946021ecb2c38","t":"i","o":"p","alt":"Magazine spread: Udaipur seen through a palace window"},{"id":"0ee53afd9425a128bae8f5184a2614c8","t":"i","o":"p","alt":"Magazine spread: portraits and the city palace square"},{"id":"d9e7718de58a5f0ceb0d1190900a5c2d","t":"i","o":"p","alt":"The Cultured Traveller Udaipur issue held in hand"}]},{"id":"desert","title":"Desert Nights","kind":"Night skies","place":"Jaisalmer","credit":"[Personal project]","note":"","loc":"Jaisalmer, Rajasthan","year":"","cover":"08aa23b971f4b0a51b6143ceb8eac307","media":[{"id":"08aa23b971f4b0a51b6143ceb8eac307","t":"i","o":"p","alt":"Black and white light painting under the Milky Way in the dunes"},{"id":"f099fdd31f70df6d3ba3a032132418e0","t":"i","o":"p","alt":"The Milky Way core in a star-filled sky"},{"id":"d955113105b1795c8f48315723fe7548","t":"v","o":"p","alt":"Behind the scenes of a desert night shoot"},{"id":"923d3d31781bfe71c8f7b737b72698c7","t":"i","o":"p","alt":"Black and white portrait on the dunes at night"}]},{"id":"chinatown","title":"Life in Chinatown","kind":"Travel","place":"Thailand","credit":"[Personal project]","note":"","loc":"Yaowarat, Bangkok","year":"","cover":"b86b1ce4f8716a52e7031b1a8387f424","media":[{"id":"b86b1ce4f8716a52e7031b1a8387f424","t":"i","o":"p","alt":"Fruit vendor at a busy Bangkok market stall"}]}],"lib":{"08aa23b971f4b0a51b6143ceb8eac307":{"s":"447de8199ec88243e27ad3dc2bd58f28","sw":800,"fw":1440},"f099fdd31f70df6d3ba3a032132418e0":{"s":"7d75fe53393139a5ce5cf5df5c1d11e8","sw":800,"fw":1440},"923d3d31781bfe71c8f7b737b72698c7":{"s":"4cf81c691cccf8d9f0ea69c122f73eaa","sw":800,"fw":1440},"3923b10fa44e9e9982b946021ecb2c38":{"s":"5a3f4365d735645e86304450e69b62d2","sw":800,"fw":1440},"0ee53afd9425a128bae8f5184a2614c8":{"s":"2e67f07863530fbe48d172c431e1e69b","sw":800,"fw":1440},"d9e7718de58a5f0ceb0d1190900a5c2d":{"s":"37a0e03c2a1d4616ea98ecf9062e0724","sw":800,"fw":1440},"295a95943db278b01df35181211c9acb":{"s":"23c24698da9f9315ef7124fd14dbd1ec","sw":800,"fw":1080},"09a032b31a1c84b089236ea0efa3c430":{"s":"11a4b1eb4a9f2eb3507981b827ddb500","sw":800,"fw":1440},"99e28d684c0bc2fe5d8fb92a9a7b08fd":{"s":"80ec4962d97ea743a2ccb0e7e5c11d92","sw":800,"fw":1440},"69222d274b4125b870b7c678f7d38ab4":{"s":"3389c3611e977bf0614abc5199a6e213","sw":800,"fw":1440},"b86b1ce4f8716a52e7031b1a8387f424":{"s":"4fc4d1e04f51c149a1efc6e0e3c9ec89","sw":800,"fw":1800},"55afdc8c74151990b43a275c18e0c940":{"s":"aee95c85454fbafc3ffa32a26259a5ea","sw":800,"fw":1800},"a7e191028b00fba0916b886f9af11b3e":{"s":"6c3919c8895ffe5d862db10dfadd359c","sw":800,"fw":1800},"2fc494fba06f71b1fe61ae3233bbb720":{"s":"9a043b4bdcf71a7f1b0b101acba80df2","sw":800,"fw":1800},"20cdf63e6b9bcd40874fa4ef955a0477":{"s":"e3f3b1b407f058eedad2a16f871dedbd","sw":800,"fw":1800},"6a3f910f8637d8802886b968b49a22fa":{"s":"58256144b9c5c01c4f5f2ef9960e3458","sw":800,"fw":1800},"d955113105b1795c8f48315723fe7548":{"p":"7ff3e04853e8554f857e30531f0f3902"},"bcc6d7ffed91c07ba13000e0b0753479":{"p":"a5219254c9325455dfa6cf775b6b4587"},"451ad6b97c53c651a08469ee93388a95":{"s":"71fd5f1f449418bde990c1c12479eda1","sw":800,"fw":1179},"cb13a64ac89cf2d2a4606e0fcb5c04f9":{"s":"32193008c73af11738c452cfa21af1ac","sw":800,"fw":1179},"b9790cd65d8dc48634c906ad198d324b":{"s":"5b61a0036f9559e047284b30e13a7e33","sw":800,"fw":1179},"2bbaf1e530f6931d9f6db423b4d456a9":{"s":"e44a0e512b6e8dba9138cd2c6aa35eac","sw":800,"fw":1179},"ce9a88741e19d619eef4cee42e1d88c7":{"s":"ba8a6686ab7a92a47ac9ad530d070b99","sw":800,"fw":1179},"05e02a0a94540510c58ecfdd0fcb301f":{"s":"141049d2f8d96704800b1400198d6fcd","sw":800,"fw":1179},"b39d9abb7253966cb3b2cfd8a348c4a1":{"s":"9443a44a07d039f06fa253f5867f4aba","sw":800,"fw":1179},"06e055ad739fb832fc970f319c074ae0":{"s":"3ff57e81a3069f405e7fadecad3143b3","sw":800,"fw":1179},"3112b29ad12e80b49ab8dfeed6400120":{"s":"b9561ba303df99a970b4e9dc93cfbae9","sw":800,"fw":1179},"330a5981c3fb58213240799af53cd105":{"s":"7cac582289fe7739163e392022f2e73b","sw":800,"fw":1179},"e7547d5b7ab36f43c4ad730009d6f64c":{"s":"e47210f94dafb14217ef08fb1b947894","sw":800,"fw":1179},"4952a69592566714565a3687711e26fa":{"s":"f8765e37a8dc5bf0258209dacc3ff0e1","sw":800,"fw":1179},"ab8bad22eb97c985ccca83c9f07151bb":{"s":"15351ea4f0e3072836e1c5fab5e512be","sw":800,"fw":1179},"2b97f63fae9940b7745eb984f6181b12":{"s":"ccf347ee9d5681f4107a7fcc244e61ab","sw":800,"fw":1179},"419a5747f9b0a2ec0b3881077be749f5":{"p":"f35d507afebfe878d691c9af83758411"},"cf4ed155b0635791c38c2d2522ad5d48":{"s":"fde2d003e0e7456a7ec028dc50ee44ab","sw":800,"fw":1179},"ed4b7dda5b5b8d96637db64aa68f36ff":{"s":"725f078dd34635f2ab2ae1c5292c3939","sw":800,"fw":1179},"e17c14b254b0f09a262e3af185070351":{"s":"5ff338fc340aeb12d8ec7b85778a69c4","sw":800,"fw":1179},"28a6d2b473fb83baa1623989be819815":{"s":"cdeafbce48f861c4c3c1716637437405","sw":800,"fw":1179},"b4a02e7ae2f4c71d9354c215aeecafe2":{"s":"154edcc79a2182be0da981f2c0c550d8","sw":800,"fw":1179},"715a37893e03fa83577cdae1d443842b":{"s":"6565f2f2e32a74a79b24a1317e626026","sw":800,"fw":1179},"c90e6dd381c13bebc61d9507993241bb":{"s":"3004859b23c1ee0ee4c086200bf8d86c","sw":800,"fw":1179},"0e3c1ce48d36f3bc72cd40c2faa13df5":{"s":"7286847bd13503fbcc1b91452e54aec6","sw":800,"fw":1179},"d8cf4ef01f98083d567a828be01802b2":{"s":"9dfdfd48d9d6b698738e37a89807df5c","sw":750,"fw":750},"67970707d14a2ed0620037e47438fc5d":{"s":"9236cc03a2af5ad0c0357039dc12969b","sw":800,"fw":1179},"3ef1db49d72b3d2bf1f93a79a43a307b":{"s":"6fadd3767b5575a9274b1d54760dfc71","sw":800,"fw":1179},"8edd753fa93dd8e9bcdc1b8cc609156c":{"p":"856553e5237033f6eb1816d9cde2b1d3"},"9118e5e75443285004c68865f5163815":{"p":"9dab39311efa51235a033f6bc6bd42df"},"6de7ad66dc0c4e238b10f8e40cdf9456":{"p":"8d7c45bb30058d4549468b8650398a4e"}},"site":{"featured":"Cultured Traveller, City Focus: Udaipur","instagram":"akclixx"}}</script>
+
+<script id="boot">
+(function(){
+  'use strict';
+  var tpl=document.getElementById('page');
+  var STATE=JSON.parse(document.getElementById('data').textContent);
+  if(!STATE.site)STATE.site={};
+  if(!STATE.lib)STATE.lib={};
+  tpl.parentNode.insertBefore(tpl.content.cloneNode(true),tpl);
+
+  function $(id){return document.getElementById(id);}
+  var VID={};Object.keys(STATE.lib).forEach(function(k){if(STATE.lib[k].p)VID[k]=1;});STATE.projects.forEach(function(p){p.media.forEach(function(m){if(m.t==='v')VID[m.id]=1;});});
+  function blob(id){return '/media/'+id+(VID[id]?'.mp4':'.jpg');}
+  function el(tag,props,kids){var e=document.createElement(tag);if(props){for(var k in props){if(props[k]==null)continue;if(k==='text')e.textContent=props[k];else if(k==='cls')e.className=props[k];else e.setAttribute(k,props[k]);}}(kids||[]).forEach(function(c){if(c)e.appendChild(c);});return e;}
+  function ss(fn){try{return fn();}catch(e){return null;}}
+  function lsGet(k){return ss(function(){return localStorage.getItem(k);});}
+  function lsSet(k,v){ss(function(){if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);});}
+  var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var phoneMQ=window.matchMedia?matchMedia('(max-width: 640px)'):null;
+  function isPhone(){return !!(phoneMQ&&phoneMQ.matches);}
+  function findIdx(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return i;return -1;}
+  function plural(n,w){return n+' '+w+(n===1?'':'s');}
+  var toastTimer=null;
+  function toast(msg){var t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true;},2600);}
+
+  /* ---------- media ---------- */
+  function info(m){var L=STATE.lib[m.id]||{};return {s:m.s||L.s||'',sw:m.sw||L.sw||0,fw:m.fw||L.fw||0,p:m.p||L.p||''};}
+  function imgEl(m,o){
+    o=o||{};var x=info(m),a={cls:o.cls,alt:m.alt||'',decoding:'async'};
+    if(x.s&&o.thumb){a.loading=o.eager?null:'lazy';a.src=blob(x.s);}
+    else if(x.s&&x.sw&&x.fw&&x.fw>x.sw){a.sizes=o.sizes||'100vw';a.srcset=blob(x.s)+' '+x.sw+'w, '+blob(m.id)+' '+x.fw+'w';a.loading=o.eager?null:'lazy';a.src=blob(x.s);}
+    else{a.loading=o.eager?null:'lazy';a.src=blob(m.id);}
+    if(o.eager)a.fetchpriority='high';
+    var i=el('img',a);if(o.pos)i.style.objectPosition=o.pos;return i;
+  }
+  var VIO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;if(!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+      else if(!v.paused)v.pause();
+    });
+  },{rootMargin:'200px 0px'}):null;
+  function vidEl(m,o){
+    o=o||{};var x=info(m),v=document.createElement('video');
+    if(o.cls)v.className=o.cls;
+    v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('loop','');v.setAttribute('preload','none');
+    if(x.p)v.setAttribute('poster',blob(x.p));
+    if(o.hidden)v.setAttribute('aria-hidden','true');else v.setAttribute('aria-label',m.alt||'Video');
+    if(reduce&&!o.hidden)v.setAttribute('controls','');
+    v.dataset.src=blob(m.id);
+    if(VIO)VIO.observe(v);else v.src=v.dataset.src;
+    return v;
+  }
+  function mediaEl(m,o){return m.t==='v'?vidEl(m,o):imgEl(m,o);}
+  function clear(node){node.querySelectorAll('video').forEach(function(v){if(VIO)VIO.unobserve(v);try{v.pause();}catch(_){}});node.textContent='';}
+  function coverOf(p){var m=null;p.media.forEach(function(x){if(x.id===p.cover)m=x;});if(!m)p.media.forEach(function(x){if(!m&&x.t==='i')m=x;});return m||p.media[0]||null;}
+
+  /* ---------- categories ---------- */
+  var RJ=/rajasthan|jaipur|jaisalmer|udaipur|jodhpur|thar|pushkar|bikaner/i;
+  function hasVideo(p){return p.media.some(function(m){return m.t==='v';});}
+  var CATS=[
+    {key:'travel',name:'Travel',blurb:'Ladakh, Spiti, Nepal and beyond',img:'20cdf63e6b9bcd40874fa4ef955a0477',pos:'50% 40%',nav:1,tile:1,kinds:['Travel']},
+    {key:'rajasthan',name:'Rajasthan',blurb:'Palaces, deserts and home',img:'69222d274b4125b870b7c678f7d38ab4',nav:1,tile:1,kinds:['Rajasthan'],extra:function(p){return RJ.test((p.place||'')+' '+(p.loc||''));}},
+    {key:'hotels',name:'Hotels',blurb:'Stays, spaces and hospitality',img:'0e3c1ce48d36f3bc72cd40c2faa13df5',nav:1,tile:1,kinds:['Hotels']},
+    {key:'lifestyle',name:'Lifestyle',blurb:'People, portraits and weddings',img:'99e28d684c0bc2fe5d8fb92a9a7b08fd',nav:1,tile:1,kinds:['Lifestyle','Weddings']},
+    {key:'night-skies',name:'Night skies',blurb:'The Thar after dark',img:'f099fdd31f70df6d3ba3a032132418e0',tile:1,kinds:['Night skies']},
+    {key:'films',name:'Films',blurb:'Short travel and hotel films',vid:'8edd753fa93dd8e9bcdc1b8cc609156c',nav:1,tile:1,kinds:['Films'],extra:hasVideo},
+    {key:'editorial',name:'Editorial',kinds:['Editorial']}
+  ];
+  var CAT={};CATS.forEach(function(c){CAT[c.key]=c;});
+  function inCat(p,c){return c.kinds.indexOf(p.kind)>-1||(c.extra?c.extra(p):false);}
+  function countCat(c){var n=0;STATE.projects.forEach(function(p){if(inCat(p,c))n++;});return n;}
+  function catForKind(k){for(var i=0;i<CATS.length;i++)if(CATS[i].kinds.indexOf(k)>-1)return CATS[i];return null;}
+  function label(p){return p.kind+(p.place?' · '+p.place:'');}
+  var FILTER='';
+
+  /* ---------- nav + menu ---------- */
+  var IS_EDITOR=false;
+  function navItems(){var a=[['work','Work']];CATS.forEach(function(c){if(c.nav&&countCat(c))a.push([c.key,c.name]);});a.push(['about','About'],['contact','Contact']);return a;}
+  function renderNav(){
+    var items=navItems(),nav=$('nav'),ml=$('menu-links');nav.textContent='';ml.textContent='';
+    items.forEach(function(it){
+      var on=(FILTER&&FILTER===it[0])?'on':null;
+      nav.appendChild(el('a',{href:'#'+it[0],cls:on,text:it[1]}));
+      ml.appendChild(el('a',{href:'#'+it[0],cls:on,text:it[1]}));
+    });
+    var mf=$('menu-foot');mf.textContent='';
+    mf.appendChild(el('a',{href:igUrl(),target:'_blank',rel:'noopener',text:'Instagram'}));
+    if(STATE.site.email)mf.appendChild(el('span',{text:STATE.site.email,style:'padding:10px 0;text-transform:none;letter-spacing:.04em'}));
+    if(IS_EDITOR)mf.appendChild(el('a',{href:'#studio',text:'Studio'}));
+  }
+  var menuOpen=false,lastFocus=null;
+  function openMenu(){menuOpen=true;lastFocus=document.activeElement;$('menu').hidden=false;$('menu-btn').setAttribute('aria-expanded','true');document.body.classList.add('locked');var f=$('menu-links').querySelector('a');if(f)f.focus();}
+  function closeMenu(){if(!menuOpen)return;menuOpen=false;$('menu').hidden=true;$('menu-btn').setAttribute('aria-expanded','false');if(!sheetOpen)document.body.classList.remove('locked');if(lastFocus&&lastFocus.focus)ss(function(){lastFocus.focus({preventScroll:true});});}
+  $('menu-btn').addEventListener('click',openMenu);
+  $('menu-close').addEventListener('click',closeMenu);
+
+  /* ---------- header state ---------- */
+  var head=$('top'),CUR='home',headTick=false;
+  function updateHead(){headTick=false;head.classList.toggle('solid',CUR!=='home'||window.scrollY>40);}
+  window.addEventListener('scroll',function(){if(!headTick){headTick=true;requestAnimationFrame(updateHead);}},{passive:true});
+
+  /* ---------- site details ---------- */
+  function igUrl(){var h=(STATE.site.instagram||'akclixx').replace(/^@/,'').trim()||'akclixx';return 'https://www.instagram.com/'+encodeURIComponent(h);}
+  function copyText(text,fallbackEl){
+    var done=function(){toast('Copied');};
+    var fb=function(){if(fallbackEl){var r=document.createRange();r.selectNodeContents(fallbackEl);var s=getSelection();s.removeAllRanges();s.addRange(r);if(fallbackEl.select)fallbackEl.select();}toast('Selected. Press copy on your keyboard or phone.');};
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb);}else fb();}catch(e){fb();}
+  }
+  function renderSite(){
+    var s=STATE.site;
+    var st=$('site-statement');st.textContent=s.statement||'[One-line statement in Aarin’s voice: what he shoots and why.]';st.classList.toggle('todo',!s.statement);
+    var bio=$('site-bio');bio.textContent=s.bio||'[2–3 sentences of bio: how he started, what draws him to the desert sky, the mountains and people, and the hotel and lifestyle work he takes on.]';bio.classList.toggle('todo',!s.bio);
+    $('site-featured').textContent=s.featured||'Cultured Traveller, City Focus: Udaipur';
+    var box=$('contact-btns');box.textContent='';
+    var mt=el('span',{cls:'t'+(s.email?'':' todo'),text:s.email||'[email address]'});
+    var mail=el('div',{cls:'mail'},[mt]);
+    if(s.email){var cb=el('button',{type:'button',text:'Copy','aria-label':'Copy email address'});cb.addEventListener('click',function(){copyText(s.email,mt);});mail.appendChild(cb);}
+    box.appendChild(mail);
+    var wa=(s.whatsapp||'').replace(/[^0-9]/g,'');
+    if(wa.length>=8)box.appendChild(el('a',{cls:'btn fill',href:'https://wa.me/'+wa,target:'_blank',rel:'noopener',text:'WhatsApp'}));
+    box.appendChild(el('a',{cls:'btn',href:igUrl(),target:'_blank',rel:'noopener',text:'Instagram @'+((s.instagram||'akclixx').replace(/^@/,''))}));
+    $('foot-ig').setAttribute('href',igUrl());
+  }
+
+  /* ---------- hero ---------- */
+  var HERO=[
+    {id:'08aa23b971f4b0a51b6143ceb8eac307',pos:'50% 62%',cap:'Desert Nights · Jaisalmer',to:'desert',alt:'Black and white light painting under the Milky Way in the desert'},
+    {id:'69222d274b4125b870b7c678f7d38ab4',pos:'50% 55%',cap:'Palaces of Rajasthan',to:'palace',alt:'Ornate palace archway with a red carpet and lanterns'},
+    {id:'b86b1ce4f8716a52e7031b1a8387f424',pos:'50% 58%',cap:'Life in Chinatown · Bangkok',to:'chinatown',alt:'Fruit vendor at a busy Bangkok market stall'},
+    {id:'20cdf63e6b9bcd40874fa4ef955a0477',pos:'50% 40%',cap:'Living Traditions of Ladakh',to:'ladakh',alt:'Prayer flags strung across a Himalayan street'},
+    {id:'f099fdd31f70df6d3ba3a032132418e0',pos:'50% 50%',cap:'Night skies · Jaisalmer',to:'desert',alt:'The Milky Way core in a star-filled sky'}
+  ];
+  (function(){
+    var box=$('slides'),dotsEl=$('dots'),cap=$('caption'),capT=$('caption-t'),i=0,timer=null,slides=[];
+    HERO.forEach(function(h,n){
+      var d=el('div',{cls:'slide'+(n===0?' on':'')});
+      if(n===0)d.appendChild(imgEl(h,{eager:true,pos:h.pos,sizes:'100vw'}));
+      d._h=h;box.appendChild(d);slides.push(d);
+      var b=el('button',{type:'button','aria-label':'Show photo '+(n+1)+' of '+HERO.length},[el('span')]);
+      b.addEventListener('click',function(){show(n);restart();});dotsEl.appendChild(b);
+    });
+    function ensure(n){var d=slides[n];if(d&&!d.firstChild){var im=imgEl(d._h,{pos:d._h.pos,sizes:'100vw'});im.removeAttribute('loading');d.appendChild(im);}}
+    var dots=[].slice.call(dotsEl.children);
+    function show(n,init){i=n;ensure(n);if(!init)ensure((n+1)%slides.length);slides.forEach(function(s,k){s.classList.toggle('on',k===n);});dots.forEach(function(d,k){d.setAttribute('aria-current',k===n?'true':'false');});var h=HERO[n];capT.textContent=h.cap;cap.setAttribute('href','#'+(findIdx(STATE.projects,h.to)>-1?h.to:'work'));}
+    function restart(){if(timer)clearInterval(timer);if(!reduce)timer=setInterval(function(){if(CUR==='home'&&!document.hidden)show((i+1)%slides.length);},5500);}
+    show(0,true);restart();
+    window.addEventListener('load',function(){setTimeout(function(){ensure(1);},600);});
+  })();
+
+  /* ---------- trio ---------- */
+  (function(){
+    var T=[{id:'923d3d31781bfe71c8f7b737b72698c7',t:'i',alt:'Black and white portrait of a woman sitting on sand dunes at night'},
+           {id:'d955113105b1795c8f48315723fe7548',t:'v',alt:'Behind the scenes of a desert night shoot',tag:'Behind the scenes'},
+           {id:'99e28d684c0bc2fe5d8fb92a9a7b08fd',t:'i',alt:'Groom in a white sherwani during a fire ceremony in a palace courtyard'}];
+    var box=$('trio');
+    T.forEach(function(m){var it=el('div',{cls:'it'},[mediaEl(m,{sizes:'(max-width:640px) 74vw, 420px'})]);if(m.tag)it.appendChild(el('span',{cls:'tag',text:m.tag}));box.appendChild(it);});
+  })();
+
+  /* ---------- selected work ---------- */
+  function renderChips(){
+    var box=$('chips');box.textContent='';
+    var cats=CATS.filter(function(c){return countCat(c)>0;});
+    if(!cats.length){box.hidden=true;return;}
+    box.hidden=false;
+    [{key:'',name:'All',n:STATE.projects.length}].concat(cats.map(function(c){return {key:c.key,name:c.name,n:countCat(c)};})).forEach(function(c){
+      var b=el('button',{type:'button',cls:'chip','aria-pressed':String(FILTER===c.key)},[document.createTextNode(c.name),el('span',{cls:'c',text:String(c.n)})]);
+      b.addEventListener('click',function(){setFilter(c.key);ss(function(){history.replaceState(null,'','#'+(c.key||'work'));});});
+      box.appendChild(b);
+    });
+  }
+  function countText(p,onlyVid){var i=0,v=0;p.media.forEach(function(m){if(m.t==='v')v++;else i++;});var a=[];if(i&&!onlyVid)a.push(plural(i,'photo'));if(v)a.push(plural(v,'film'));return a.join(' · ');}
+  function renderFiltered(g,list){
+    g.classList.add('list');
+    var onlyVid=FILTER==='films';
+    list.forEach(function(p){
+      var strip=el('div',{cls:'strip'});
+      p.media.forEach(function(m){
+        if(onlyVid&&m.t!=='v')return;
+        var n=mediaEl(m,{thumb:true});n.style.aspectRatio=m.o==='l'?'16/9':(m.o==='t'?'9/16':'3/4');
+        strip.appendChild(el('a',{href:'#'+p.id,'aria-label':'Open '+p.title},[n]));
+      });
+      var info=el('div',{cls:'info'},[el('span',{cls:'label',text:label(p)}),el('span',{cls:'n',text:p.title}),el('p',{cls:'d',text:[p.loc,countText(p,onlyVid)].filter(Boolean).join(' · ')}),el('a',{cls:'go',href:'#'+p.id,text:'View project →'})]);
+      g.appendChild(el('article',{cls:'pr'},[info,strip]));
+    });
+  }
+  function renderGrid(){
+    var g=$('work-grid');clear(g);g.classList.remove('list');
+    var c=FILTER?CAT[FILTER]:null;
+    var list=STATE.projects.filter(function(p){return !c||inCat(p,c);});
+    if(c&&list.length){renderFiltered(g,list);return;}
+    STATE.projects.forEach(function(p){
+      var cv=coverOf(p),ph=el('div',{cls:'ph'});
+      if(cv){if(cv.t==='v')ph.appendChild(vidEl(cv,{hidden:true}));else ph.appendChild(imgEl(cv,{sizes:'(max-width:640px) 50vw, 420px'}));}
+      g.appendChild(el('a',{cls:'card',href:'#'+p.id},[ph,el('span',{cls:'t'},[el('span',{cls:'label',text:label(p)}),el('span',{cls:'n',text:p.title})])]));
+    });
+    if(!STATE.projects.length)g.appendChild(el('p',{cls:'empty',text:'New work is on its way.'}));
+  }
+  function setFilter(k){FILTER=CAT[k]?k:'';renderChips();renderGrid();renderNav();}
+
+  /* ---------- portfolio marquee ---------- */
+  var MQ=(function(){
+    var mq=$('marquee'),track=$('cats-track'),n=0,setW=0,offset=0,dir=1,speed=36,nudge=0,last=0,hover=false,focusIn=false,drag=null,dragged=false,visible=false,running=false;
+    function tile(c,clone){
+      var cnt=countCat(c);
+      var media=c.vid?vidEl({id:c.vid,t:'v'},{hidden:true}):imgEl({id:c.img,alt:''},{thumb:true,pos:c.pos});
+      var b=el('button',{type:'button',cls:'cat','data-key':c.key,'aria-label':clone?null:(c.name+', '+plural(cnt,'project'))},[media,el('span',{cls:'in'},[el('span',{cls:'k',text:plural(cnt,'project')}),el('span',{cls:'n',text:c.name}),el('span',{cls:'rule'}),el('span',{cls:'b',text:c.blurb})])]);
+      if(clone){b.setAttribute('aria-hidden','true');b.setAttribute('tabindex','-1');}
+      return b;
+    }
+    function build(){
+      clear(track);var cats=CATS.filter(function(c){return c.tile&&countCat(c)>0;});n=cats.length;
+      cats.forEach(function(c){track.appendChild(tile(c,false));});
+      cats.forEach(function(c){track.appendChild(tile(c,true));});
+      track._cats=cats;setW=0;fill();
+    }
+    function measure(){if(!n)return;var a=track.children[0],b=track.children[n];if(a&&b)setW=b.offsetLeft-a.offsetLeft;}
+    function fill(){
+      measure();if(setW<=0)return;
+      var need=Math.ceil((mq.clientWidth||window.innerWidth)/setW)+2,have=track.children.length/n;
+      for(var k=have;k<need;k++)track._cats.forEach(function(c){track.appendChild(tile(c,true));});
+    }
+    function norm(){if(setW>0){while(offset<=-setW)offset+=setW;while(offset>0)offset-=setW;}}
+    function paint(){track.style.transform='translate3d('+offset.toFixed(2)+'px,0,0)';}
+    function tick(t){
+      if(!visible||document.hidden||CUR!=='home'){running=false;last=0;return;}
+      var dt=last?Math.min((t-last)/1000,0.05):0;last=t;
+      if(setW<=0)fill();
+      if(!drag){
+        if(!reduce&&!hover&&!focusIn)offset-=dir*speed*dt;
+        if(nudge){var d=Math.abs(nudge)<0.5?nudge:nudge*Math.min(1,dt*7);offset-=d;nudge-=d;}
+        norm();paint();
+      }
+      requestAnimationFrame(tick);
+    }
+    function start(){if(running||!visible)return;running=true;last=0;requestAnimationFrame(tick);}
+    function setDir(d){dir=d;$('mq-next').setAttribute('aria-pressed',String(d===1));$('mq-prev').setAttribute('aria-pressed',String(d===-1));}
+    function step(){var a=track.children[0];return a?a.offsetWidth+12:280;}
+    $('mq-next').addEventListener('click',function(){setDir(1);nudge+=step();start();});
+    $('mq-prev').addEventListener('click',function(){setDir(-1);nudge-=step();start();});
+    mq.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true;});
+    mq.addEventListener('pointerleave',function(){hover=false;});
+    mq.addEventListener('focusin',function(){focusIn=true;});
+    mq.addEventListener('focusout',function(){focusIn=false;});
+    mq.addEventListener('pointerdown',function(e){if(e.button!==0||document.body.classList.contains('picking'))return;drag={x:e.clientX,o:offset,id:e.pointerId,lx:e.clientX,lt:performance.now(),v:0};dragged=false;});
+    mq.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      var dx=e.clientX-drag.x;
+      if(!dragged&&Math.abs(dx)>6){dragged=true;mq.classList.add('dragging');try{mq.setPointerCapture(drag.id);}catch(_){}}
+      if(dragged){var now=performance.now();drag.v=(e.clientX-drag.lx)/Math.max(1,now-drag.lt);drag.lx=e.clientX;drag.lt=now;offset=drag.o+dx;nudge=0;norm();paint();}
+    });
+    function end(){if(!drag)return;if(dragged){if(Math.abs(drag.v)>0.05)setDir(drag.v<0?1:-1);nudge=-drag.v*220;start();}drag=null;mq.classList.remove('dragging');setTimeout(function(){dragged=false;},0);}
+    mq.addEventListener('pointerup',end);mq.addEventListener('pointercancel',end);
+    mq.addEventListener('click',function(e){
+      if(dragged){e.preventDefault();e.stopPropagation();return;}
+      if(document.body.classList.contains('picking'))return;
+      var b=e.target.closest('.cat');if(b)go('#'+b.getAttribute('data-key'));
+    });
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)start();}).observe(mq);else{visible=true;start();}
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)start();});
+    var rz=null;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){fill();norm();paint();},150);});
+    return {build:build,refresh:function(){fill();start();}};
+  })();
+
+  /* ---------- project page ---------- */
+  function rowsOf(media,perTall){
+    var rows=[],buf=null,tall=[];
+    function flushTall(){if(tall.length){rows.push(tall);tall=[];}}
+    media.forEach(function(m){
+      if(m.o==='t'){if(buf){rows.push([buf]);buf=null;}tall.push(m);if(tall.length===perTall)flushTall();return;}
+      flushTall();
+      if(m.o==='l'){if(buf){rows.push([buf]);buf=null;}rows.push([m]);}
+      else if(buf){rows.push([buf,m]);buf=null;}
+      else buf=m;
+    });
+    flushTall();if(buf)rows.push([buf]);
+    return rows;
+  }
+  var SHOWN=null;
+  function renderProject(id){
+    var list=STATE.projects,n=findIdx(list,id),p=list[n];SHOWN=id;
+    var c=catForKind(p.kind);
+    $('p-cat').textContent=label(p);$('p-cat').setAttribute('href','#'+(c&&countCat(c)?c.key:'work'));
+    $('p-title').textContent=p.title;
+    $('p-credit').textContent=p.credit||'';$('p-credit').hidden=!p.credit;
+    $('p-note').textContent=p.note||'';$('p-note').hidden=!p.note;
+    $('p-loc').textContent=p.loc||'—';$('p-year').textContent=p.year||'—';
+    var box=$('p-rows');clear(box);
+    var lines=(p.lines||[]).filter(function(x){return x&&x.trim();}),li=0;
+    function quote(t){return el('blockquote',{cls:'quote'},[el('p',{text:t})]);}
+    if(lines.length)box.appendChild(quote(lines[li++]));
+    var phone=isPhone(),perTall=phone?2:3,k=0;
+    rowsOf(p.media,perTall).forEach(function(r){
+      var t=r[0].o==='t',l=r[0].o==='l',solo=r.length===1&&!l,cls='row';
+      if(l)cls+=' one';else if(t)cls+=(solo?' solo-t':' tall');else if(solo)cls+=' solo';
+      var row=el('div',{cls:cls});
+      r.forEach(function(m){
+        var rc=l?'r169':t?'r916':(solo?'r45':'r34');
+        var sizes=l?'(max-width:1280px) 100vw, 1280px':t?(solo?'(max-width:640px) 100vw, 440px':'(max-width:640px) 50vw, 420px'):(solo?'(max-width:640px) 100vw, 760px':'(max-width:640px) 50vw, 620px');
+        var node=mediaEl(m,{cls:rc,sizes:sizes});node.dataset.n=String(++k);row.appendChild(node);
+      });
+      box.appendChild(row);
+      if(li<lines.length)box.appendChild(quote(lines[li++]));
+    });
+    while(li<lines.length)box.appendChild(quote(lines[li++]));
+    if(!p.media.length)box.appendChild(el('p',{cls:'empty',text:'Photos for this project are coming soon.'}));
+    var pv=list[(n+list.length-1)%list.length],nx=list[(n+1)%list.length];
+    var a=$('p-prev'),b=$('p-next');
+    a.href='#'+pv.id;a.querySelector('.n').textContent=pv.title;
+    b.href='#'+nx.id;b.querySelector('.n').textContent=nx.title;
+    a.hidden=b.hidden=list.length<2;
+  }
+  if(phoneMQ){var onBp=function(){if(CUR==='project'&&SHOWN)renderProject(SHOWN);};if(phoneMQ.addEventListener)phoneMQ.addEventListener('change',onBp);else if(phoneMQ.addListener)phoneMQ.addListener(onBp);}
+
+  /* ---------- routing ---------- */
+  var views={home:$('home-view'),project:$('project-view')};
+  var homeY=0;
+  function showView(name){
+    if(CUR==='home'&&name!=='home')homeY=window.scrollY;
+    for(var k in views)views[k].hidden=(k!==name);
+    CUR=name;updateHead();
+  }
+  function jump(y){try{window.scrollTo({top:y,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,y);}}
+  function toSection(id,instant){var t=$(id);if(!t)return;requestAnimationFrame(function(){if(instant||reduce)jump(t.getBoundingClientRect().top+window.scrollY-(id==='home'?0:head.offsetHeight));else t.scrollIntoView({behavior:'smooth'});});}
+  function route(){
+    var h=(location.hash||'').slice(1);
+    ss(function(){h=decodeURIComponent(h);});
+    closeMenu();
+    if(h==='review'){startReview();h='';}
+    var was=CUR;
+    if(findIdx(STATE.projects,h)>-1){renderProject(h);showView('project');document.title=STATE.projects[findIdx(STATE.projects,h)].title+' · Aarin Husain';jump(0);return;}
+    showView('home');document.title='Aarin Husain';
+    if(CAT[h]){if(FILTER!==h)setFilter(h);toSection('work',was!=='home');}
+    else if(['work','portfolios','about','contact'].indexOf(h)>-1)toSection(h,was!=='home');
+    else if(h==='home'){if(was!=='home')jump(0);else window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}
+    else if(was!=='home')jump(homeY);
+    MQ.refresh();
+  }
+  function go(hash){if(location.hash===hash)route();else location.hash=hash;}
+  window.addEventListener('hashchange',route);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var h=a.getAttribute('href');
+    if(h===location.hash||(h==='#home'&&location.hash==='')){e.preventDefault();route();}
+    else if(menuOpen)closeMenu();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(document.body.classList.contains('picking'))stopPick();
+    else if(sheetOpen)closeSheet();
+    else if(menuOpen)closeMenu();
+  });
+
+  /* ---------- client review ---------- */
+  var NOTES_KEY='ah-review-notes',REV_KEY='ah-review';
+  var reviewOn=lsGet(REV_KEY)==='1',notes=ss(function(){return JSON.parse(lsGet(NOTES_KEY)||'[]');})||[];
+  var sheetOpen=null,sheetFocus=null,pendingCtx='';
+  function saveNotes(){lsSet(NOTES_KEY,JSON.stringify(notes));}
+  function startReview(){reviewOn=true;lsSet(REV_KEY,'1');applyReview();}
+  function applyReview(){$('rv').hidden=!reviewOn;document.body.classList.toggle('reviewing',reviewOn);$('rv-count').textContent=notes.length?plural(notes.length,'note')+' saved':'No notes yet';$('rv-send').disabled=!notes.length;}
+  function sectionNow(){
+    if(CUR==='project')return 'Project · '+$('p-title').textContent;
+    var line=window.innerHeight*0.4,best='Home';
+    views.home.querySelectorAll('[data-rv]').forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=line&&r.bottom>line)best=s.getAttribute('data-rv');});
+    return best;
+  }
+  function openSheet(id){
+    sheetFocus=document.activeElement;sheetOpen=id;$('rv-scrim').hidden=false;$(id).hidden=false;document.body.classList.add('locked');
+    var f=$(id).querySelector('textarea:not([readonly]),a.primary,button.primary');if(f)setTimeout(function(){f.focus({preventScroll:true});},30);
+  }
+  function closeSheet(){if(!sheetOpen)return;$(sheetOpen).hidden=true;$('rv-scrim').hidden=true;sheetOpen=null;if(!menuOpen)document.body.classList.remove('locked');if(sheetFocus&&sheetFocus.focus)ss(function(){sheetFocus.focus({preventScroll:true});});}
+  function renderNotes(){
+    var ol=$('rv-list');ol.textContent='';
+    notes.forEach(function(n,i){
+      var rm=el('button',{type:'button',cls:'sbtn sm danger',text:'Remove','aria-label':'Remove note '+(i+1)});
+      rm.addEventListener('click',function(){notes.splice(i,1);saveNotes();renderNotes();applyReview();});
+      ol.appendChild(el('li',{},[el('span',{cls:'c',text:(i+1)+'. '+n.ctx}),rm,el('span',{cls:'tx',text:n.text})]));
+    });
+  }
+  function openAdd(ctx){pendingCtx=ctx||sectionNow();$('rv-ctx').textContent=pendingCtx;$('rv-err').textContent='';renderNotes();openSheet('rv-sheet');}
+  $('rv-add').addEventListener('click',function(){openAdd();});
+  $('rv-save').addEventListener('click',function(){
+    var t=$('rv-text').value.trim();
+    if(!t){$('rv-err').textContent='Write what you would like changed.';$('rv-text').focus();return;}
+    notes.push({ctx:pendingCtx,text:t});saveNotes();$('rv-text').value='';renderNotes();applyReview();
+    closeSheet();toast('Note saved');
+  });
+  function compile(){return 'Notes on the Aarin Husain website preview\n\n'+notes.map(function(n,i){return (i+1)+'. '+n.ctx+'\n'+n.text;}).join('\n\n');}
+  $('rv-send').addEventListener('click',function(){
+    if(!notes.length)return;var txt=compile();$('rv-all').value=txt;$('rv-wa').setAttribute('href','https://wa.me/?text='+encodeURIComponent(txt));$('rv-out-msg').textContent='';
+    var c=$('rv-clear');c.textContent='Clear all';c._armed=false;openSheet('rv-out');
+  });
+  $('rv-copy').addEventListener('click',function(){copyText($('rv-all').value,$('rv-all'));});
+  $('rv-clear').addEventListener('click',function(){
+    var c=$('rv-clear');
+    if(!c._armed){c._armed=true;c.textContent='Tap again to clear';return;}
+    notes=[];saveNotes();applyReview();closeSheet();toast('Notes cleared');
+  });
+  $('rv-exit').addEventListener('click',function(){reviewOn=false;lsSet(REV_KEY,null);applyReview();toast('Review bar hidden. Open the review link to bring it back.');});
+  $('rv-scrim').addEventListener('click',closeSheet);
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeSheet);});
+  function startPick(){closeSheet();document.body.classList.add('picking');$('rv-pick-hint').hidden=false;}
+  function stopPick(){document.body.classList.remove('picking');$('rv-pick-hint').hidden=true;}
+  $('rv-pick').addEventListener('click',startPick);
+  $('rv-pick-cancel').addEventListener('click',function(){stopPick();openAdd(pendingCtx);});
+  document.addEventListener('click',function(e){
+    if(!document.body.classList.contains('picking'))return;
+    if(e.target.closest('#rv-pick-hint'))return;
+    e.preventDefault();e.stopPropagation();
+    var ok=function(n){return n&&n.matches&&n.matches('main img, main video, .cat')&&(!n.closest('.slide')||n.closest('.slide.on'));};
+    var t=e.target.closest('main img, main video, .cat');
+    if(!ok(t)){t=null;var st=document.elementsFromPoint?document.elementsFromPoint(e.clientX,e.clientY):[];for(var q=0;q<st.length;q++){var c=st[q].closest&&st[q].closest('main img, main video, .cat');if(ok(c)){t=c;break;}}}
+    if(!t){var box=e.target.closest('.card, .pr, .trio .it, .strip a');var mm=box&&box.querySelector('img, video');if(ok(mm))t=mm;}
+    if(!t){toast('Tap a photo or video');return;}
+    var ctx;
+    if(t.classList.contains('cat'))ctx='Portfolio tile · '+t.querySelector('.n').textContent;
+    else{
+      var alt=t.getAttribute('alt')||t.getAttribute('aria-label')||'photo';
+      if(CUR==='project')ctx='Project · '+$('p-title').textContent+' · '+(t.tagName==='VIDEO'?'film ':'photo ')+(t.dataset.n||'')+' ('+alt+')';
+      else{var sec=t.closest('[data-rv]');ctx=(sec?sec.getAttribute('data-rv'):'Home')+' · '+alt;}
+    }
+    stopPick();openAdd(ctx);
+  },true);
+  applyReview();
+
+  /* ---------- start ---------- */
+  renderSite();renderNav();renderChips();renderGrid();MQ.build();
+  route();updateHead();
+})();
+</script>
+
+</body>
+</html>
