@@ -6,7 +6,7 @@ const DAY = 86400000;
 
 export function setup() {
   const pw = process.env.STUDIO_PASSWORD || '';
-  return { password: pw.length >= 8, storage: !!process.env.BLOB_READ_WRITE_TOKEN };
+  return { password: pw.length >= 8, storage: !!process.env.GITHUB_TOKEN };
 }
 function key() {
   // Changing STUDIO_PASSWORD signs everyone out.
@@ -76,3 +76,30 @@ export async function body(req) {
   try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return null; }
 }
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// GitHub: the website's own repository is where Studio saves photos and content.
+export const REPO = process.env.GITHUB_REPO || 'heet-pandya/aarin-husain-site';
+export const BRANCH = process.env.GITHUB_BRANCH || 'main';
+export async function gh(path, opt = {}) {
+  const r = await fetch('https://api.github.com/repos/' + REPO + path, {
+    ...opt,
+    headers: {
+      'Authorization': 'Bearer ' + process.env.GITHUB_TOKEN,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'aarin-husain-studio',
+      ...(opt.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(opt.headers || {})
+    }
+  });
+  const text = await r.text();
+  let j = null; try { j = text ? JSON.parse(text) : null; } catch { j = null; }
+  if (!r.ok) { const e = new Error((j && j.message) || ('GitHub ' + r.status)); e.status = r.status; throw e; }
+  return j;
+}
+export async function raw(req, max) {
+  if (Buffer.isBuffer(req.body)) return req.body.length > max ? null : req.body;
+  const chunks = []; let n = 0;
+  for await (const c of req) { n += c.length; if (n > max) return null; chunks.push(c); }
+  return Buffer.concat(chunks);
+}
