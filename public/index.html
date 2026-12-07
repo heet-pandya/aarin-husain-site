@@ -42,7 +42,7 @@
   --ink:#F6F3EE; --ink-2:#ECE7DF; --ink-3:#E1DBD1; --sand:#2B2926; --bone:#141311; --dust:#4D4D4D; --ember:#8A5A2B; --dark-ink:#141311; --sand-label:#77716A; --danger:#A3392B;
   --display:'Fraunces', Georgia, 'Times New Roman', serif;
   --body:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --head:72px; --side:30px;
+  --head:120px; --side:30px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -61,18 +61,18 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-wrap:balance;margin:0;c
 .todo{color:var(--muted);font-style:italic}
 .view-pad{padding-top:calc(var(--head) + env(safe-area-inset-top,0px))}
 
-/* header: monogram left, menu centred */
+/* header: monogram left, menu centred; the bar sits clear of the top edge */
 .top{position:absolute;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px)}
-.top-in{height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.top-in{height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:24px}
 .mark{justify-self:start;font-family:var(--display);font-size:26px;font-weight:400;letter-spacing:.02em;line-height:1;padding:8px 0;color:var(--white)}
-.nav{display:flex;gap:0 18px;font-size:12px;font-weight:300;letter-spacing:.19em;text-transform:uppercase}
+.nav{display:flex;gap:0 20px;font-size:12px;font-weight:200;letter-spacing:.12em;text-transform:uppercase}
 .nav a{padding:12px 0;color:var(--white);border-bottom:1px solid transparent}
 .nav a.on{border-bottom-color:currentColor}
 .menu-btn{justify-self:end;display:none;align-items:center;gap:10px;min-height:44px;padding:0 4px;border:0;background:transparent;cursor:pointer;font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--white)}
 .menu-btn svg{width:22px;height:22px}
 .top.solid .mark,.top.solid .nav a,.top.solid .menu-btn{color:var(--text-2)}
 .top.solid .mark{color:var(--heading)}
-.mark{padding:0;display:block}.mark .ahm{display:block;height:60px;width:auto;overflow:visible}
+.mark{padding:0;display:block}.mark .ahm{display:block;height:64px;width:auto;overflow:visible}
 .top.solid .nav a:hover{color:var(--heading)}
 .top:not(.solid) .nav a:hover{color:var(--white);opacity:.75}
 .menu{position:fixed;inset:0;z-index:40;background:var(--paper);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:max(24px,env(safe-area-inset-bottom,0px));overflow-y:auto}
@@ -86,14 +86,14 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-wrap:balance;margin:0;c
 
 /* home: one screen */
 .hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#111}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .45s cubic-bezier(.22,.61,.36,1)}
 .slide.on{opacity:1}
 .slide img{width:100%;height:100%;object-fit:cover}
 .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,.08) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18) 100%)}
-.hero-text{position:absolute;z-index:2;left:0;right:0;top:calc(var(--head) + env(safe-area-inset-top,0px) + 9vh)}
+.hero-text{position:absolute;z-index:2;left:0;right:0;top:calc(var(--head) + env(safe-area-inset-top,0px) + 44px)}
 .hero-text .col{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
-.hero-text h1{font-size:38px;line-height:1.15;letter-spacing:.05em;color:var(--white);font-weight:300}
-.hero-text p{margin:10px 0 0;font-size:13px;font-weight:300;letter-spacing:.08em;line-height:1.7;color:var(--white);text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hero-text h1{font-family:var(--display);font-size:38px;line-height:1.5;letter-spacing:.05em;color:var(--white);font-weight:400;font-optical-sizing:auto}
+.hero-text p{margin:12px 0 0;font-size:13px;font-weight:300;letter-spacing:.08em;line-height:1.5;color:rgba(255,255,255,.85);text-shadow:0 1px 14px rgba(0,0,0,.35)}
 
 /* photo walls (Overview) */
 .wall{display:flex;flex-direction:column;gap:clamp(40px,6vw,90px);padding-block:clamp(8px,2vw,24px) clamp(60px,8vw,110px)}
@@ -233,16 +233,19 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-wrap:balance;margin:0;c
 .copy{border:1px solid var(--line);background:transparent;color:var(--text-2);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;margin-left:12px;cursor:pointer}
 .copy:hover{border-color:var(--heading);color:var(--heading)}
 
-/* footer: one line, on every page */
-.foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 28px;padding-block:44px calc(44px + env(safe-area-inset-bottom,0px));font-size:11px;font-weight:300;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);text-align:center}
-.foot nav{display:flex;align-items:center;gap:22px}
-.nw{white-space:nowrap}
-.flag{display:inline-block;width:1.4em;height:.93em;margin:0 .4em;vertical-align:-.1em;border-radius:1px;box-shadow:0 0 0 .5px rgba(0,0,0,.22)}
-.foot a{padding:6px 0}
+/* footer: details left, contact and monogram centred, Instagram right */
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:22px 24px;padding-block:32px calc(34px + env(safe-area-inset-bottom,0px));font-size:12px;font-weight:300;letter-spacing:.19em;text-transform:uppercase;color:#878787}
+.foot a{color:#878787;transition:color .2s ease}
 .foot a:hover{color:var(--heading)}
-.foot .ig{display:inline-grid;place-items:center;width:32px;height:32px}
-.foot .ig svg{width:18px;height:18px}
-.foot .credit{flex-basis:100%;margin:6px 0 0;font-size:9px;font-weight:300;letter-spacing:.14em;text-transform:none;color:var(--text-2);opacity:.42;display:none}
+.f-about{grid-column:1;grid-row:1;margin:0;max-width:310px;line-height:1.6}
+.f-contact{grid-column:2;grid-row:1;justify-self:center;padding:6px 0}
+.f-end{grid-column:3;grid-row:1;justify-self:end}
+.foot .ig{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px}
+.foot .ig svg{width:22px;height:22px}
+.f-mark{grid-column:2;grid-row:2;justify-self:center;display:block;color:#878787}
+.f-mark .ahm{height:40px;width:auto;display:block}
+.nw{white-space:nowrap}
+.foot .credit{grid-column:1/-1;grid-row:3;justify-self:center;margin:4px 0 0;font-size:9px;font-weight:300;letter-spacing:.14em;text-transform:none;color:var(--text-2);opacity:.42;display:none}
 body.on-home .foot .credit{display:block}
 
 /* reveals, card-to-project, light painting */
@@ -307,16 +310,18 @@ body.picking main img,body.picking main video,body.picking .cat{cursor:crosshair
 body.picking main img,body.picking main video{cursor:crosshair;outline:2px dashed rgba(138,90,43,.9);outline-offset:-3px}
 
 @media (max-width:1000px){
+  :root{--head:100px}
   .nav{display:none}
   .menu-btn{display:inline-flex}
+  .mark .ahm{height:56px}
   .top-in{grid-template-columns:1fr auto}
   .grid,.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  :root{--head:62px;--side:16px}
+  :root{--head:84px;--side:16px}
   .mark{font-size:22px}
-  .mark .ahm{height:46px}
-  .hero-text{top:calc(var(--head) + env(safe-area-inset-top,0px) + 6vh)}
+  .mark .ahm{height:48px}
+  .hero-text{top:calc(var(--head) + env(safe-area-inset-top,0px) + 28px)}
   .hero-text h1{font-size:30px}
   .hero-text p{font-size:12px;letter-spacing:.07em}
   .grid{gap:28px 12px}
@@ -333,7 +338,10 @@ body.picking main img,body.picking main video{cursor:crosshair;outline:2px dashe
   .contact .pic{max-width:420px}
   .lb-stage{grid-template-columns:minmax(0,1fr)}
   .lb-stage .lb-nav{display:none}
-  .foot{font-size:10px;letter-spacing:.1em;padding-inline:16px}
+  .foot{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:18px;font-size:11px;letter-spacing:.16em}
+  .f-about,.f-contact,.f-end,.f-mark,.foot .credit{grid-column:1;justify-self:center}
+  .f-about{grid-row:1;max-width:300px}.f-contact{grid-row:2}.f-end{grid-row:3}.f-mark{grid-row:4}.foot .credit{grid-row:5}
+  .foot .ig{margin-right:0}
   .s-item{grid-template-columns:56px minmax(0,1fr)}
   .s-act{grid-column:1/-1;justify-content:flex-start}
   .sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:88vh;border-left:0;border-right:0;border-bottom:0;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
@@ -372,7 +380,7 @@ body.picking main img,body.picking main video{cursor:crosshair;outline:2px dashe
     <div class="hero-text wrap">
       <div class="col">
         <h1>Aarin Husain</h1>
-        <p>Travel &amp; Lifestyle Photography. <span class="nw">India<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Indian flag"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="15" cy="10" r=".7" fill="#000080"/></svg>Based.</span> Working Worldwide.</p>
+        <p>Travel &amp; Lifestyle Photography. India Based.<br>Working Worldwide.</p>
       </div>
     </div>
   </section>
@@ -429,8 +437,10 @@ body.picking main img,body.picking main video{cursor:crosshair;outline:2px dashe
 
 <div class="ixf" id="ixf" aria-hidden="true"><img alt="" id="ixfi"></div>
 <footer class="foot wrap" id="foot">
-  <span>Aarin Husain — Travel &amp; Lifestyle Photography. <span class="nw">India<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Indian flag"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="15" cy="10" r=".7" fill="#000080"/></svg>Based.</span> Working Worldwide. ©2026</span>
-  <nav aria-label="Footer"><a href="#contact">Contact</a><a class="ig" href="https://www.instagram.com/akclixx" target="_blank" rel="noopener" id="foot-ig" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a></nav>
+  <p class="f-about">Aarin Husain — Travel &amp; Lifestyle Photography. India Based. Working Worldwide. ©2026</p>
+  <a class="f-contact" href="#contact">Contact</a>
+  <div class="f-end"><a class="ig" href="https://www.instagram.com/akclixx" target="_blank" rel="noopener" id="foot-ig" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a></div>
+  <a class="f-mark" href="#home" aria-label="Aarin Husain, home"></a>
   <p class="credit">Crafted with creativity by D’Crypt Code</p>
 </footer>
 
@@ -625,11 +635,12 @@ function AH_MAIN(PUB,PREVIEW){
     function mk(c,eager){var d=el('div',{cls:'slide'});d.appendChild(imgEl(c,{eager:eager,pos:c.pos,sizes:heroSizes(c)}));return d;}
     var curEl=mk(order[0],true);box.appendChild(curEl);curEl.classList.add('on');
     var nextEl=null;
-    function prep(){if(gen!==heroGen)return;var n=order[(i+1)%order.length];nextEl=mk(n,false);var im=nextEl.querySelector('img');im.removeAttribute('loading');box.appendChild(nextEl);}
+    function prep(){if(gen!==heroGen)return;var n=order[(i+1)%order.length];nextEl=mk(n,false);var im=nextEl.querySelector('img');im.removeAttribute('loading');box.appendChild(nextEl);
+      if(order.length>2){var a=order[(i+2)%order.length],w=new Image();w.sizes=heroSizes(a);var ai=info(a);if(ai.fw)w.srcset=wset(a.id,ai.fw,ai.b);}}
     function advance(){if(gen!==heroGen||CUR!=='home'||document.hidden||!nextEl)return;var im=nextEl.querySelector('img');
-      var go=function(){var prev=curEl;curEl=nextEl;nextEl=null;i=(i+1)%order.length;curEl.classList.add('on');prev.classList.remove('on');prev.classList.add('was');setTimeout(function(){prev.remove();},1700);prep();};
+      var go=function(){var prev=curEl;curEl=nextEl;nextEl=null;i=(i+1)%order.length;curEl.classList.add('on');prev.classList.remove('on');prev.classList.add('was');setTimeout(function(){prev.remove();},700);prep();};
       if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',go,{once:true});}
-    if(order.length>1&&!reduce){if(document.readyState==='complete')setTimeout(prep,1200);else window.addEventListener('load',function(){setTimeout(prep,400);});heroTimer=setInterval(advance,6500);}
+    if(order.length>1&&!reduce){if(document.readyState==='complete')setTimeout(prep,1200);else window.addEventListener('load',function(){setTimeout(prep,400);});heroTimer=setInterval(advance,2500);}
   }
 
   /* ---------- photo pages ---------- */
@@ -1007,6 +1018,12 @@ function AH_MAIN(PUB,PREVIEW){
   /* ---------- start ---------- */
   renderSite();renderNav();
   (function(){var ap=document.querySelector('.contact .pic');if(ap){reveal(ap);flushReveal();}})();
+  /* the footer carries a small copy of the monogram */
+  (function(){var src=document.querySelector('.top .ahm'),dst=document.querySelector('.f-mark');if(!src||!dst)return;
+    var c=src.cloneNode(true),uid='f';c.querySelectorAll('[id]').forEach(function(n){var o=n.id;n.id=o+uid;
+      c.querySelectorAll('[clip-path],[mask],[fill],[filter]').forEach(function(u){['clip-path','mask','fill','filter'].forEach(function(at){var v=u.getAttribute(at);if(v&&v.indexOf('#'+o+')')>-1)u.setAttribute(at,v.replace('#'+o+')','#'+o+uid+')'));});});});
+    c.removeAttribute('width');c.removeAttribute('height');dst.appendChild(c);})();
+
   route();
 
   /* slim floating scrollbar (mouse and trackpad screens only; see the CSS) */
