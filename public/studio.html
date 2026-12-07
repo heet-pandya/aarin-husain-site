@@ -213,7 +213,7 @@ function thumb(id,L){if(!L||!L.fw)return 'media/'+id+'.jpg';return src(id,wlist(
 var SECTIONS=[
   {key:'cover',name:'Cover',hash:'#home',hint:'The home page slideshow. Photos fade from one to the next. Each one can be set to show first at a time of day.'},
   {key:'travel',name:'Travel',hash:'#travel',pid:'travel-diaries',title:'Travel Diaries',kind:'Travel',hint:'Wide photos become the full-width banners; the rest sit in the square grid in this order.'},
-  {key:'lifestyle',name:'Lifestyle',hash:'#lifestyle',pid:'lifestyle',title:'Lifestyle',kind:'Lifestyle',hint:'Same layout as Travel: wide photos as banners, the rest in the square grid.'},
+  {key:'lifestyle',name:'Lifestyle',hash:'#lifestyle',pid:'lifestyle-portfolio',title:'Lifestyle',kind:'Lifestyle',hint:'Whole photos, never cropped, in rows of three (two on phones) of equal height. Photos next to each other share a row, so place similar shapes and tones together.'},
   {key:'hotels',name:'Hotels',hash:'#hotels',pid:'hotel-portfolio',title:'Hotels',kind:'Hotels',hint:'A loose collage. Each photo keeps its own shape; the layout follows this order, so place photos of a similar tone next to each other.'}
 ];
 var SEC=SECTIONS[1],PUB=null,PUBV='',D=null,setup={password:false,storage:false},dirty=false,busy=0;
@@ -251,7 +251,7 @@ $('discard').addEventListener('click',function(){var b=this;if(!b._arm){b._arm=1
   b._arm=0;b.textContent='Discard changes';D=JSON.parse(JSON.stringify(PUB));D._new=[];dirty=false;ss(function(){localStorage.removeItem(DKEY);});render();status();sendPreview();toast('Changes discarded');});
 $('publish').addEventListener('click',function(){
   var out=JSON.parse(JSON.stringify(D)),files=out._new||[];delete out._new;
-  out.projects=out.projects.filter(function(p){return p.media.length||p.id!=='lifestyle';});
+  out.projects=out.projects.filter(function(p){return p.media.length||p.id!=='lifestyle-portfolio';});
   out.projects.forEach(function(p){if(!p.media.some(function(m){return m.id===p.cover;}))p.cover=p.media[0]?p.media[0].id:'';});
   if(!out.covers.length){toast('Keep at least one cover photo.');return;}
   var b=$('publish');b.disabled=true;b.textContent='Publishing…';
