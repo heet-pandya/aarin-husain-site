@@ -134,6 +134,20 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-wrap:balance;margin:0;c
 .lrow .li{flex:var(--a) 1 0%;aspect-ratio:var(--a);min-width:0;margin:0;background:var(--paper-2);overflow:hidden}
 .lrow .li img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:640px){.lrows{--g:8px}}
+/* Scrollbar: the browser's own bar is hidden on mouse/trackpad screens and replaced by a slim one that floats over
+   the page, appears while scrolling or when the pointer nears the edge, then fades away. Touch screens keep their own. */
+@media (pointer:fine){
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none;width:0;height:0}
+}
+.sbar{position:fixed;top:0;right:0;bottom:0;width:12px;z-index:48;pointer-events:none}
+.sbar[hidden]{display:none}
+.sbar i{position:absolute;top:0;right:3px;width:4px;min-height:36px;border-radius:4px;background:rgba(119,113,106,.45);opacity:0;pointer-events:auto;cursor:default;
+  transition:opacity .5s ease,width .18s ease,background-color .18s ease;will-change:transform}
+.sbar.on i{opacity:1}
+.sbar i:hover,.sbar i.drag{width:7px;background:rgba(119,113,106,.72);opacity:1}
+@media (pointer:coarse){.sbar{display:none}}
+@media (prefers-reduced-motion:reduce){.sbar i{transition:none}}
 /* grid / index switch */
 .vbar{display:flex;justify-content:flex-end;gap:14px;padding-block:4px 18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 .vbar button{border:0;background:transparent;padding:8px 0;cursor:pointer;color:var(--muted);border-bottom:1px solid transparent}
@@ -991,6 +1005,29 @@ function AH_MAIN(PUB,PREVIEW){
   renderSite();renderNav();
   (function(){var ap=document.querySelector('.contact .pic');if(ap){reveal(ap);flushReveal();}})();
   route();
+
+  /* slim floating scrollbar (mouse and trackpad screens only; see the CSS) */
+  (function(){
+    if(!window.matchMedia||!matchMedia('(pointer:fine)').matches)return;
+    var bar=el('div',{cls:'sbar','aria-hidden':'true'}),th=el('i');bar.appendChild(th);document.body.appendChild(bar);
+    var de=document.documentElement,hideT=null,drag=null,raf=0,TH=0,ROOM=0;
+    function measure(){var sh=de.scrollHeight,ch=window.innerHeight;if(sh<=ch+1||lbOpen){bar.hidden=true;return false;}
+      bar.hidden=false;TH=Math.max(36,Math.round(ch*ch/sh));ROOM=ch-TH;th.style.height=TH+'px';
+      var y=ROOM*Math.min(1,Math.max(0,(window.pageYOffset||0)/(sh-ch)));th.style.transform='translateY('+y.toFixed(1)+'px)';return true;}
+    function update(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;measure();});}
+    function show(){if(!measure())return;bar.classList.add('on');clearTimeout(hideT);hideT=setTimeout(function(){if(!drag)bar.classList.remove('on');},900);}
+    window.addEventListener('scroll',function(){update();show();},{passive:true});
+    window.addEventListener('resize',update);
+    if(window.ResizeObserver)new ResizeObserver(update).observe(document.body);
+    /* show it when the pointer comes near the right edge, so it can be grabbed */
+    document.addEventListener('mousemove',function(e){if(window.innerWidth-e.clientX<=14)show();},{passive:true});
+    th.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();th.setPointerCapture(e.pointerId);th.classList.add('drag');
+      drag={y:e.clientY,s:window.pageYOffset||0,k:(de.scrollHeight-window.innerHeight)/Math.max(1,ROOM)};show();});
+    th.addEventListener('pointermove',function(e){if(!drag)return;window.scrollTo(0,drag.s+(e.clientY-drag.y)*drag.k);});
+    function end(){if(!drag)return;drag=null;th.classList.remove('drag');show();}
+    th.addEventListener('pointerup',end);th.addEventListener('pointercancel',end);
+    update();
+  })();
 
   /* studio preview: the studio sends its unpublished draft; show it exactly as the site would */
   if(PREVIEW){
