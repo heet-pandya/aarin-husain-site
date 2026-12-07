@@ -242,6 +242,8 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-wrap:balance;margin:0;c
 .foot a:hover{color:var(--heading)}
 .foot .ig{display:inline-grid;place-items:center;width:32px;height:32px}
 .foot .ig svg{width:18px;height:18px}
+.foot .credit{flex-basis:100%;margin:6px 0 0;font-size:9px;font-weight:300;letter-spacing:.14em;text-transform:none;color:var(--text-2);opacity:.42;display:none}
+body.on-home .foot .credit{display:block}
 
 /* reveals, card-to-project, light painting */
 /* darkroom develop: photos arrive as a dim warm print and come up to full exposure */
@@ -429,6 +431,7 @@ body.picking main img,body.picking main video{cursor:crosshair;outline:2px dashe
 <footer class="foot wrap" id="foot">
   <span>Aarin Husain — Travel &amp; Lifestyle Photography. <span class="nw">India<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Indian flag"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="15" cy="10" r=".7" fill="#000080"/></svg>Based.</span> Working Worldwide. ©2026</span>
   <nav aria-label="Footer"><a href="#contact">Contact</a><a class="ig" href="https://www.instagram.com/akclixx" target="_blank" rel="noopener" id="foot-ig" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a></nav>
+  <p class="credit">Crafted with creativity by D’Crypt Code</p>
 </footer>
 
 <div class="rv" id="rv" hidden>
