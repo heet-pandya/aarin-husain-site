@@ -435,11 +435,17 @@ function move(from,to){var list=items(SEC);to=Math.max(0,Math.min(list.length-1,
 
 /* ---------- one photo ---------- */
 var CUR=-1;
-function openSheet(i){CUR=i;var list=items(SEC),x=list[i];if(!x)return;var L=libOf(x),cover=SEC.key==='cover';
+/* where a frame crops the photo, the point Aarin taps stays in view: covers (full screen), Travel squares, Work covers */
+function focusable(){return SEC.key==='cover'||SEC.key==='travel'||(SEC.key==='work'&&!!WP);}
+function focusOf(x){return SEC.key==='cover'?(x.pos||'50% 50%'):((D.lib[x.id]||{}).fp||'50% 50%');}
+function openSheet(i){CUR=i;var list=items(SEC),x=list[i];if(!x)return;var L=libOf(x),cover=SEC.key==='cover',foc=focusable();
   $('sh-t').textContent='Photo '+(i+1);$('sh-img').src=L.fw?src(x.id,wlist(L.fw).filter(function(w){return w<=1024;}).pop()||wlist(L.fw)[0],L):thumb(x.id,L);
   $('sh-pos').value=String(i+1);$('sh-pos').max=String(list.length);$('sh-of').textContent='of '+list.length;
-  $('sh-alt').value=x.alt||'';$('sh-slot-f').hidden=!cover;$('sh-focus-hint').hidden=!cover;$('sh-big').classList.toggle('focus',cover);
-  if(cover){$('sh-slot').value=x.slot||'day';placeDot(x.pos||'50% 50%');}else $('sh-dot').hidden=true;
+  $('sh-alt').value=x.alt||'';$('sh-slot-f').hidden=!cover;$('sh-focus-hint').hidden=!foc;$('sh-big').classList.toggle('focus',foc);
+  $('sh-focus-hint').textContent=cover?'Tap the main subject. It stays in view on every screen, from wide laptops to tall phones.':
+    SEC.key==='travel'?'Tap the main subject. It stays in view in the square grid tile; the full photo shows when the tile is opened.':
+    'Tap the main subject. If this photo is the project cover, it stays in view in the 3:2 frame on the Work page.';
+  if(cover)$('sh-slot').value=x.slot||'day';if(foc)placeDot(focusOf(x));else $('sh-dot').hidden=true;
   var wp=SEC.key==='work'&&WP?wproj(WP):null;$('sh-cover').hidden=!wp;if(wp){var isc=coverOfP(wp)===x;$('sh-cover').disabled=isc;$('sh-cover').textContent=isc?'This is the project cover':'Use as project cover';}
   $('sh-rm').textContent=wp?'Remove from this project':'Remove from this page';
   $('sh-size').textContent=(L.fw?'Shown up to '+L.fw+' px wide · ':'')+(arOf(x)>=1.1?'Wide':'Tall')+' photo';
@@ -456,8 +462,9 @@ $('sh-last').addEventListener('click',function(){relocate(items(SEC).length-1);}
 $('sh-pos').addEventListener('change',function(){var v=parseInt(this.value,10);if(v>0)relocate(v-1);else this.value=String(CUR+1);});
 $('sh-alt').addEventListener('input',function(){var x=items(SEC)[CUR];if(!x)return;x.alt=this.value;changed();var t=$('tiles').querySelector('.tile[data-i="'+CUR+'"]');if(t)t.setAttribute('aria-label','Photo '+(CUR+1)+(x.alt?': '+x.alt:''));});
 $('sh-slot').addEventListener('change',function(){var x=items(SEC)[CUR];if(!x)return;x.slot=this.value;changed();});
-$('sh-big').addEventListener('click',function(e){if(SEC.key!=='cover')return;var x=items(SEC)[CUR];if(!x)return;var r=$('sh-img').getBoundingClientRect();
-  var px=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*100),py=Math.round(Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))*100);x.pos=px+'% '+py+'%';placeDot(x.pos);changed();});
+$('sh-big').addEventListener('click',function(e){if(!focusable())return;var x=items(SEC)[CUR];if(!x)return;var r=$('sh-img').getBoundingClientRect();
+  var px=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*100),py=Math.round(Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))*100),v=px+'% '+py+'%';
+  if(SEC.key==='cover')x.pos=v;else{if(!D.lib[x.id])return;D.lib[x.id].fp=v;}placeDot(v);changed();});
 $('sh-rm').addEventListener('click',function(){var b=this,lab=SEC.key==='work'?'Remove from this project':'Remove from this page';if(!b._arm){b._arm=1;b.textContent='Tap again to remove';setTimeout(function(){b._arm=0;b.textContent=lab;},3000);return;}
   b._arm=0;b.textContent=lab;var gone=items(SEC).splice(CUR,1)[0],wp=SEC.key==='work'&&WP?wproj(WP):null;if(wp&&gone&&wp.cover===gone.id)wp.cover=wp.media[0]?wp.media[0].id:'';
   closeSheet();changed();render();toast('Removed. Publish to update the website.');});

@@ -16,7 +16,12 @@ function clean(d) {
   for (const [k, L] of Object.entries(d.lib)) {
     if (!ID.test(k) || !L || typeof L !== 'object') continue;
     const fw = Math.round(num(L.fw)), ar = num(L.ar);
-    if (fw && ar) { lib[k] = { fw, ar: Math.round(ar * 10000) / 10000 }; const q = ph(L.q); if (q) lib[k].q = q; }
+    if (fw && ar) {
+      lib[k] = { fw, ar: Math.round(ar * 10000) / 10000 };
+      const q = ph(L.q); if (q) lib[k].q = q;
+      // the point that stays in view where a frame crops the photo (square tiles, Work covers)
+      if (/^\d{1,3}% \d{1,3}%$/.test(L.fp || '') && L.fp !== '50% 50%') lib[k].fp = L.fp;
+    }
   }
   const projects = d.projects.slice(0, 50).filter(p => p && ID.test(p.id || '')).map(p => {
     const o = {};
