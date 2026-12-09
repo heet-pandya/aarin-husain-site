@@ -143,26 +143,22 @@ textarea{min-height:76px;resize:vertical}
   <form id="login" autocomplete="on" hidden>
     <h1>Studio</h1>
     <p>Sign in to update the photographs on the website.</p>
-    <div class="f" id="user-f"><label class="lab" for="user">ID</label><input type="text" id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+    <div class="f"><label class="lab" for="user">Name</label><input type="text" id="user" name="username" autocomplete="username" autocapitalize="words" spellcheck="false" required></div>
     <div class="f"><label class="lab" for="pw">Password</label><input type="password" id="pw" name="password" autocomplete="current-password" required></div>
     <p class="msg err" id="login-msg" role="alert"></p>
     <button class="btn primary" type="submit" id="login-go">Sign in</button>
-    <p class="info" id="login-help" hidden>Forgotten your password? Ask your web team to reset Studio for you.</p>
+    <p class="info">Forgotten your password? Ask your web team to reset Studio for you.</p>
   </form>
   <form id="claim" autocomplete="on" hidden>
-    <h1>Welcome</h1>
-    <p>Choose the ID and password you will use to sign in to Studio. Your browser can save them for you, and this device stays signed in.</p>
-    <div class="f"><label class="lab" for="c-user">ID</label><input type="text" id="c-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="80" required placeholder="For example, your email"></div>
-    <div class="f"><label class="lab" for="c-pw">Password</label><input type="password" id="c-pw" name="new-password" autocomplete="new-password" minlength="10" required></div>
-    <div class="f"><label class="lab" for="c-pw2">Password again</label><input type="password" id="c-pw2" autocomplete="new-password" minlength="10" required></div>
-    <p class="info">At least 10 characters.</p>
+    <h1>Welcome to Studio</h1>
+    <p>Choose the name and password you will use to sign in. Your browser can save them for you, and this device stays signed in.</p>
+    <div class="f"><label class="lab" for="c-user">Name</label><input type="text" id="c-user" name="username" autocomplete="username" autocapitalize="words" spellcheck="false" maxlength="80" required></div>
+    <div class="f"><label class="lab" for="c-pw">Password</label><input type="password" id="c-pw" name="new-password" autocomplete="new-password" required></div>
+    <div class="f"><label class="lab" for="c-pw2">Password again</label><input type="password" id="c-pw2" autocomplete="new-password" required></div>
+    <p class="info">At least 8 characters.</p>
     <p class="msg err" id="claim-msg" role="alert"></p>
-    <button class="btn primary" type="submit" id="claim-go">Create my sign-in</button>
+    <button class="btn primary" type="submit" id="claim-go">Save and open Studio</button>
   </form>
-  <div class="box" id="badlink" hidden>
-    <h1>Studio</h1>
-    <p>This setup link has already been used, or a newer one has replaced it. Ask your web team for a new one.</p>
-  </div>
   <div class="box" id="nosetup" hidden>
     <h1>Studio</h1>
     <p id="nosetup-p">The studio is not switched on yet. Ask your web team to finish setting it up.</p>
@@ -177,7 +173,6 @@ textarea{min-height:76px;resize:vertical}
     <span class="seg mtabs" role="group" aria-label="Show"><button type="button" data-m="edit" aria-pressed="true">Edit</button><button type="button" data-m="preview" aria-pressed="false">Preview</button></span>
     <button class="btn sm" type="button" id="discard" hidden>Discard changes</button>
     <button class="btn primary" type="button" id="publish" disabled>Publish</button>
-    <button class="btn sm" type="button" id="handover" hidden>Hand over</button>
     <button class="btn sm" type="button" id="account" hidden>Account</button>
     <button class="btn sm" type="button" id="signout">Sign out</button>
   </header>
@@ -235,21 +230,14 @@ textarea{min-height:76px;resize:vertical}
 </aside>
 <aside class="sheet" id="acct" role="dialog" aria-modal="true" aria-labelledby="ac-t" hidden>
   <div class="hd"><h2 id="ac-t">Account</h2><button class="btn sm" type="button" id="ac-x">Done</button></div>
-  <div class="f" id="ac-dev" hidden>
-    <p class="note">Send Aarin a one-time setup link. He opens it, chooses his own ID and password, and from then on only his sign-in opens Studio. Your developer password stops working at that moment.</p>
-    <p class="note" id="ac-pending" hidden>A setup link is still waiting to be used. Making a new one replaces it.</p>
-    <button class="btn primary" type="button" id="ac-make">Create setup link</button>
-    <div class="linkbox" id="ac-linkbox" hidden><input type="text" id="ac-link" readonly aria-label="Setup link"><button class="btn" type="button" id="ac-copy">Copy</button></div>
-    <p class="info" id="ac-exp"></p>
-  </div>
-  <form class="f" id="ac-own" autocomplete="on" hidden>
+  <form class="f" id="ac-own" autocomplete="on">
     <p class="note">Signed in as <b id="ac-user"></b>. This device stays signed in.</p>
     <input type="text" id="ac-uname" name="username" autocomplete="username" hidden>
     <span class="lab">Change password</span>
     <div class="f"><label class="lab" for="ac-cur">Current password</label><input type="password" id="ac-cur" autocomplete="current-password" required></div>
-    <div class="f"><label class="lab" for="ac-new">New password</label><input type="password" id="ac-new" autocomplete="new-password" minlength="10" required></div>
-    <div class="f"><label class="lab" for="ac-new2">New password again</label><input type="password" id="ac-new2" autocomplete="new-password" minlength="10" required></div>
-    <p class="info">At least 10 characters. Your other devices will need to sign in again.</p>
+    <div class="f"><label class="lab" for="ac-new">New password</label><input type="password" id="ac-new" autocomplete="new-password" required></div>
+    <div class="f"><label class="lab" for="ac-new2">New password again</label><input type="password" id="ac-new2" autocomplete="new-password" required></div>
+    <p class="info">At least 8 characters. Your other devices will need to sign in again.</p>
     <p class="msg err" id="ac-msg" role="alert"></p>
     <button class="btn primary" type="submit" id="ac-go">Change password</button>
   </form>
@@ -282,48 +270,39 @@ var SECTIONS=[
   {key:'work',name:'Work',hash:'#work',hint:'Each project appears on the Work page with its cover in a landscape 3:2 frame, in this order. Drag to reorder, or tap a project to open it and edit its photos.'},
   {key:'hotels',name:'Hotels',hash:'#hotels',pid:'hotel-portfolio',title:'Hotels',kind:'Hotels',hint:'A loose collage. Each photo keeps its own shape; the layout follows this order, so place photos of a similar tone next to each other.'}
 ];
-var SEC=SECTIONS[1],PUB=null,PUBV='',D=null,setup={password:false,storage:false,owner:false,invite:false},dirty=false,busy=0,WHO=null,USER=null;
+var SEC=SECTIONS[1],PUB=null,PUBV='',D=null,setup={password:false,storage:false,owner:false},dirty=false,busy=0,USER=null;
 var WP=null;/* Work: the project open in Studio, or null for the list of projects */
 var DKEY='ah-studio-draft';
 
 /* ---------- sign in ---------- */
-var INVITE=(location.hash.match(/^#invite=([A-Za-z0-9_-]{20,})$/)||[])[1]||'';
-function gateShow(id){['login','claim','badlink','nosetup'].forEach(function(k){$(k).hidden=k!==id;});$('app').hidden=true;$('gate').hidden=false;}
+function gateShow(id){['login','claim','nosetup'].forEach(function(k){$(k).hidden=k!==id;});$('app').hidden=true;$('gate').hidden=false;}
+/* first visit: choose a name and password; after that: sign in with them */
 function showGate(){
   if(!setup.password||!setup.storage){gateShow('nosetup');return;}
-  if(INVITE){api('/api/access?invite='+encodeURIComponent(INVITE)).then(function(j){if(j.valid){gateShow('claim');setTimeout(function(){$('c-user').focus();},30);}else gateShow('badlink');},function(){gateShow('badlink');});return;}
-  gateShow('login');$('user-f').hidden=!setup.owner;$('user').required=!!setup.owner;$('login-help').hidden=!setup.owner;
-  setTimeout(function(){(setup.owner&&!$('user').value?$('user'):$('pw')).focus();},30);}
-function signedIn(j){WHO=j.who||null;USER=j.user||null;if(j.setup)setup=j.setup;}
+  if(!setup.owner){gateShow('claim');setTimeout(function(){$('c-user').focus();},30);return;}
+  gateShow('login');setTimeout(function(){($('user').value?$('pw'):$('user')).focus();},30);}
+function signedIn(j){USER=j.user||null;if(j.setup)setup=j.setup;}
 $('login').addEventListener('submit',function(e){e.preventDefault();var b=$('login-go');b.disabled=true;$('login-msg').textContent='';
-  api('/api/login',{method:'POST',body:JSON.stringify({user:$('user').value,password:$('pw').value})}).then(function(j){signedIn(j);$('pw').value='';start();},function(err){$('login-msg').textContent=err.message;}).then(function(){b.disabled=false;});});
+  api('/api/login',{method:'POST',body:JSON.stringify({user:$('user').value,password:$('pw').value})}).then(function(j){signedIn(j);$('pw').value='';start();},
+    function(err){if(err.status===409){setup.owner=false;showGate();return;}$('login-msg').textContent=err.message;}).then(function(){b.disabled=false;});});
 $('claim').addEventListener('submit',function(e){e.preventDefault();var m=$('claim-msg');m.textContent='';
-  var u=$('c-user').value.trim(),p1=$('c-pw').value,p2=$('c-pw2').value;
-  if(/\s/.test(u)||u.length<3){m.textContent='Choose an ID of at least 3 characters, without spaces.';return;}
-  if(p1.length<10){m.textContent='Use at least 10 characters for the password.';return;}
+  var u=$('c-user').value.replace(/\s+/g,' ').trim(),p1=$('c-pw').value,p2=$('c-pw2').value;
+  if(u.length<2){m.textContent='Enter your name.';return;}
+  if(p1.length<8){m.textContent='Use at least 8 characters for the password.';return;}
   if(p1!==p2){m.textContent='The two passwords are not the same.';return;}
   var b=$('claim-go');b.disabled=true;
-  api('/api/access',{method:'POST',body:JSON.stringify({action:'claim',token:INVITE,user:u,password:p1})}).then(function(j){
-    INVITE='';history.replaceState(null,'',location.pathname);WHO='owner';USER=j.user;setup.owner=true;setup.invite=false;$('c-pw').value=$('c-pw2').value='';
-    start();toast('Your sign-in is ready. Only your ID and password open Studio now.');},
-    function(err){if(err.status===410){INVITE='';gateShow('badlink');return;}m.textContent=err.message;}).then(function(){b.disabled=false;});});
+  api('/api/access',{method:'POST',body:JSON.stringify({action:'create',user:u,password:p1})}).then(function(j){
+    USER=j.user;setup.owner=true;$('c-pw').value=$('c-pw2').value='';start();toast('Saved. Sign in with this name and password from now on.');},
+    function(err){if(err.status===409){setup.owner=true;showGate();$('login-msg').textContent=err.message;return;}m.textContent=err.message;}).then(function(){b.disabled=false;});});
 $('signout').addEventListener('click',function(){api('/api/login',{method:'DELETE'}).then(function(){location.reload();},function(){location.reload();});});
 
-/* ---------- hand over (developer) and account (owner) ---------- */
-function openAcct(){var dev=WHO==='dev';$('ac-t').textContent=dev?'Hand over Studio':'Account';$('ac-dev').hidden=!dev;$('ac-own').hidden=dev;
-  $('ac-pending').hidden=!(dev&&setup.invite);$('ac-msg').textContent='';
-  if(!dev){$('ac-user').textContent=USER||'';$('ac-uname').value=USER||'';}
+/* ---------- account ---------- */
+function openAcct(){$('ac-msg').textContent='';$('ac-user').textContent=USER||'';$('ac-uname').value=USER||'';
   $('scrim').hidden=false;$('acct').hidden=false;$('ac-x').focus();}
 function closeAcct(){$('acct').hidden=true;if($('sheet').hidden)$('scrim').hidden=true;}
-$('handover').addEventListener('click',openAcct);$('account').addEventListener('click',openAcct);$('ac-x').addEventListener('click',closeAcct);
-$('ac-make').addEventListener('click',function(){var b=this;b.disabled=true;
-  api('/api/access',{method:'POST',body:JSON.stringify({action:'invite'})}).then(function(j){
-    setup.invite=true;$('ac-link').value=location.origin+'/studio#invite='+j.token;$('ac-linkbox').hidden=false;$('ac-pending').hidden=true;
-    $('ac-exp').textContent='It never expires and works once, for the person who opens it first. Send it to Aarin privately.';$('ac-link').select();},
-    function(e){if(e.status===401){toast(e.message);showGate();return;}toast(e.message);}).then(function(){b.disabled=false;});});
-$('ac-copy').addEventListener('click',function(){var v=$('ac-link').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast('Link copied');},function(){$('ac-link').select();document.execCommand('copy');toast('Link copied');});});
+$('account').addEventListener('click',openAcct);$('ac-x').addEventListener('click',closeAcct);
 $('ac-own').addEventListener('submit',function(e){e.preventDefault();var m=$('ac-msg');m.textContent='';var n1=$('ac-new').value,n2=$('ac-new2').value;
-  if(n1.length<10){m.textContent='Use at least 10 characters for the new password.';return;}
+  if(n1.length<8){m.textContent='Use at least 8 characters for the new password.';return;}
   if(n1!==n2){m.textContent='The two new passwords are not the same.';return;}
   var b=$('ac-go');b.disabled=true;
   api('/api/access',{method:'POST',body:JSON.stringify({action:'password',current:$('ac-cur').value,next:n1})}).then(function(){
@@ -556,11 +535,11 @@ function sendPreview(now){clearTimeout(pt);var f=function(){var w=$('pv').conten
 
 /* ---------- start ---------- */
 function start(){
-  load().then(function(){$('gate').hidden=true;$('app').hidden=false;$('handover').hidden=WHO!=='dev';$('account').hidden=WHO!=='owner';render();fit();
+  load().then(function(){$('gate').hidden=true;$('app').hidden=false;$('account').hidden=false;render();fit();
     if(!$('pv').getAttribute('src')){ready=false;$('pv').src='/?preview=1'+curHash();}else sendPreview(true);},
     function(e){if(e.status===401){showGate();return;}toast('Could not load the content: '+e.message);});
 }
-api('/api/login').then(function(j){signedIn(j);if(j.signedIn&&!(INVITE&&WHO==='dev'))start();else showGate();},
+api('/api/login').then(function(j){signedIn(j);if(j.signedIn)start();else showGate();},
   function(){$('nosetup-p').textContent='Studio could not be reached. Check the connection and reload the page.';gateShow('nosetup');});
 })();
 </script>

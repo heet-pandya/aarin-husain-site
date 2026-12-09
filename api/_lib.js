@@ -22,19 +22,12 @@ export function same(a, b) {
   const x = Buffer.from(String(a)), y = Buffer.from(String(b));
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
-// The developer key (STUDIO_PASSWORD). It only opens Studio until the owner has set up his own sign-in.
-export function devKeyOk(given) {
-  const pw = process.env.STUDIO_PASSWORD || '';
-  if (pw.length < 8 || typeof given !== 'string') return false;
-  const a = crypto.createHash('sha256').update(given).digest();
-  const b = crypto.createHash('sha256').update(pw).digest();
-  return crypto.timingSafeEqual(a, b);
-}
 
 /* ---------- the owner's sign-in ----------
    Kept in the repository at studio/access.json (not part of the website), encrypted with a key made from
-   STUDIO_PASSWORD, so the file is unreadable to anyone who sees the repository. Passwords are stored only as
-   scrypt hashes. Changing STUDIO_PASSWORD in Vercel makes the file unreadable, which resets Studio to setup mode. */
+   STUDIO_PASSWORD (a secret kept in Vercel that nobody needs to type), so the file is unreadable to anyone who sees
+   the repository. Passwords are stored only as scrypt hashes. Changing STUDIO_PASSWORD in Vercel makes the file
+   unreadable, which resets Studio: the next visit asks for a name and password again. */
 const ACCESS = 'studio/access.json';
 function encKey() { return crypto.createHash('sha256').update('ah-access|' + (process.env.STUDIO_PASSWORD || '')).digest(); }
 function seal(obj) {
@@ -49,7 +42,7 @@ function open(text) {
     return JSON.parse(Buffer.concat([d.update(Buffer.from(f.data, 'base64')), d.final()]).toString('utf8'));
   } catch { return null; }
 }
-const EMPTY = () => ({ owner: null, gen: '', invite: null });
+const EMPTY = () => ({ owner: null, gen: '' });
 let CACHE = null; // { at, acc, sha }
 export async function readAccess(fresh) {
   if (!fresh && CACHE && Date.now() - CACHE.at < 20000) return CACHE;
@@ -77,12 +70,9 @@ export function pwMatches(owner, pw) {
   if (!owner || typeof pw !== 'string') return false;
   return same(hashPw(pw, owner.salt).hash, owner.hash);
 }
-export const token = () => crypto.randomBytes(24).toString('base64url');
-export const sha256 = v => crypto.createHash('sha256').update(String(v)).digest('base64url');
 
 /* ---------- sessions ----------
-   Cookie: expiry . who (o = owner, d = developer key) . generation . signature.
-   Owner sessions end when he changes his password (new generation); developer sessions end once the owner exists. */
+   Cookie: expiry . o . generation . signature. Sessions end when the password is changed (new generation). */
 export function sessionCookie(who, gen) {
   const exp = String(Date.now() + KEEP * DAY), body = exp + '.' + who + '.' + (gen || '0');
   return `${COOKIE}=${body}.${mac(body)}; Path=/; Max-Age=${KEEP * 86400}; HttpOnly; Secure; SameSite=Strict`;
@@ -98,7 +88,7 @@ function cookies(req) {
   });
   return out;
 }
-// Who is signed in: { who: 'owner' | 'dev', acc } or null.
+// Who is signed in: { who: 'owner', acc } or null.
 export async function session(req) {
   if (!setup().password || !process.env.GITHUB_TOKEN) return null;
   const v = cookies(req)[COOKIE];
@@ -106,12 +96,12 @@ export async function session(req) {
   const p = v.split('.');
   if (p.length !== 4) return null;
   const [exp, who, gen, sig] = p;
-  if (!/^\d+$/.test(exp) || Date.now() > Number(exp) || (who !== 'o' && who !== 'd')) return null;
+  if (!/^\d+$/.test(exp) || Date.now() > Number(exp) || who !== 'o') return null;
   if (!same(sig, mac(exp + '.' + who + '.' + gen))) return null;
-  const ok = a => who === 'o' ? !!(a.owner && a.gen && same(a.gen, gen)) : !a.owner;
+  const ok = a => !!(a.owner && a.gen && same(a.gen, gen));
   let c = await readAccess();
   if (!ok(c.acc)) c = await readAccess(true); // another server may have just changed it
-  return ok(c.acc) ? { who: who === 'o' ? 'owner' : 'dev', acc: c.acc } : null;
+  return ok(c.acc) ? { who: 'owner', acc: c.acc } : null;
 }
 // Requests that change things must come from this site's own pages.
 export function sameOrigin(req) {
