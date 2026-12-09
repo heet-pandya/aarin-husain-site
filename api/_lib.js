@@ -3,33 +3,89 @@ import crypto from 'node:crypto';
 
 export const COOKIE = 'ah_studio';
 const DAY = 86400000;
+// A sign-in has no expiry of its own. Browsers keep a cookie for at most 400 days, so it is renewed to the
+// full 400 days every time Studio is opened, and a device stays signed in for as long as it is used.
+const KEEP = 400;
 
 export function setup() {
   const pw = process.env.STUDIO_PASSWORD || '';
   return { password: pw.length >= 8, storage: !!process.env.GITHUB_TOKEN };
 }
 function key() {
-  // Changing STUDIO_PASSWORD signs everyone out.
+  // Changing STUDIO_PASSWORD or STUDIO_SECRET signs everyone out.
   return crypto.createHash('sha256')
     .update('ah-studio|' + (process.env.STUDIO_SECRET || '') + '|' + (process.env.STUDIO_PASSWORD || ''))
     .digest();
 }
 function mac(v) { return crypto.createHmac('sha256', key()).update(v).digest('base64url'); }
-function same(a, b) {
+export function same(a, b) {
   const x = Buffer.from(String(a)), y = Buffer.from(String(b));
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
-export function passwordOk(given) {
+// The developer key (STUDIO_PASSWORD). It only opens Studio until the owner has set up his own sign-in.
+export function devKeyOk(given) {
   const pw = process.env.STUDIO_PASSWORD || '';
   if (pw.length < 8 || typeof given !== 'string') return false;
   const a = crypto.createHash('sha256').update(given).digest();
   const b = crypto.createHash('sha256').update(pw).digest();
   return crypto.timingSafeEqual(a, b);
 }
-export function sessionCookie() {
-  const exp = String(Date.now() + 30 * DAY);
-  const v = exp + '.' + mac(exp);
-  return `${COOKIE}=${v}; Path=/; Max-Age=${30 * 86400}; HttpOnly; Secure; SameSite=Strict`;
+
+/* ---------- the owner's sign-in ----------
+   Kept in the repository at studio/access.json (not part of the website), encrypted with a key made from
+   STUDIO_PASSWORD, so the file is unreadable to anyone who sees the repository. Passwords are stored only as
+   scrypt hashes. Changing STUDIO_PASSWORD in Vercel makes the file unreadable, which resets Studio to setup mode. */
+const ACCESS = 'studio/access.json';
+function encKey() { return crypto.createHash('sha256').update('ah-access|' + (process.env.STUDIO_PASSWORD || '')).digest(); }
+function seal(obj) {
+  const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', encKey(), iv);
+  const data = Buffer.concat([c.update(JSON.stringify(obj), 'utf8'), c.final()]);
+  return JSON.stringify({ v: 1, iv: iv.toString('base64'), tag: c.getAuthTag().toString('base64'), data: data.toString('base64') });
+}
+function open(text) {
+  try {
+    const f = JSON.parse(text), d = crypto.createDecipheriv('aes-256-gcm', encKey(), Buffer.from(f.iv, 'base64'));
+    d.setAuthTag(Buffer.from(f.tag, 'base64'));
+    return JSON.parse(Buffer.concat([d.update(Buffer.from(f.data, 'base64')), d.final()]).toString('utf8'));
+  } catch { return null; }
+}
+const EMPTY = () => ({ owner: null, gen: '', invite: null });
+let CACHE = null; // { at, acc, sha }
+export async function readAccess(fresh) {
+  if (!fresh && CACHE && Date.now() - CACHE.at < 20000) return CACHE;
+  let acc = EMPTY(), sha = null;
+  try {
+    const f = await gh('/contents/' + ACCESS + '?ref=' + BRANCH);
+    sha = f.sha;
+    const o = open(Buffer.from(f.content || '', 'base64').toString('utf8'));
+    if (o && typeof o === 'object') acc = { ...EMPTY(), ...o };
+  } catch (e) { if (e.status !== 404) throw e; }
+  CACHE = { at: Date.now(), acc, sha };
+  return CACHE;
+}
+export async function writeAccess(acc, sha, message) {
+  const r = await gh('/contents/' + ACCESS, { method: 'PUT', body: JSON.stringify({
+    message, branch: BRANCH, content: Buffer.from(seal(acc), 'utf8').toString('base64'), ...(sha ? { sha } : {}) }) });
+  CACHE = { at: Date.now(), acc, sha: r && r.content && r.content.sha };
+  return CACHE;
+}
+export function hashPw(pw, salt) {
+  salt = salt || crypto.randomBytes(16).toString('base64');
+  return { salt, hash: crypto.scryptSync(String(pw), salt, 32, { N: 16384, r: 8, p: 1 }).toString('base64') };
+}
+export function pwMatches(owner, pw) {
+  if (!owner || typeof pw !== 'string') return false;
+  return same(hashPw(pw, owner.salt).hash, owner.hash);
+}
+export const token = () => crypto.randomBytes(24).toString('base64url');
+export const sha256 = v => crypto.createHash('sha256').update(String(v)).digest('base64url');
+
+/* ---------- sessions ----------
+   Cookie: expiry . who (o = owner, d = developer key) . generation . signature.
+   Owner sessions end when he changes his password (new generation); developer sessions end once the owner exists. */
+export function sessionCookie(who, gen) {
+  const exp = String(Date.now() + KEEP * DAY), body = exp + '.' + who + '.' + (gen || '0');
+  return `${COOKIE}=${body}.${mac(body)}; Path=/; Max-Age=${KEEP * 86400}; HttpOnly; Secure; SameSite=Strict`;
 }
 export function clearCookie() {
   return `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict`;
@@ -42,13 +98,20 @@ function cookies(req) {
   });
   return out;
 }
-export function signedIn(req) {
-  if (!setup().password) return false;
+// Who is signed in: { who: 'owner' | 'dev', acc } or null.
+export async function session(req) {
+  if (!setup().password || !process.env.GITHUB_TOKEN) return null;
   const v = cookies(req)[COOKIE];
-  if (!v) return false;
-  const [exp, sig] = v.split('.');
-  if (!exp || !sig || !/^\d+$/.test(exp) || Date.now() > Number(exp)) return false;
-  return same(sig, mac(exp));
+  if (!v) return null;
+  const p = v.split('.');
+  if (p.length !== 4) return null;
+  const [exp, who, gen, sig] = p;
+  if (!/^\d+$/.test(exp) || Date.now() > Number(exp) || (who !== 'o' && who !== 'd')) return null;
+  if (!same(sig, mac(exp + '.' + who + '.' + gen))) return null;
+  const ok = a => who === 'o' ? !!(a.owner && a.gen && same(a.gen, gen)) : !a.owner;
+  let c = await readAccess();
+  if (!ok(c.acc)) c = await readAccess(true); // another server may have just changed it
+  return ok(c.acc) ? { who: who === 'o' ? 'owner' : 'dev', acc: c.acc } : null;
 }
 // Requests that change things must come from this site's own pages.
 export function sameOrigin(req) {
@@ -63,10 +126,12 @@ export function send(res, code, obj) {
   res.setHeader('X-Robots-Tag', 'noindex');
   res.end(JSON.stringify(obj));
 }
-export function guard(req, res) {
-  if (!sameOrigin(req)) { send(res, 403, { error: 'Not allowed.' }); return false; }
-  if (!signedIn(req)) { send(res, 401, { error: 'Please sign in again.' }); return false; }
-  return true;
+export async function guard(req, res) {
+  if (!sameOrigin(req)) { send(res, 403, { error: 'Not allowed.' }); return null; }
+  let s = null;
+  try { s = await session(req); } catch { send(res, 503, { error: 'Studio could not be reached. Please try again.' }); return null; }
+  if (!s) { send(res, 401, { error: 'Please sign in again.' }); return null; }
+  return s;
 }
 export async function body(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -81,7 +146,7 @@ export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export const REPO = process.env.GITHUB_REPO || 'heet-pandya/aarin-husain-site';
 export const BRANCH = process.env.GITHUB_BRANCH || 'main';
 export async function gh(path, opt = {}) {
-  const r = await fetch('https://api.github.com/repos/' + REPO + path, {
+  const r = await fetch((process.env.GITHUB_API || 'https://api.github.com') + '/repos/' + REPO + path, {
     ...opt,
     headers: {
       'Authorization': 'Bearer ' + process.env.GITHUB_TOKEN,

@@ -6,7 +6,7 @@ const PATH = /^img\/[a-f0-9]{32}-\d{2,4}\.webp$/;
 const MAX = 4.4 * 1024 * 1024;
 
 export default async function handler(req, res) {
-  if (!guard(req, res)) return;
+  if (!(await guard(req, res))) return;
   if (!process.env.GITHUB_TOKEN) return send(res, 503, { error: 'Saving is not connected yet.' });
   try {
     if (req.method === 'GET') {

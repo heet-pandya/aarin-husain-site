@@ -10,11 +10,13 @@ function clean(d) {
   if (!d || typeof d !== 'object' || !Array.isArray(d.projects) || !d.lib || typeof d.lib !== 'object') return null;
   const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
   const num = v => (typeof v === 'number' && isFinite(v) && v > 0 ? v : 0);
+  // a tiny blurred preview shown while the photo loads
+  const ph = v => (typeof v === 'string' && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]{20,1400}$/.test(v) ? v : '');
   const lib = {};
   for (const [k, L] of Object.entries(d.lib)) {
     if (!ID.test(k) || !L || typeof L !== 'object') continue;
     const fw = Math.round(num(L.fw)), ar = num(L.ar);
-    if (fw && ar) lib[k] = { fw, ar: Math.round(ar * 10000) / 10000 };
+    if (fw && ar) { lib[k] = { fw, ar: Math.round(ar * 10000) / 10000 }; const q = ph(L.q); if (q) lib[k].q = q; }
   }
   const projects = d.projects.slice(0, 50).filter(p => p && ID.test(p.id || '')).map(p => {
     const o = {};
@@ -32,13 +34,15 @@ function clean(d) {
     .filter(c => c && ID.test(c.id || '') && num(c.fw) && num(c.ar))
     .map(c => ({ id: c.id, fw: Math.round(num(c.fw)), ar: Math.round(num(c.ar) * 10000) / 10000, alt: str(c.alt, 300),
       pos: /^\d{1,3}% \d{1,3}%$/.test(c.pos || '') ? c.pos : '50% 50%',
-      slot: ['dawn', 'day', 'dusk', 'night'].includes(c.slot) ? c.slot : 'day' }));
+      slot: ['dawn', 'day', 'dusk', 'night'].includes(c.slot) ? c.slot : 'day', ...(ph(c.q) ? { q: c.q } : {}) }));
   if (!covers.length) return null;
   const usedIds = new Set();
   projects.forEach(p => p.media.forEach(m => usedIds.add(m.id)));
   for (const k of Object.keys(lib)) if (!usedIds.has(k)) delete lib[k];
   const out = { ...d, projects, lib, covers };
   delete out._new; delete out.updated;
+  // a marker Studio looks for on the live page to know when the update is live
+  if (typeof d.rev === 'string' && /^[a-z0-9]{6,40}$/i.test(d.rev)) out.rev = d.rev; else delete out.rev;
   return out;
 }
 async function current() {
@@ -53,7 +57,7 @@ async function current() {
 }
 
 export default async function handler(req, res) {
-  if (!guard(req, res)) return;
+  if (!(await guard(req, res))) return;
   if (!process.env.GITHUB_TOKEN) return send(res, 503, { error: 'Saving is not connected yet.' });
   try {
     if (req.method === 'GET') {

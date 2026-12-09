@@ -98,6 +98,19 @@ textarea{min-height:76px;resize:vertical}
 .info{font-size:12px;color:var(--muted)}
 .toast{position:fixed;z-index:60;left:50%;bottom:20px;transform:translateX(-50%);background:var(--heading);color:var(--paper);padding:10px 16px;font-size:13px;max-width:calc(100vw - 32px)}
 .mtabs{display:none}
+/* Work: projects */
+.tiles.wl{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.tile.wt .im{aspect-ratio:3/2}
+.tile.wt img{object-fit:cover}
+.tile .tl{display:block;padding:7px 44px 9px 8px;min-height:44px;font-size:12px;line-height:1.35;color:var(--heading);letter-spacing:.04em;overflow-wrap:anywhere}
+.tile .tl.none{color:var(--muted)}
+.wph{display:flex;flex-direction:column;gap:10px;padding:0 16px 12px}
+.wph .row{flex-wrap:nowrap}
+.np{display:flex;gap:8px;flex-basis:100%}
+.np input{flex:1;min-width:0}
+.linkbox{display:flex;gap:8px}
+.linkbox input{flex:1;min-width:0;font-size:13px}
+.note{margin:0;font-size:12.5px;color:var(--text-2)}
 /* slim, quiet scrollbars */
 *{scrollbar-width:thin;scrollbar-color:rgba(119,113,106,.45) transparent}
 ::-webkit-scrollbar{width:8px;height:8px}
@@ -115,7 +128,8 @@ textarea{min-height:76px;resize:vertical}
   .bar .sp{display:none}
   .bar h1{font-size:18px;margin-right:auto}
   .mtabs{order:5}
-  .tools,.tone,.ups,.tiles{padding-left:12px;padding-right:12px}
+  .tools,.tone,.ups,.tiles,.wph{padding-left:12px;padding-right:12px}
+  .tiles.wl{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
   .tone{margin-left:12px;margin-right:12px}
   .tabs{padding:0 8px}
   .bar .st{display:none}
@@ -126,17 +140,32 @@ textarea{min-height:76px;resize:vertical}
 <body>
 
 <div class="gate" id="gate" hidden>
-  <form id="login" autocomplete="on">
+  <form id="login" autocomplete="on" hidden>
     <h1>Studio</h1>
     <p>Sign in to update the photographs on the website.</p>
-    <input type="text" name="username" value="studio" autocomplete="username" hidden>
-    <div class="f"><label class="lab" for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" required></div>
+    <div class="f" id="user-f"><label class="lab" for="user">ID</label><input type="text" id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+    <div class="f"><label class="lab" for="pw">Password</label><input type="password" id="pw" name="password" autocomplete="current-password" required></div>
     <p class="msg err" id="login-msg" role="alert"></p>
     <button class="btn primary" type="submit" id="login-go">Sign in</button>
+    <p class="info" id="login-help" hidden>Forgotten your password? Ask your web team to reset Studio for you.</p>
   </form>
+  <form id="claim" autocomplete="on" hidden>
+    <h1>Welcome</h1>
+    <p>Choose the ID and password you will use to sign in to Studio. Your browser can save them for you, and this device stays signed in.</p>
+    <div class="f"><label class="lab" for="c-user">ID</label><input type="text" id="c-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="80" required placeholder="For example, your email"></div>
+    <div class="f"><label class="lab" for="c-pw">Password</label><input type="password" id="c-pw" name="new-password" autocomplete="new-password" minlength="10" required></div>
+    <div class="f"><label class="lab" for="c-pw2">Password again</label><input type="password" id="c-pw2" autocomplete="new-password" minlength="10" required></div>
+    <p class="info">At least 10 characters.</p>
+    <p class="msg err" id="claim-msg" role="alert"></p>
+    <button class="btn primary" type="submit" id="claim-go">Create my sign-in</button>
+  </form>
+  <div class="box" id="badlink" hidden>
+    <h1>Studio</h1>
+    <p>This setup link has already been used, or a newer one has replaced it. Ask your web team for a new one.</p>
+  </div>
   <div class="box" id="nosetup" hidden>
     <h1>Studio</h1>
-    <p>The studio is not switched on yet. Ask your web team to finish setting it up.</p>
+    <p id="nosetup-p">The studio is not switched on yet. Ask your web team to finish setting it up.</p>
   </div>
 </div>
 
@@ -148,15 +177,23 @@ textarea{min-height:76px;resize:vertical}
     <span class="seg mtabs" role="group" aria-label="Show"><button type="button" data-m="edit" aria-pressed="true">Edit</button><button type="button" data-m="preview" aria-pressed="false">Preview</button></span>
     <button class="btn sm" type="button" id="discard" hidden>Discard changes</button>
     <button class="btn primary" type="button" id="publish" disabled>Publish</button>
+    <button class="btn sm" type="button" id="handover" hidden>Hand over</button>
+    <button class="btn sm" type="button" id="account" hidden>Account</button>
     <button class="btn sm" type="button" id="signout">Sign out</button>
   </header>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
   <div class="work" id="work" data-m="edit">
     <section class="left" id="left">
       <div class="tools">
+        <button class="btn primary" type="button" id="np-open" hidden>New project</button>
         <label class="btn primary" id="add-l"><input type="file" id="add" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif" multiple hidden>Add photos</label>
         <span class="info" id="count"></span>
         <span class="hint" id="hint"></span>
+        <form class="np" id="np" hidden><input type="text" id="np-t" maxlength="120" placeholder="Project title" aria-label="Project title" required><button class="btn primary" type="submit">Create</button><button class="btn" type="button" id="np-x">Cancel</button></form>
+      </div>
+      <div class="wph" id="wph" hidden>
+        <div class="row"><button class="btn sm" type="button" id="wp-back">← All projects</button><span class="sp" style="flex:1"></span><button class="btn sm danger" type="button" id="wp-rm">Remove project</button></div>
+        <div class="f"><label class="lab" for="wp-title">Project title</label><input type="text" id="wp-title" maxlength="120"></div>
       </div>
       <div class="tone" id="tone" title="Colour of each photo, in order" aria-hidden="true"></div>
       <div class="ups" id="ups"></div>
@@ -194,7 +231,28 @@ textarea{min-height:76px;resize:vertical}
     <textarea id="sh-alt" maxlength="300" placeholder="What is in the photo, for people using screen readers and for search engines."></textarea>
   </div>
   <p class="info" id="sh-size"></p>
-  <div class="row"><button class="btn danger" type="button" id="sh-rm">Remove from this page</button></div>
+  <div class="row"><button class="btn" type="button" id="sh-cover" hidden>Use as project cover</button><button class="btn danger" type="button" id="sh-rm">Remove from this page</button></div>
+</aside>
+<aside class="sheet" id="acct" role="dialog" aria-modal="true" aria-labelledby="ac-t" hidden>
+  <div class="hd"><h2 id="ac-t">Account</h2><button class="btn sm" type="button" id="ac-x">Done</button></div>
+  <div class="f" id="ac-dev" hidden>
+    <p class="note">Send Aarin a one-time setup link. He opens it, chooses his own ID and password, and from then on only his sign-in opens Studio. Your developer password stops working at that moment.</p>
+    <p class="note" id="ac-pending" hidden>A setup link is still waiting to be used. Making a new one replaces it.</p>
+    <button class="btn primary" type="button" id="ac-make">Create setup link</button>
+    <div class="linkbox" id="ac-linkbox" hidden><input type="text" id="ac-link" readonly aria-label="Setup link"><button class="btn" type="button" id="ac-copy">Copy</button></div>
+    <p class="info" id="ac-exp"></p>
+  </div>
+  <form class="f" id="ac-own" autocomplete="on" hidden>
+    <p class="note">Signed in as <b id="ac-user"></b>. This device stays signed in.</p>
+    <input type="text" id="ac-uname" name="username" autocomplete="username" hidden>
+    <span class="lab">Change password</span>
+    <div class="f"><label class="lab" for="ac-cur">Current password</label><input type="password" id="ac-cur" autocomplete="current-password" required></div>
+    <div class="f"><label class="lab" for="ac-new">New password</label><input type="password" id="ac-new" autocomplete="new-password" minlength="10" required></div>
+    <div class="f"><label class="lab" for="ac-new2">New password again</label><input type="password" id="ac-new2" autocomplete="new-password" minlength="10" required></div>
+    <p class="info">At least 10 characters. Your other devices will need to sign in again.</p>
+    <p class="msg err" id="ac-msg" role="alert"></p>
+    <button class="btn primary" type="submit" id="ac-go">Change password</button>
+  </form>
 </aside>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -221,16 +279,56 @@ var SECTIONS=[
   {key:'cover',name:'Cover',hash:'#home',hint:'The home page slideshow. Photos fade from one to the next. Each one can be set to show first at a time of day.'},
   {key:'travel',name:'Travel',hash:'#travel',pid:'travel-diaries',title:'Travel Diaries',kind:'Travel',hint:'Wide photos become the full-width banners; the rest sit in the square grid in this order.'},
   {key:'lifestyle',name:'Lifestyle',hash:'#lifestyle',pid:'lifestyle-portfolio',title:'Lifestyle',kind:'Lifestyle',hint:'Whole photos, never cropped, in rows of three (two on phones) of equal height. Photos next to each other share a row, so place similar shapes and tones together.'},
+  {key:'work',name:'Work',hash:'#work',hint:'Each project appears on the Work page with its cover in a landscape 3:2 frame, in this order. Drag to reorder, or tap a project to open it and edit its photos.'},
   {key:'hotels',name:'Hotels',hash:'#hotels',pid:'hotel-portfolio',title:'Hotels',kind:'Hotels',hint:'A loose collage. Each photo keeps its own shape; the layout follows this order, so place photos of a similar tone next to each other.'}
 ];
-var SEC=SECTIONS[1],PUB=null,PUBV='',D=null,setup={password:false,storage:false},dirty=false,busy=0;
+var SEC=SECTIONS[1],PUB=null,PUBV='',D=null,setup={password:false,storage:false,owner:false,invite:false},dirty=false,busy=0,WHO=null,USER=null;
+var WP=null;/* Work: the project open in Studio, or null for the list of projects */
 var DKEY='ah-studio-draft';
 
 /* ---------- sign in ---------- */
-function showGate(){$('app').hidden=true;$('gate').hidden=false;$('login').hidden=!setup.password;$('nosetup').hidden=setup.password;if(setup.password)setTimeout(function(){$('pw').focus();},30);}
+var INVITE=(location.hash.match(/^#invite=([A-Za-z0-9_-]{20,})$/)||[])[1]||'';
+function gateShow(id){['login','claim','badlink','nosetup'].forEach(function(k){$(k).hidden=k!==id;});$('app').hidden=true;$('gate').hidden=false;}
+function showGate(){
+  if(!setup.password||!setup.storage){gateShow('nosetup');return;}
+  if(INVITE){api('/api/access?invite='+encodeURIComponent(INVITE)).then(function(j){if(j.valid){gateShow('claim');setTimeout(function(){$('c-user').focus();},30);}else gateShow('badlink');},function(){gateShow('badlink');});return;}
+  gateShow('login');$('user-f').hidden=!setup.owner;$('user').required=!!setup.owner;$('login-help').hidden=!setup.owner;
+  setTimeout(function(){(setup.owner&&!$('user').value?$('user'):$('pw')).focus();},30);}
+function signedIn(j){WHO=j.who||null;USER=j.user||null;if(j.setup)setup=j.setup;}
 $('login').addEventListener('submit',function(e){e.preventDefault();var b=$('login-go');b.disabled=true;$('login-msg').textContent='';
-  api('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})}).then(function(j){setup=j.setup||setup;$('pw').value='';start();},function(err){$('login-msg').textContent=err.message;}).then(function(){b.disabled=false;});});
+  api('/api/login',{method:'POST',body:JSON.stringify({user:$('user').value,password:$('pw').value})}).then(function(j){signedIn(j);$('pw').value='';start();},function(err){$('login-msg').textContent=err.message;}).then(function(){b.disabled=false;});});
+$('claim').addEventListener('submit',function(e){e.preventDefault();var m=$('claim-msg');m.textContent='';
+  var u=$('c-user').value.trim(),p1=$('c-pw').value,p2=$('c-pw2').value;
+  if(/\s/.test(u)||u.length<3){m.textContent='Choose an ID of at least 3 characters, without spaces.';return;}
+  if(p1.length<10){m.textContent='Use at least 10 characters for the password.';return;}
+  if(p1!==p2){m.textContent='The two passwords are not the same.';return;}
+  var b=$('claim-go');b.disabled=true;
+  api('/api/access',{method:'POST',body:JSON.stringify({action:'claim',token:INVITE,user:u,password:p1})}).then(function(j){
+    INVITE='';history.replaceState(null,'',location.pathname);WHO='owner';USER=j.user;setup.owner=true;setup.invite=false;$('c-pw').value=$('c-pw2').value='';
+    start();toast('Your sign-in is ready. Only your ID and password open Studio now.');},
+    function(err){if(err.status===410){INVITE='';gateShow('badlink');return;}m.textContent=err.message;}).then(function(){b.disabled=false;});});
 $('signout').addEventListener('click',function(){api('/api/login',{method:'DELETE'}).then(function(){location.reload();},function(){location.reload();});});
+
+/* ---------- hand over (developer) and account (owner) ---------- */
+function openAcct(){var dev=WHO==='dev';$('ac-t').textContent=dev?'Hand over Studio':'Account';$('ac-dev').hidden=!dev;$('ac-own').hidden=dev;
+  $('ac-pending').hidden=!(dev&&setup.invite);$('ac-msg').textContent='';
+  if(!dev){$('ac-user').textContent=USER||'';$('ac-uname').value=USER||'';}
+  $('scrim').hidden=false;$('acct').hidden=false;$('ac-x').focus();}
+function closeAcct(){$('acct').hidden=true;if($('sheet').hidden)$('scrim').hidden=true;}
+$('handover').addEventListener('click',openAcct);$('account').addEventListener('click',openAcct);$('ac-x').addEventListener('click',closeAcct);
+$('ac-make').addEventListener('click',function(){var b=this;b.disabled=true;
+  api('/api/access',{method:'POST',body:JSON.stringify({action:'invite'})}).then(function(j){
+    setup.invite=true;$('ac-link').value=location.origin+'/studio#invite='+j.token;$('ac-linkbox').hidden=false;$('ac-pending').hidden=true;
+    $('ac-exp').textContent='It never expires and works once, for the person who opens it first. Send it to Aarin privately.';$('ac-link').select();},
+    function(e){if(e.status===401){toast(e.message);showGate();return;}toast(e.message);}).then(function(){b.disabled=false;});});
+$('ac-copy').addEventListener('click',function(){var v=$('ac-link').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast('Link copied');},function(){$('ac-link').select();document.execCommand('copy');toast('Link copied');});});
+$('ac-own').addEventListener('submit',function(e){e.preventDefault();var m=$('ac-msg');m.textContent='';var n1=$('ac-new').value,n2=$('ac-new2').value;
+  if(n1.length<10){m.textContent='Use at least 10 characters for the new password.';return;}
+  if(n1!==n2){m.textContent='The two new passwords are not the same.';return;}
+  var b=$('ac-go');b.disabled=true;
+  api('/api/access',{method:'POST',body:JSON.stringify({action:'password',current:$('ac-cur').value,next:n1})}).then(function(){
+    $('ac-cur').value=$('ac-new').value=$('ac-new2').value='';closeAcct();toast('Password changed.');},
+    function(err){if(err.status===401&&/sign in/i.test(err.message)){toast(err.message);showGate();return;}m.textContent=err.message;}).then(function(){b.disabled=false;});});
 
 /* ---------- content ---------- */
 function load(){
@@ -244,16 +342,34 @@ function load(){
 }
 function proj(sec,make){if(!sec.pid)return null;for(var i=0;i<D.projects.length;i++)if(D.projects[i].id===sec.pid)return D.projects[i];
   if(!make)return null;var p={id:sec.pid,title:sec.title,kind:sec.kind,place:'',credit:'',note:'',lines:[],loc:'',year:'',cover:'',media:[]};D.projects.push(p);return p;}
-function items(sec,make){if(sec.key==='cover')return D.covers;var p=proj(sec,make);return p?p.media:[];}
+function items(sec,make){if(sec.key==='cover')return D.covers;if(sec.key==='work'){if(WP){var w=wproj(WP);return w?w.media:[];}return works();}var p=proj(sec,make);return p?p.media:[];}
+/* Work: projects of kind Work, in the order they appear on the website */
+function works(){return D.projects.filter(function(p){return p.kind==='Work';});}
+function wproj(id){for(var i=0;i<D.projects.length;i++)if(D.projects[i].id===id&&D.projects[i].kind==='Work')return D.projects[i];return null;}
+function setWorks(list){D.projects=D.projects.filter(function(p){return p.kind!=='Work';}).concat(list);}
+function isWorkList(){return SEC.key==='work'&&!WP;}
+function coverOfP(p){var m=null;p.media.forEach(function(x){if(x.id===p.cover)m=x;});return m||p.media[0]||null;}
+var RESERVED=['home','overview','work','travel','lifestyle','hotels','contact','studio','review','rajasthan','films','night-skies','editorial','portfolios','journeys','about','commissions','preview'];
+function slugFor(title){var b=String(title).toLowerCase();try{b=b.normalize('NFKD').replace(/[\u0300-\u036f]/g,'');}catch(_){}
+  b=b.replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,56).replace(/-+$/,'');
+  if(b.length<6)b=(b?b+'-':'')+'project';if(RESERVED.indexOf(b)>-1)b+='-work';
+  var ids={};D.projects.forEach(function(p){ids[p.id]=1;});var id=b,n=2;while(ids[id])id=b+'-'+(n++);return id;}
+function curHash(){return SEC.key==='work'&&WP?'#'+WP:SEC.hash;}
 function libOf(x){return x.fw?{fw:x.fw,b:x.b,ar:x.ar}:(D.lib[x.id]||{});}
 function arOf(x){var L=libOf(x);return x.ar||L.ar||0.8;}
 function changed(){dirty=true;ss(function(){localStorage.setItem(DKEY,JSON.stringify({base:PUBV,data:D}));});status();sendPreview();}
 function status(){var s=$('st');s.className='st'+(dirty?' dirty':'');
-  s.textContent=dirty?'Changes not published yet':(JUST?'Published. The website updates in about a minute.':'Up to date');
+  s.textContent=dirty?'Changes not published yet':(JUST?'Published. The website updates in about 30 seconds.':'Up to date');
   $('publish').disabled=!dirty||busy>0||!setup.storage;$('discard').hidden=!dirty;
   $('add').disabled=!setup.storage;$('add-l').style.opacity=setup.storage?'':'.45';
   if(!setup.storage)$('hint').textContent='Saving is not connected yet, so changes cannot be published.';}
-var JUST=false;
+var JUST=false,LIVE=0;
+/* after publishing, watch the live page until the update is there */
+function watchLive(rev){var my=++LIVE,t0=Date.now();
+  (function poll(){if(my!==LIVE)return;
+    fetch('/?live='+Date.now(),{cache:'no-store',credentials:'omit'}).then(function(r){return r.text();}).then(function(t){
+      if(my!==LIVE)return;if(t.indexOf('"rev":"'+rev+'"')>-1){if(!dirty){$('st').textContent='Live on the website now';$('st').className='st live';}toast('Your update is live on the website.');return;}
+      if(Date.now()-t0<300000)setTimeout(poll,4000);},function(){if(Date.now()-t0<300000)setTimeout(poll,6000);});})();}
 $('discard').addEventListener('click',function(){var b=this;if(!b._arm){b._arm=1;b.textContent='Tap again to discard';setTimeout(function(){b._arm=0;b.textContent='Discard changes';},3000);return;}
   b._arm=0;b.textContent='Discard changes';D=JSON.parse(JSON.stringify(PUB));D._new=[];dirty=false;ss(function(){localStorage.removeItem(DKEY);});render();status();sendPreview();toast('Changes discarded');});
 $('publish').addEventListener('click',function(){
@@ -261,33 +377,54 @@ $('publish').addEventListener('click',function(){
   out.projects=out.projects.filter(function(p){return p.media.length||p.id!=='lifestyle-portfolio';});
   out.projects.forEach(function(p){if(!p.media.some(function(m){return m.id===p.cover;}))p.cover=p.media[0]?p.media[0].id:'';});
   if(!out.covers.length){toast('Keep at least one cover photo.');return;}
+  var untitled=out.projects.filter(function(p){return p.kind==='Work'&&!String(p.title||'').trim();})[0];
+  if(untitled){SEC=SECTIONS.filter(function(s){return s.key==='work';})[0];WP=untitled.id;render();sendPreview();toast('Give this project a title before publishing.');$('wp-title').focus();return;}
+  out.projects.forEach(function(p){if(p.kind==='Work')p.title=String(p.title).trim();});
+  out.rev=Math.random().toString(36).slice(2,12)+Date.now().toString(36);
   var b=$('publish');b.disabled=true;b.textContent='Publishing…';
   api('/api/content',{method:'POST',body:JSON.stringify({data:out,files:files})}).then(function(j){
     PUB=out;PUBV=j.version;D=JSON.parse(JSON.stringify(out));D._new=[];dirty=false;JUST=true;ss(function(){localStorage.removeItem(DKEY);});
-    status();$('st').className='st live';toast('Published. The website updates in about a minute.');},
+    status();$('st').className='st live';toast('Published. The website updates in about 30 seconds.');watchLive(out.rev);},
     function(e){if(e.status===401){toast(e.message);showGate();return;}toast(e.message);}).then(function(){b.textContent='Publish';status();});
 });
 
 /* ---------- tabs + tiles ---------- */
-function renderTabs(){var t=$('tabs');t.textContent='';SECTIONS.forEach(function(s){var n=items(s).length;var b=el('button',{type:'button',role:'tab','aria-selected':String(s===SEC)},[document.createTextNode(s.name),el('span',{cls:'n',text:String(n)})]);
-  b.addEventListener('click',function(){SEC=s;render();sendPreview();});t.appendChild(b);});}
+function renderTabs(){var t=$('tabs');t.textContent='';SECTIONS.forEach(function(s){var n=s.key==='work'?works().length:items(s).length;var b=el('button',{type:'button',role:'tab','aria-selected':String(s===SEC)},[document.createTextNode(s.name),el('span',{cls:'n',text:String(n)})]);
+  b.addEventListener('click',function(){SEC=s;WP=null;$('np').hidden=true;render();sendPreview();});t.appendChild(b);});}
 var toneCache={};
 function toneOf(src,cb){if(toneCache[src]){cb(toneCache[src]);return;}var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var c=ss(function(){var cv=document.createElement('canvas');cv.width=cv.height=8;var x=cv.getContext('2d');x.drawImage(i,0,0,8,8);var d=x.getImageData(0,0,8,8).data,r=0,g=0,b=0;for(var k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2];}var n=d.length/4;return 'rgb('+Math.round(r/n)+','+Math.round(g/n)+','+Math.round(b/n)+')';});if(c){toneCache[src]=c;cb(c);}};i.src=src;}
 var GRIP='<svg viewBox="0 0 14 14" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="3" r="1.2"/><circle cx="9" cy="3" r="1.2"/><circle cx="5" cy="7" r="1.2"/><circle cx="9" cy="7" r="1.2"/><circle cx="5" cy="11" r="1.2"/><circle cx="9" cy="11" r="1.2"/></g></svg>';
 function render(){
+  if(WP&&!wproj(WP))WP=null;
   renderTabs();var list=items(SEC),box=$('tiles'),tone=$('tone');box.textContent='';tone.textContent='';
-  $('count').textContent=list.length+' photo'+(list.length===1?'':'s');$('hint').textContent=SEC.hint+' Drag to reorder, or tap a photo to set its exact position.';
+  var wl=isWorkList(),wp=SEC.key==='work'&&WP?wproj(WP):null;
+  box.classList.toggle('wl',wl);tone.hidden=wl;$('np-open').hidden=!wl;$('add-l').hidden=wl;$('wph').hidden=!wp;if(!wl)$('np').hidden=true;
+  if(wp&&document.activeElement!==$('wp-title'))$('wp-title').value=wp.title||'';
+  if(wl){renderWorks(list,box);status();return;}
+  $('count').textContent=list.length+' photo'+(list.length===1?'':'s');
+  $('hint').textContent=wp?'Photos keep their own shape in a loose collage, in this order. The project cover is marked; tap a photo to make it the cover, set its position or remove it.'+(list.length?'':' A project without photos stays hidden on the website.'):SEC.hint+' Drag to reorder, or tap a photo to set its exact position.';
   if(!list.length)box.appendChild(el('p',{cls:'empty',text:'No photos here yet. Add photos, or drop them onto this area.'}));
   list.forEach(function(x,i){var src=thumb(x.id,libOf(x)),a=arOf(x);
     var sw=el('div',{cls:'sw'}),bar=el('i');tone.appendChild(bar);
-    var t=el('div',{cls:'tile',tabindex:'0',role:'button','aria-label':'Photo '+(i+1)+(x.alt?': '+x.alt:'')},[el('div',{cls:'im'},[el('img',{src:src,alt:'',loading:'lazy'})]),el('span',{cls:'no',text:String(i+1)}),el('span',{cls:'or',text:a>=1.1?'WIDE':'TALL'}),sw]);
+    var isCv=wp&&coverOfP(wp)===x;
+    var t=el('div',{cls:'tile',tabindex:'0',role:'button','aria-label':'Photo '+(i+1)+(isCv?' (cover)':'')+(x.alt?': '+x.alt:'')},[el('div',{cls:'im'},[el('img',{src:src,alt:'',loading:'lazy'})]),el('span',{cls:'no',text:String(i+1)}),el('span',{cls:'or',text:isCv?'COVER':a>=1.1?'WIDE':'TALL'}),sw]);
     var h=el('button',{type:'button',cls:'h','aria-label':'Drag to move'});h.innerHTML=GRIP;t.appendChild(h);
     t.dataset.i=String(i);box.appendChild(t);
     toneOf(src,function(c){sw.style.background=c;bar.style.background=c;});
   });
   status();
 }
-function move(from,to){var list=items(SEC);to=Math.max(0,Math.min(list.length-1,to));if(from===to)return;var x=list.splice(from,1)[0];list.splice(to,0,x);changed();render();}
+function renderWorks(list,box){
+  $('count').textContent=list.length+' project'+(list.length===1?'':'s');$('hint').textContent=SEC.hint;
+  if(!list.length)box.appendChild(el('p',{cls:'empty',text:'No projects yet. Create one with New project.'}));
+  list.forEach(function(p,i){var c=coverOfP(p),n=p.media.length;
+    var im=el('div',{cls:'im'});if(c)im.appendChild(el('img',{src:thumb(c.id,libOf(c)),alt:'',loading:'lazy'}));
+    var t=el('div',{cls:'tile wt',tabindex:'0',role:'button','aria-label':'Project '+(i+1)+': '+(p.title||'Untitled')+', '+n+' photo'+(n===1?'':'s')},
+      [im,el('span',{cls:'no',text:String(i+1)}),el('span',{cls:'or',text:n?n+' PHOTO'+(n===1?'':'S'):'HIDDEN · NO PHOTOS'}),el('span',{cls:'tl'+(p.title?'':' none'),text:p.title||'Untitled'})]);
+    var h=el('button',{type:'button',cls:'h','aria-label':'Drag to move'});h.innerHTML=GRIP;t.appendChild(h);t.dataset.i=String(i);box.appendChild(t);});
+}
+function openWork(i){var p=works()[i];if(!p)return;WP=p.id;render();sendPreview();$('tiles').scrollTop=0;}
+function move(from,to){var list=items(SEC);to=Math.max(0,Math.min(list.length-1,to));if(from===to)return;var x=list.splice(from,1)[0];list.splice(to,0,x);if(isWorkList())setWorks(list);changed();render();}
 
 /* drag to reorder: mouse anywhere on the photo; touch on the grip */
 (function(){
@@ -306,15 +443,15 @@ function move(from,to){var list=items(SEC);to=Math.max(0,Math.min(list.length-1,
   function end(e){if(!drag||(e&&e.pointerId!==drag.id))return;var d=drag;drag=null;
     if(!d.on)return;d.g.remove();d.t.classList.remove('ph');var to=[].indexOf.call(box.querySelectorAll('.tile'),d.t);d.t._moved=true;setTimeout(function(){d.t._moved=false;},0);move(d.from,to);}
   window.addEventListener('pointerup',end);window.addEventListener('pointercancel',function(e){if(drag&&drag.on){drag.g.remove();drag.t.classList.remove('ph');drag=null;render();}else drag=null;});
-  box.addEventListener('click',function(e){var t=e.target.closest('.tile');if(!t||t._moved||e.target.closest('.h'))return;openSheet(+t.dataset.i);});
+  box.addEventListener('click',function(e){var t=e.target.closest('.tile');if(!t||t._moved||e.target.closest('.h'))return;if(isWorkList())openWork(+t.dataset.i);else openSheet(+t.dataset.i);});
   box.addEventListener('keydown',function(e){var t=e.target.closest('.tile');if(!t)return;var i=+t.dataset.i;
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet(i);}
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();if(isWorkList())openWork(i);else openSheet(i);}
     else if(e.altKey&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();move(i,i+(e.key==='ArrowLeft'?-1:1));var n=$('tiles').querySelector('.tile[data-i="'+Math.max(0,Math.min(items(SEC).length-1,i+(e.key==='ArrowLeft'?-1:1)))+'"]');if(n)n.focus();}});
   /* drop files to upload */
   var L=$('left');
   L.addEventListener('dragover',function(e){if(e.dataTransfer&&[].indexOf.call(e.dataTransfer.types,'Files')>-1){e.preventDefault();L.classList.add('drop');}});
   L.addEventListener('dragleave',function(e){if(e.target===L||!L.contains(e.relatedTarget))L.classList.remove('drop');});
-  L.addEventListener('drop',function(e){L.classList.remove('drop');if(!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();addFiles(e.dataTransfer.files);});
+  L.addEventListener('drop',function(e){L.classList.remove('drop');if(!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();if(isWorkList()){toast('Open a project first, then add its photos.');return;}addFiles(e.dataTransfer.files);});
 })();
 
 /* ---------- one photo ---------- */
@@ -324,12 +461,14 @@ function openSheet(i){CUR=i;var list=items(SEC),x=list[i];if(!x)return;var L=lib
   $('sh-pos').value=String(i+1);$('sh-pos').max=String(list.length);$('sh-of').textContent='of '+list.length;
   $('sh-alt').value=x.alt||'';$('sh-slot-f').hidden=!cover;$('sh-focus-hint').hidden=!cover;$('sh-big').classList.toggle('focus',cover);
   if(cover){$('sh-slot').value=x.slot||'day';placeDot(x.pos||'50% 50%');}else $('sh-dot').hidden=true;
+  var wp=SEC.key==='work'&&WP?wproj(WP):null;$('sh-cover').hidden=!wp;if(wp){var isc=coverOfP(wp)===x;$('sh-cover').disabled=isc;$('sh-cover').textContent=isc?'This is the project cover':'Use as project cover';}
+  $('sh-rm').textContent=wp?'Remove from this project':'Remove from this page';
   $('sh-size').textContent=(L.fw?'Shown up to '+L.fw+' px wide · ':'')+(arOf(x)>=1.1?'Wide':'Tall')+' photo';
   $('scrim').hidden=false;$('sheet').hidden=false;$('sh-x').focus();}
 function closeSheet(){$('scrim').hidden=true;$('sheet').hidden=true;var t=$('tiles').querySelector('.tile[data-i="'+CUR+'"]');if(t)t.focus();CUR=-1;}
 function placeDot(pos){var m=String(pos).match(/(\d+)% (\d+)%/),d=$('sh-dot');if(!m){d.hidden=true;return;}d.hidden=false;d.style.left=m[1]+'%';d.style.top=m[2]+'%';}
-$('sh-x').addEventListener('click',closeSheet);$('scrim').addEventListener('click',closeSheet);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sheet').hidden)closeSheet();});
+$('sh-x').addEventListener('click',closeSheet);$('scrim').addEventListener('click',function(){if(!$('acct').hidden)closeAcct();else closeSheet();});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!$('acct').hidden)closeAcct();else if(!$('sheet').hidden)closeSheet();});
 function relocate(to){var i=CUR;move(i,to);CUR=Math.max(0,Math.min(items(SEC).length-1,to));openSheet(CUR);}
 $('sh-up').addEventListener('click',function(){relocate(CUR-1);});
 $('sh-down').addEventListener('click',function(){relocate(CUR+1);});
@@ -340,18 +479,31 @@ $('sh-alt').addEventListener('input',function(){var x=items(SEC)[CUR];if(!x)retu
 $('sh-slot').addEventListener('change',function(){var x=items(SEC)[CUR];if(!x)return;x.slot=this.value;changed();});
 $('sh-big').addEventListener('click',function(e){if(SEC.key!=='cover')return;var x=items(SEC)[CUR];if(!x)return;var r=$('sh-img').getBoundingClientRect();
   var px=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*100),py=Math.round(Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))*100);x.pos=px+'% '+py+'%';placeDot(x.pos);changed();});
-$('sh-rm').addEventListener('click',function(){var b=this;if(!b._arm){b._arm=1;b.textContent='Tap again to remove';setTimeout(function(){b._arm=0;b.textContent='Remove from this page';},3000);return;}
-  b._arm=0;b.textContent='Remove from this page';items(SEC).splice(CUR,1);closeSheet();changed();render();toast('Removed. Publish to update the website.');});
+$('sh-rm').addEventListener('click',function(){var b=this,lab=SEC.key==='work'?'Remove from this project':'Remove from this page';if(!b._arm){b._arm=1;b.textContent='Tap again to remove';setTimeout(function(){b._arm=0;b.textContent=lab;},3000);return;}
+  b._arm=0;b.textContent=lab;var gone=items(SEC).splice(CUR,1)[0],wp=SEC.key==='work'&&WP?wproj(WP):null;if(wp&&gone&&wp.cover===gone.id)wp.cover=wp.media[0]?wp.media[0].id:'';
+  closeSheet();changed();render();toast('Removed. Publish to update the website.');});
+$('sh-cover').addEventListener('click',function(){var wp=wproj(WP),x=items(SEC)[CUR];if(!wp||!x)return;wp.cover=x.id;changed();render();openSheet(CUR);toast('Cover changed. It shows on the Work page in a 3:2 frame.');});
+/* ---------- Work: new project, title, remove ---------- */
+$('np-open').addEventListener('click',function(){$('np').hidden=false;$('np-t').value='';$('np-t').focus();});
+$('np-x').addEventListener('click',function(){$('np').hidden=true;});
+$('np').addEventListener('submit',function(e){e.preventDefault();var t=$('np-t').value.replace(/\s+/g,' ').trim();if(!t){$('np-t').focus();return;}
+  var p={id:slugFor(t),title:t,kind:'Work',place:'',credit:'',note:'',lines:[],loc:'',year:'',cover:'',media:[]};
+  setWorks([p].concat(works()));$('np').hidden=true;WP=p.id;changed();render();sendPreview();toast('Project created. Add its photos.');});
+$('wp-back').addEventListener('click',function(){WP=null;render();sendPreview();});
+$('wp-title').addEventListener('input',function(){var p=wproj(WP);if(!p)return;p.title=this.value.replace(/\s+/g,' ').replace(/^\s+/,'');changed();renderTabs();});
+$('wp-title').addEventListener('blur',function(){var p=wproj(WP);if(p){p.title=p.title.trim();this.value=p.title;}});
+$('wp-rm').addEventListener('click',function(){var b=this;if(!b._arm){b._arm=1;b.textContent='Tap again to remove';setTimeout(function(){b._arm=0;b.textContent='Remove project';},3000);return;}
+  b._arm=0;b.textContent='Remove project';var id=WP;D.projects=D.projects.filter(function(p){return p.id!==id;});WP=null;changed();render();sendPreview();toast('Project removed. Publish to update the website.');});
 
 /* ---------- add photos ----------
    Each photo is prepared here, in the browser, from the original file: the same sizes and quality as the rest of the
    website (WebP, quality 90, up to 3200 px; 3840 px for covers). Only those files are saved. */
 $('add').addEventListener('change',function(){if(this.files.length)addFiles(this.files);this.value='';});
 var queue=[],running=0,MAXB=4.3*1024*1024;
-function addFiles(files){if(!setup.storage){toast('Saving is not connected yet.');return;}
+function addFiles(files){if(!setup.storage){toast('Saving is not connected yet.');return;}if(isWorkList()){toast('Open a project first, then add its photos.');return;}
   [].forEach.call(files,function(f){if(f.type&&!/^image\//.test(f.type)){toast(f.name+' is not a photo.');return;}
     var row=el('div',{cls:'up'},[el('span',{text:f.name}),el('span',{cls:'s',text:'Waiting'}),el('div',{cls:'pb'},[el('i')])]);$('ups').appendChild(row);
-    queue.push({f:f,row:row,sec:SEC});});pump();}
+    queue.push({f:f,row:row,sec:SEC,wp:SEC.key==='work'?WP:null});});pump();}
 function pump(){while(running<1&&queue.length){var job=queue.shift();running++;busy++;status();one(job).then(function(){},function(){}).then(function(){running--;busy--;status();pump();});}}
 function uid(){var a=new Uint8Array(16);crypto.getRandomValues(a);return [].map.call(a,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
 var WK=null,wq={},wn=0;
@@ -369,8 +521,11 @@ function one(job){var f=job.f,row=job.row,s=row.querySelector('.s'),bar=row.quer
   return Promise.resolve().then(function(){if(!window.AHPica)throw new Error('Studio did not finish loading. Reload the page.');return decode(f);})
   .then(function(r){d=r;var W=d.img.naturalWidth,H=d.img.naturalHeight;if(!W||!H)throw new Error('This file could not be opened.');
     var ar=W/H,cap=cover?3840:3200,fw=W>=H?Math.min(W,cap):Math.min(W,Math.round(cap*ar)),ws=wlist(fw).reverse(),id=uid(),saved=[];
-    var big=canvas(fw,Math.max(1,Math.round(fw/ar)));pg(10,'Preparing full quality');
+    var big=canvas(fw,Math.max(1,Math.round(fw/ar))),q='';pg(10,'Preparing full quality');
     return pica().resize(d.img,big,{filter:'lanczos3'}).then(function(){URL.revokeObjectURL(d.url);d=null;
+      /* a tiny blurred preview, shown on the website while the photo loads */
+      try{var tw=ar>=1?20:Math.max(1,Math.round(20*ar)),th=ar>=1?Math.max(1,Math.round(20/ar)):20,tc=canvas(tw,th),tx=tc.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(big,0,0,tw,th);
+        q=tc.toDataURL('image/webp',0.45);if(q.indexOf('data:image/webp')!==0)q=tc.toDataURL('image/jpeg',0.5);if(q.length>1400)q='';}catch(_){q='';}
       var k=0;
       function next(){if(k>=ws.length)return Promise.resolve();var w=ws[k],cv=w===fw?big:canvas(w,Math.max(1,Math.round(w/ar)));
         return (cv===big?Promise.resolve():pica().resize(big,cv,{filter:'lanczos3'})).then(function(){
@@ -379,12 +534,12 @@ function one(job){var f=job.f,row=job.row,s=row.querySelector('.s'),bar=row.quer
           pg(15+80*(k+0.6)/ws.length,'Saving '+(k+1)+' of '+ws.length);
           return put('img/'+id+'-'+w+'.webp',bytes);}).then(function(r){saved.push({path:r.path,sha:r.sha});k++;pg(15+80*k/ws.length);return next();});}
       return next();
-    }).then(function(){return {id:id,fw:fw,ar:Math.round(ar*10000)/10000,saved:saved};});})
+    }).then(function(){var o={id:id,fw:fw,ar:Math.round(ar*10000)/10000,saved:saved};if(q)o.q=q;return o;});})
   .then(function(r){pg(100,'Added');
     D._new=(D._new||[]).concat(r.saved);rebuildSaved();
-    if(cover)D.covers.push({id:r.id,fw:r.fw,ar:r.ar,alt:'',pos:'50% 50%',slot:'day'});
-    else{D.lib[r.id]={fw:r.fw,ar:r.ar};items(job.sec,true).push({id:r.id,t:'i',o:r.ar>=1.1?'l':'p',alt:'',ar:r.ar});}
-    changed();if(job.sec===SEC)render();else renderTabs();setTimeout(function(){row.remove();},2500);})
+    if(cover){var cv0={id:r.id,fw:r.fw,ar:r.ar,alt:'',pos:'50% 50%',slot:'day'};if(r.q)cv0.q=r.q;D.covers.push(cv0);}
+    else{D.lib[r.id]={fw:r.fw,ar:r.ar};if(r.q)D.lib[r.id].q=r.q;var tgt=job.sec.key==='work'?(wproj(job.wp)||{media:[]}).media:items(job.sec,true);tgt.push({id:r.id,t:'i',o:r.ar>=1.1?'l':'p',alt:'',ar:r.ar});}
+    changed();if(job.sec===SEC&&(job.sec.key!=='work'||job.wp===WP))render();else renderTabs();setTimeout(function(){row.remove();},2500);})
   .catch(function(e){if(d)URL.revokeObjectURL(d.url);row.classList.add('err');s.textContent=e.status===401?'Signed out. Sign in again.':(e.message||'Failed');bar.style.width='0';throw e;});}
 window.addEventListener('beforeunload',function(e){if(busy>0){e.preventDefault();e.returnValue='';}});
 
@@ -397,15 +552,16 @@ window.addEventListener('resize',fit);
 [].forEach.call(document.querySelectorAll('[data-d]'),function(b){b.addEventListener('click',function(){dev=b.dataset.d;[].forEach.call(document.querySelectorAll('[data-d]'),function(x){x.setAttribute('aria-pressed',String(x===b));});fit();});});
 [].forEach.call(document.querySelectorAll('[data-m]'),function(b){b.addEventListener('click',function(){$('work').dataset.m=b.dataset.m;[].forEach.call(document.querySelectorAll('[data-m]'),function(x){x.setAttribute('aria-pressed',String(x===b));});fit();});});
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data)return;if(e.data.type==='ah-ready'){ready=true;sendPreview(true);}});
-function sendPreview(now){clearTimeout(pt);var f=function(){var w=$('pv').contentWindow;if(!ready||!w||!D)return;w.postMessage({type:'ah-draft',data:D,hash:SEC.hash,local:SAVED},location.origin);};if(now)f();else pt=setTimeout(f,200);}
+function sendPreview(now){clearTimeout(pt);var f=function(){var w=$('pv').contentWindow;if(!ready||!w||!D)return;w.postMessage({type:'ah-draft',data:D,hash:curHash(),local:SAVED},location.origin);};if(now)f();else pt=setTimeout(f,200);}
 
 /* ---------- start ---------- */
 function start(){
-  load().then(function(){$('gate').hidden=true;$('app').hidden=false;render();fit();
-    if(!$('pv').getAttribute('src')){ready=false;$('pv').src='/?preview=1'+SEC.hash;}else sendPreview(true);},
+  load().then(function(){$('gate').hidden=true;$('app').hidden=false;$('handover').hidden=WHO!=='dev';$('account').hidden=WHO!=='owner';render();fit();
+    if(!$('pv').getAttribute('src')){ready=false;$('pv').src='/?preview=1'+curHash();}else sendPreview(true);},
     function(e){if(e.status===401){showGate();return;}toast('Could not load the content: '+e.message);});
 }
-api('/api/login').then(function(j){setup=j.setup||setup;if(j.signedIn)start();else showGate();},function(){setup={password:false,storage:false};showGate();});
+api('/api/login').then(function(j){signedIn(j);if(j.signedIn&&!(INVITE&&WHO==='dev'))start();else showGate();},
+  function(){$('nosetup-p').textContent='Studio could not be reached. Check the connection and reload the page.';gateShow('nosetup');});
 })();
 </script>
 </body>
