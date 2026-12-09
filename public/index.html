@@ -187,6 +187,11 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-wrap:balance;margin:0;c
 .wcard:focus-visible{outline:none}.wcard:focus-visible .ph{outline:1px solid var(--heading);outline-offset:4px}
 .p-work .p-title{padding-block:clamp(28px,4.4vw,64px) clamp(28px,4vw,56px)}
 .p-work .p-title .credit{order:-1}
+/* a photo still loading stays hidden on the plain background, then fades in quickly once fully decoded */
+img.ld{transition:opacity .35s cubic-bezier(.25,.1,.25,1),transform .9s ease}
+img.ld:not(.ok){opacity:0!important}
+html.fx img.ld.now,img.ld.now{transition:none!important}
+@media (prefers-reduced-motion:reduce){img.ld{transition:none}}
 .empty{margin:0;padding:40px 24px;border:1px dashed var(--line);text-align:center;color:var(--muted);grid-column:1/-1}
 
 /* lightbox */
@@ -258,9 +263,9 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-wrap:balance;margin:0;c
 body.on-home .foot .credit{display:block}
 
 /* reveals, card-to-project, light painting */
-/* darkroom develop: photos arrive as a dim warm print and come up to full exposure */
-html.fx .rvi img,html.fx .rvi video,html.fx img.rvi{filter:sepia(.5) brightness(.45) contrast(.8) saturate(.6) blur(2px);transform:scale(1.03);transition:filter 1.1s cubic-bezier(.3,.1,.2,1) var(--d,0s),transform 1.1s cubic-bezier(.3,.1,.2,1) var(--d,0s)}
-html.fx .rvi.in img,html.fx .rvi.in video,html.fx img.rvi.in{filter:none;transform:none}
+/* photos fade in gently as they come into view, never blurred or darkened */
+html.fx .rvi img,html.fx .rvi video,html.fx img.rvi{opacity:0;transition:opacity .45s cubic-bezier(.25,.1,.25,1) var(--d,0s),transform .9s ease}
+html.fx .rvi.in img,html.fx .rvi.in video,html.fx img.rvi.in{opacity:1}
 html.fx .card:hover .rvi.in img{transform:scale(1.03);transition-delay:0s;transition-duration:.8s}
 html.fx .pgrid .ph.rvi.in:hover img{transform:scale(1.025);transition-delay:0s;transition-duration:.9s}
 .flip{position:fixed;z-index:25;object-fit:cover;pointer-events:none;margin:0}
@@ -519,9 +524,12 @@ function AH_MAIN(PUB,PREVIEW){
 
   /* ---------- media ---------- */
   function info(m){var L=STATE.lib[m.id]||{};return {s:m.s||L.s||'',fw:m.fw||L.fw||0,p:m.p||L.p||'',b:m.b||L.b||'',q:m.q||L.q||'',fp:L.fp||''};}
-  /* a 20-pixel preview of the photo, stretched and soft, fills the frame until the full photo arrives */
-  function placeholder(i,q,pos){if(!q||i.complete&&i.naturalWidth)return;var s=i.style;s.backgroundImage='url("'+q+'")';s.backgroundSize='cover';s.backgroundPosition=pos||'50% 50%';s.backgroundRepeat='no-repeat';
-    function off(){s.backgroundImage='';}i.addEventListener('load',function(){requestAnimationFrame(off);},{once:true});}
+  /* a photo is never shown half-drawn or blurred: it stays hidden over the plain background until fully decoded.
+     If it was already downloaded (the site loads pages ahead), it appears at once; otherwise it fades in quickly. */
+  function fadeIn(i){if(i.complete&&i.naturalWidth)return;var t0=Date.now();i.classList.add('ld');
+    function show(){if(Date.now()-t0<220){i.classList.add('now');requestAnimationFrame(function(){requestAnimationFrame(function(){i.classList.remove('now');});});}i.classList.add('ok');}
+    i.addEventListener('load',function(){(i.decode?i.decode():Promise.resolve()).then(show,show);},{once:true});
+    i.addEventListener('error',show,{once:true});}
   /* responsive WebP, quality 90, made from the original files: 640/1024/1600/2400/3200 px (3840 for covers) plus the full width.
      The browser picks the file for the screen's real pixel density, so retina screens get full sharpness. */
   var WW=[640,1024,1600,2400,3200,3840];
@@ -535,7 +543,7 @@ function AH_MAIN(PUB,PREVIEW){
   function jpgFallback(i,m,x){if(x.b)return;i.addEventListener('error',function(){if(i.dataset.fb)return;i.dataset.fb='1';i.removeAttribute('srcset');i.src=blob(x.s||m.id);});}
   function imgEl(m,o){
     o=o||{};var x=info(m),a={cls:o.cls,alt:m.alt||'',decoding:'async'};if(!o.pos&&x.fp)o.pos=x.fp;
-    if(x.fw&&!VID[m.id]){a.sizes=o.sizes||'100vw';a.srcset=wset(m.id,x.fw,x.b);a.loading=o.eager?null:'lazy';a.src=wsrc(m.id,wlist(x.fw)[0],x.b);if(o.eager)a.fetchpriority='high';var wi=el('img',a);if(o.pos)wi.style.objectPosition=o.pos;placeholder(wi,x.q,o.pos);jpgFallback(wi,m,x);return wi;}
+    if(x.fw&&!VID[m.id]){a.sizes=o.sizes||'100vw';a.srcset=wset(m.id,x.fw,x.b);a.loading=o.eager?null:'lazy';a.src=wsrc(m.id,wlist(x.fw)[0],x.b);if(o.eager)a.fetchpriority='high';var wi=el('img',a);if(o.pos)wi.style.objectPosition=o.pos;fadeIn(wi);jpgFallback(wi,m,x);return wi;}
     if(x.s&&o.thumb){a.loading=o.eager?null:'lazy';a.src=blob(x.s);}
     else if(x.s&&x.sw&&x.fw&&x.fw>x.sw){a.sizes=o.sizes||'100vw';a.srcset=blob(x.s)+' '+x.sw+'w, '+blob(m.id)+' '+x.fw+'w';a.loading=o.eager?null:'lazy';a.src=blob(x.s);}
     else{a.loading=o.eager?null:'lazy';a.src=blob(m.id);}
@@ -569,8 +577,9 @@ function AH_MAIN(PUB,PREVIEW){
   if(FX)document.documentElement.classList.add('fx');
   var RMAP=FX?new Map():null,PEND=[];
   var RIO=FX?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;(RMAP.get(e.target)||[]).forEach(function(n){n.classList.add('in');});RMAP.delete(e.target);RIO.unobserve(e.target);});},{rootMargin:'0px 0px -6% 0px',threshold:0}):null;
-  function reveal(node,d){node.classList.add('rvi');if(d)node.style.setProperty('--d',d+'s');if(RIO)PEND.push(node);else node.classList.add('in');return node;}
-  function flushReveal(){PEND.splice(0).forEach(function(n){var p=n.parentElement;if(!p||!RIO){n.classList.add('in');return;}var a=RMAP.get(p);if(!a){a=[];RMAP.set(p,a);RIO.observe(p);}a.push(n);});}
+  var DRY=false;
+  function reveal(node,d){if(DRY)return node;node.classList.add('rvi');if(d)node.style.setProperty('--d',d+'s');if(RIO)PEND.push(node);else node.classList.add('in');return node;}
+  function flushReveal(){if(DRY)return;PEND.splice(0).forEach(function(n){var p=n.parentElement;if(!p||!RIO){n.classList.add('in');return;}var a=RMAP.get(p);if(!a){a=[];RMAP.set(p,a);RIO.observe(p);}a.push(n);});}
   function attachPaint(w,c){
     var ctx=c.getContext('2d'),pts=[],run=false,dpr=1,last=0;
     function size(){dpr=Math.min(window.devicePixelRatio||1,2);c.width=Math.max(1,Math.round(w.clientWidth*dpr));c.height=Math.max(1,Math.round(w.clientHeight*dpr));}
@@ -739,8 +748,8 @@ function AH_MAIN(PUB,PREVIEW){
       wrap.appendChild(row);});
     box.appendChild(wrap);
   }
-  function renderIndex(key){
-    var body=$('idx-body');clear(body);LBON=(key==='travel');
+  function renderIndex(key,into){
+    var body=into||$('idx-body');if(!into)clear(body);LBON=(key==='travel');
     if(key==='work'){
       $('idx-title').textContent='Work';
       var wl=workList(),g=el('div',{cls:'wgrid',id:'idx-grid'});
@@ -752,7 +761,7 @@ function AH_MAIN(PUB,PREVIEW){
         g.appendChild(card);
       });
       /* once the covers are in, quietly fetch the opening photo of every project */
-      idle(function(){if(PAGE==='work')wl.forEach(function(p){warmProject(p,1);});},1200);
+      if(!DRY)idle(function(){if(PAGE==='work')wl.forEach(function(p){warmProject(p,1);});},1200);
       if(!wl.length)g.appendChild(el('p',{cls:'empty',text:'New work coming soon.'}));
       body.appendChild(g);
       body.appendChild(el('div',{cls:'touch'},[el('a',{href:'#contact',text:'Get in touch…'})]));
@@ -864,6 +873,14 @@ function AH_MAIN(PUB,PREVIEW){
   /* the photos a project page shows first, fetched ahead so the page opens at once */
   function warmProject(p,n,hi){if(!p||!canWarm())return;var plan=[];buildCollage(null,p.media.filter(function(m){return m.t==='i';}).slice(0,6).map(function(m){return {m:m,p:p};}),WROT,plan);
     plan.slice(0,n||3).forEach(function(c){warmImg(c.m,c.sizes,hi);});}
+  /* load a page's first screen of photos ahead, so it opens complete: the page is laid out off screen with the
+     same code, and its first photos are fetched at exactly the sizes it will ask for */
+  var WARMED={},HOLD=[];
+  function warmPage(key,hi){key=key==='overview'?'':key;if(PREVIEW||WARMED[key]||!canWarm()||!(key===''||CAT[key]||key==='work'))return;WARMED[key]=1;
+    var sLB=LB,sON=LBON,t=$('idx-title'),sT=t.textContent,box=document.createElement('div');DRY=true;
+    try{renderIndex(key,box);}catch(_){}
+    DRY=false;LB=sLB;LBON=sON;t.textContent=sT;
+    [].slice.call(box.querySelectorAll('img'),0,isPhone()?6:9).forEach(function(i){if(!i.getAttribute('srcset'))return;var w=new Image();w.decoding='async';if(hi)w.fetchPriority='high';w.sizes=i.sizes;w.srcset=i.getAttribute('srcset');w.src=i.getAttribute('src');HOLD.push(w);});}
   function renderWork(p){
     var list=workList(),n=findIdx(list,p.id);
     $('project-view').classList.add('p-work');
@@ -977,13 +994,20 @@ function AH_MAIN(PUB,PREVIEW){
     var mainEl=document.querySelector('main'),foot=$('foot'),els=[mainEl,foot].filter(Boolean);
     if(reduce||!mainEl||!mainEl.animate||FLIP||shutBusy||!shutName()||lbOpen){route();return;}
     shutBusy=true;var ease='cubic-bezier(.4,0,.2,1)';
-    var outs=els.map(function(n){return n.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(10px)'}],{duration:220,easing:ease,fill:'forwards'});});
+    /* a plain, quick dissolve between pages: no blur, which is heavy to draw over many photos */
+    var outs=els.map(function(n){return n.animate([{opacity:1},{opacity:0}],{duration:200,easing:ease,fill:'forwards'});});
     outs[0].finished.then(function(){route();
-      var ins=els.map(function(n){var a=n.animate([{opacity:0,filter:'blur(10px)',transform:'translateY(6px)'},{opacity:1,filter:'blur(0px)',transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});outs.forEach(function(o){o.cancel();});return a;});
+      var ins=els.map(function(n){var a=n.animate([{opacity:0},{opacity:1}],{duration:380,easing:'cubic-bezier(.25,.1,.25,1)',fill:'forwards'});outs.forEach(function(o){o.cancel();});return a;});
       ins[0].finished.then(function(){ins.forEach(function(a){a.cancel();});shutBusy=false;},function(){shutBusy=false;});
     },function(){shutBusy=false;route();});
   }
   window.addEventListener('hashchange',shutterRoute);
+  /* pages and projects load ahead: on hover, touch or keyboard focus of a link, and quietly for every page once the site is idle */
+  function warmFromLink(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var k=a.getAttribute('href').slice(1);
+    if(k==='overview'||k==='work'||CAT[k])warmPage(k,true);else{var n=findIdx(STATE.projects,k);if(n>-1)warmProject(STATE.projects[n],3,true);}}
+  document.addEventListener('pointerover',warmFromLink,{passive:true});document.addEventListener('touchstart',warmFromLink,{passive:true});document.addEventListener('focusin',warmFromLink);
+  function warmAll(){idle(function(){['travel','work','lifestyle','hotels','overview'].forEach(function(k,i){setTimeout(function(){warmPage(k);},i*500);});},2500);}
+  if(document.readyState==='complete')warmAll();else window.addEventListener('load',warmAll);
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
     var h=a.getAttribute('href');
