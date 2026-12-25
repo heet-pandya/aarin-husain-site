@@ -265,7 +265,7 @@ function thumb(id,L){if(!L||!L.fw)return 'media/'+id+'.jpg';return src(id,wlist(
 
 var SECTIONS=[
   {key:'cover',name:'Cover',hash:'#home',hint:'The home page slideshow. Photos fade from one to the next. Each one can be set to show first at a time of day.'},
-  {key:'travel',name:'Travel',hash:'#travel',pid:'travel-diaries',title:'Travel Diaries',kind:'Travel',hint:'Wide photos become the full-width banners; the rest sit in the square grid in this order.'},
+  {key:'travel',name:'Travel',hash:'#travel',pid:'travel-diaries',title:'Travel Diaries',kind:'Travel',hint:'Wide photos become the full-width banners; the rest sit in the 3:4 grid in this order.'},
   {key:'lifestyle',name:'Lifestyle',hash:'#lifestyle',pid:'lifestyle-portfolio',title:'Lifestyle',kind:'Lifestyle',hint:'Whole photos, never cropped, in rows of three (two on phones) of equal height. Photos next to each other share a row, so place similar shapes and tones together.'},
   {key:'work',name:'Work',hash:'#work',hint:'Each project appears on the Work page with its cover in a landscape 3:2 frame, in this order. Drag to reorder, or tap a project to open it and edit its photos.'},
   {key:'hotels',name:'Hotels',hash:'#hotels',pid:'hotel-portfolio',title:'Hotels',kind:'Hotels',hint:'A loose collage. Each photo keeps its own shape; the layout follows this order, so place photos of a similar tone next to each other.'}
@@ -435,7 +435,7 @@ function move(from,to){var list=items(SEC);to=Math.max(0,Math.min(list.length-1,
 
 /* ---------- one photo ---------- */
 var CUR=-1;
-/* where a frame crops the photo, the point Aarin taps stays in view: covers (full screen), Travel squares, Work covers */
+/* where a frame crops the photo, the point Aarin taps stays in view: covers (full screen), Travel 3:4 tiles, Work covers */
 function focusable(){return SEC.key==='cover'||SEC.key==='travel'||(SEC.key==='work'&&!!WP);}
 function focusOf(x){return SEC.key==='cover'?(x.pos||'50% 50%'):((D.lib[x.id]||{}).fp||'50% 50%');}
 function openSheet(i){CUR=i;var list=items(SEC),x=list[i];if(!x)return;var L=libOf(x),cover=SEC.key==='cover',foc=focusable();
@@ -443,7 +443,7 @@ function openSheet(i){CUR=i;var list=items(SEC),x=list[i];if(!x)return;var L=lib
   $('sh-pos').value=String(i+1);$('sh-pos').max=String(list.length);$('sh-of').textContent='of '+list.length;
   $('sh-alt').value=x.alt||'';$('sh-slot-f').hidden=!cover;$('sh-focus-hint').hidden=!foc;$('sh-big').classList.toggle('focus',foc);
   $('sh-focus-hint').textContent=cover?'Tap the main subject. It stays in view on every screen, from wide laptops to tall phones.':
-    SEC.key==='travel'?'Tap the main subject. It stays in view in the square grid tile; the full photo shows when the tile is opened.':
+    SEC.key==='travel'?'Tap the main subject. It stays in view in the 3:4 grid tile; the full photo shows when the tile is opened.':
     'Tap the main subject. If this photo is the project cover, it stays in view in the 3:2 frame on the Work page.';
   if(cover)$('sh-slot').value=x.slot||'day';if(foc)placeDot(focusOf(x));else $('sh-dot').hidden=true;
   var wp=SEC.key==='work'&&WP?wproj(WP):null;$('sh-cover').hidden=!wp;if(wp){var isc=coverOfP(wp)===x;$('sh-cover').disabled=isc;$('sh-cover').textContent=isc?'This is the project cover':'Use as project cover';}
