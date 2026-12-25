@@ -29,11 +29,11 @@
 /* travel-style pages: square tiles, wide banners */
 .tgal{display:flex;flex-direction:column;gap:clamp(24px,3.6vw,50px);padding-bottom:clamp(60px,8vw,110px)}
 .tgal .pgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,3.4vw,50px);padding-block:0}
-.tgal .pgrid .ph{grid-column:span 2;aspect-ratio:1/1}
+.tgal .pgrid .ph{grid-column:span 2;aspect-ratio:3/4}
 .tgal .pgrid .ph img{object-position:50% 50%}
 .tgal .pgrid .ph.d1{grid-column:3 / span 2}
 .tgal .pgrid .ph.d2a{grid-column:2 / span 2}
-.ban{width:100%;margin:0;overflow:hidden;background:var(--paper-2)}
+.ban{position:relative;width:100%;margin:0;overflow:hidden;background:var(--paper-2)}
 .ban img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:1000px){
   .tgal .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -49,13 +49,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@200;300;400;500&display=swap">
 <style id="css">
-/* Layout follows the reference site's format: one full-screen home; Overview is a wall of photographs; category pages are photo grids; Work lists the projects; Contact holds About, Contact and Featured in. */
+/* Layout follows the reference site's format: one full-screen home; category pages are photo grids; Work lists the projects; Contact holds About, Contact and Featured in. */
 :root{
   --paper:#F6F3EE; --paper-2:#ECE7DF; --line:#DCD5CA; --text:#2B2926; --heading:#141311; --text-2:#4D4D4D; --muted:#77716A; --accent:#8A5A2B; --white:#FFFFFF;
   --ink:#F6F3EE; --ink-2:#ECE7DF; --ink-3:#E1DBD1; --sand:#2B2926; --bone:#141311; --dust:#4D4D4D; --ember:#8A5A2B; --dark-ink:#141311; --sand-label:#77716A; --danger:#A3392B;
   --display:'Fraunces', Georgia, 'Times New Roman', serif;
   --body:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --head:120px; --side:30px;
+  --head:120px; --head-s:76px; --side:30px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -75,8 +75,15 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-wrap:balance;margin:0;c
 .view-pad{padding-top:calc(var(--head) + env(safe-area-inset-top,0px))}
 
 /* header: monogram left, menu centred; the bar sits clear of the top edge */
-.top{position:absolute;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px)}
-.top-in{height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:24px}
+.top{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background-color:rgba(246,243,238,0);
+  transition:background-color .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s cubic-bezier(.22,.61,.36,1),-webkit-backdrop-filter .45s,backdrop-filter .45s}
+.top-in{height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:24px;transition:height .45s cubic-bezier(.22,.61,.36,1)}
+/* once the page scrolls, the header stays at the top as a thin, see-through bar of the page colour: the photos pass softly behind it */
+.top.scrolled{background-color:rgba(246,243,238,.78);-webkit-backdrop-filter:saturate(1.3) blur(18px);backdrop-filter:saturate(1.3) blur(18px);box-shadow:0 1px 0 rgba(220,213,202,.7)}
+.top.scrolled .top-in{height:var(--head-s)}
+.top.scrolled .mark,.top.scrolled .nav a,.top.scrolled .menu-btn{color:var(--text-2)}
+.top.scrolled .mark{color:var(--heading)}
+.top.scrolled .nav a:hover{color:var(--heading)}
 .mark{justify-self:start;font-family:var(--display);font-size:26px;font-weight:400;letter-spacing:.02em;line-height:1;padding:8px 0;color:var(--white)}
 .nav{display:flex;gap:0 20px;font-size:12px;font-weight:200;letter-spacing:.12em;text-transform:uppercase}
 .nav a{padding:12px 0;color:var(--white);border-bottom:1px solid transparent}
@@ -85,10 +92,11 @@ h1,h2,h3{font-family:var(--display);font-weight:300;text-wrap:balance;margin:0;c
 .menu-btn svg{width:22px;height:22px}
 .top.solid .mark,.top.solid .nav a,.top.solid .menu-btn{color:var(--text-2)}
 .top.solid .mark{color:var(--heading)}
-.mark{padding:0;display:block}.mark .ahm{display:block;height:64px;width:auto;overflow:visible}
+.mark{padding:0;display:block}.mark .ahm{display:block;height:64px;width:auto;overflow:visible;transition:height .45s cubic-bezier(.22,.61,.36,1)}
+.top.scrolled .mark .ahm{height:44px}
 .ahm path{fill:currentColor}canvas.ahm{opacity:0;transition:opacity .6s ease}canvas.ahm.on{opacity:1}
 .top.solid .nav a:hover{color:var(--heading)}
-.top:not(.solid) .nav a:hover{color:var(--white);opacity:.75}
+.top:not(.solid):not(.scrolled) .nav a:hover{color:var(--white);opacity:.75}
 .menu{position:fixed;inset:0;z-index:40;background:var(--paper);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:max(24px,env(safe-area-inset-bottom,0px));overflow-y:auto}
 .menu-top{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .menu .mark,.menu .menu-btn{color:var(--heading)}
@@ -286,6 +294,44 @@ html.fx .pgrid .ph.rvi.in:hover img{transform:scale(1.025);transition-delay:0s;t
 .lpw{position:relative;cursor:crosshair}
 .lpw>img,.lpw>video{display:block;width:100%}
 .lpw canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* light painting layer on the night-sky photos */
+canvas.lp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.lbp{position:relative;line-height:0}
+/* journey map (contact page) */
+.jm-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;grid-template-areas:"map head" "map info";column-gap:clamp(32px,6vw,110px);row-gap:clamp(26px,3vw,40px);align-content:start;align-items:start;border-top:1px solid var(--line);padding-block:clamp(48px,6vw,96px) clamp(56px,8vw,110px)}
+.jm-map{grid-area:map;min-width:0;width:100%;max-width:560px}
+.jm-map svg{display:block;width:100%;height:auto;overflow:visible}
+.jm-head{grid-area:head;display:flex;flex-direction:column;gap:14px;padding-top:clamp(0px,2vw,24px)}
+.jm-head h2{font-family:var(--body);font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--heading)}
+.jm-head p{margin:0;max-width:40ch;font-family:var(--display);font-weight:300;font-size:clamp(22px,2.2vw,28px);line-height:1.3;color:var(--heading)}
+.jm-info{grid-area:info;min-width:0;display:flex;flex-direction:column;gap:6px}
+.jm-place{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(26px,2.6vw,34px);line-height:1.15;color:var(--heading)}
+.jm-meta{margin:0 0 14px;font:400 10.5px/1.6 ui-monospace,'SFMono-Regular',Menlo,monospace;letter-spacing:.06em;color:var(--muted)}
+.jm-links{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:560px}
+.jm-links li{border-bottom:1px solid var(--line)}
+.jm-links a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;color:var(--heading)}
+.jm-links .t{min-width:0;font-size:14px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.jm-links .k{flex:0 0 auto;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+@media (hover:hover){.jm-links a:hover .t{transform:translateX(6px)}}
+.jm-replay{align-self:flex-start;margin-top:18px;border:0;background:transparent;padding:8px 0;cursor:pointer;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.jm-replay:hover{color:var(--heading);border-bottom-color:var(--heading)}
+.jm-grid line{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.jm-grid text{fill:#A39C93;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;letter-spacing:.04em}
+.jm-route{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+.jm-route.on{stroke-dashoffset:0;transition:stroke-dashoffset 2.8s cubic-bezier(.45,.05,.25,1)}
+.jm-pt{cursor:pointer;outline:none}
+.jm-pt .dot{fill:var(--heading);stroke:var(--paper);vector-effect:non-scaling-stroke;stroke-width:2;transition:fill .25s}
+.jm-pt .ring{fill:none;stroke:var(--accent);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .3s}
+.jm-pt text{fill:var(--text-2);font-family:var(--body);font-weight:400;letter-spacing:.12em;text-transform:uppercase;transition:fill .25s}
+.jm-pt.on .dot{fill:var(--accent)}.jm-pt.on .ring{opacity:1}.jm-pt.on text{fill:var(--heading)}
+@media (hover:hover){.jm-pt:hover text{fill:var(--heading)}.jm-pt:hover .dot{fill:var(--accent)}}
+.jm-pt:focus-visible .ring{opacity:1;stroke:var(--heading)}
+.jm-pt .hit{fill:transparent}
+@media (max-width:640px){
+  .jm-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"head" "map" "info";row-gap:28px}
+  .jm-map{max-width:440px;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){.jm-route.on{transition:none}}
 
 /*STUDIO-CSS-END*/
 /* client review */
@@ -338,7 +384,8 @@ body.picking main img,body.picking main video,body.picking .cat{cursor:crosshair
 body.picking main img,body.picking main video{cursor:crosshair;outline:2px dashed rgba(138,90,43,.9);outline-offset:-3px}
 
 @media (max-width:1000px){
-  :root{--head:100px}
+  :root{--head:100px;--head-s:68px}
+  .top.scrolled .mark .ahm{height:40px}
   .nav{display:none}
   .menu-btn{display:inline-flex}
   .mark .ahm{height:56px}
@@ -346,7 +393,8 @@ body.picking main img,body.picking main video{cursor:crosshair;outline:2px dashe
   .grid,.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  :root{--head:84px;--side:16px}
+  :root{--head:84px;--head-s:60px;--side:16px}
+  .top.scrolled .mark .ahm{height:36px}
   .mark{font-size:22px}
   .mark .ahm{height:48px}
   .hero-text{top:calc(var(--head) + env(safe-area-inset-top,0px) + 28px)}
@@ -378,7 +426,7 @@ body.picking main img,body.picking main video{cursor:crosshair;outline:2px dashe
   .rv-t .long{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .slide,.card img,.pgrid img{transition:none}
+  .slide,.card img,.pgrid img,.top,.top-in,.mark .ahm{transition:none}
 }
 </style>
 </head>
@@ -410,7 +458,7 @@ body.picking main img,body.picking main video{cursor:crosshair;outline:2px dashe
     <div class="hero-text wrap">
       <div class="col">
         <h1>Aarin Husain</h1>
-        <p>Travel &amp; Lifestyle Photography. India Based.<br>Working Worldwide.</p>
+        <p>Travel &amp; Lifestyle Photographer. India Based.<br>Working Worldwide.</p>
       </div>
     </div>
   </section>
@@ -453,6 +501,11 @@ body.picking main img,body.picking main video{cursor:crosshair;outline:2px dashe
       <section class="blk"><h2>Featured in</h2><p id="site-featured"></p></section>
     </div>
   </div></div>
+  <section class="jm wrap" aria-labelledby="jm-h"><div class="col jm-in">
+    <div class="jm-head"><h2 id="jm-h">Journey map</h2><p>Where the work was made, from Rajasthan to the Himalaya.</p></div>
+    <div class="jm-map" id="jm-map"></div>
+    <div class="jm-info" id="jm-info" aria-live="polite"></div>
+  </div></section>
 </div>
 
 <!--STUDIO-HTML-END-->
@@ -563,7 +616,7 @@ function AH_MAIN(PUB,PREVIEW){
         if(m.bright&&tau<m.T){var hg=c.createRadialGradient(hx,hy,0,hx,hy,1.4*U);hg.addColorStop(0,'rgba(255,255,255,'+(a*.7)+')');hg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=hg;c.beginPath();c.arc(hx,hy,1.4*U,0,6.283);c.fill();}
         c.restore();}}
     var SKY=new Image(),items=[];SKY.decoding='async';
-    function draw(it,t){var cv=it.cv,c=cv.getContext('2d'),dark=!!cv.closest('.top:not(.solid)');
+    function draw(it,t){var cv=it.cv,c=cv.getContext('2d'),dark=!!cv.closest('.top:not(.solid):not(.scrolled)');
       c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(it.k,0,0,it.k,-OX*it.k,-OY*it.k);
       c.lineJoin='round';c.lineWidth=.9*U;c.strokeStyle=dark?'rgba(255,255,255,.30)':'rgba(20,19,17,.26)';c.stroke(MP);
       c.save();c.clip(MP);c.fillStyle='#0b0f1c';c.fillRect(OX,OY,VW,VH);
@@ -644,15 +697,40 @@ function AH_MAIN(PUB,PREVIEW){
   var DRY=false;
   function reveal(node,d){if(DRY)return node;node.classList.add('rvi');if(d)node.style.setProperty('--d',d+'s');if(RIO)PEND.push(node);else node.classList.add('in');return node;}
   function flushReveal(){if(DRY)return;PEND.splice(0).forEach(function(n){var p=n.parentElement;if(!p||!RIO){n.classList.add('in');return;}var a=RMAP.get(p);if(!a){a=[];RMAP.set(p,a);RIO.observe(p);}a.push(n);});}
-  function attachPaint(w,c){
-    var ctx=c.getContext('2d'),pts=[],run=false,dpr=1,last=0;
-    function size(){dpr=Math.min(window.devicePixelRatio||1,2);c.width=Math.max(1,Math.round(w.clientWidth*dpr));c.height=Math.max(1,Math.round(w.clientHeight*dpr));}
-    function stroke(width,am,blur){var now=performance.now();for(var i=1;i<pts.length;i++){var p=pts[i],q=pts[i-1];if(p.brk)continue;var a=Math.max(0,1-(now-p.t)/1100);if(a<=0)continue;ctx.strokeStyle='rgba(255,238,214,'+(a*am).toFixed(3)+')';ctx.lineWidth=width*dpr;ctx.shadowBlur=blur*dpr;ctx.shadowColor='rgba(255,210,150,'+(a*0.9).toFixed(3)+')';ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(p.x,p.y);ctx.stroke();}}
-    function frame(){var now=performance.now();while(pts.length&&now-pts[0].t>1100)pts.shift();ctx.clearRect(0,0,c.width,c.height);ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.lineJoin='round';stroke(9,0.12,22);stroke(2.4,0.95,10);if(pts.length)requestAnimationFrame(frame);else run=false;}
-    w.addEventListener('pointerenter',size);
-    w.addEventListener('pointermove',function(e){if(reduce||e.pointerType==='touch'||document.body.classList.contains('picking'))return;var r=w.getBoundingClientRect(),now=performance.now();pts.push({x:(e.clientX-r.left)*dpr,y:(e.clientY-r.top)*dpr,t:now,brk:now-last>120});last=now;if(!run){run=true;requestAnimationFrame(frame);}});
+  /* light painting on the night-sky photos: the pointer, or a finger on a phone, leaves a thin line of warm light, like a
+     torch moved during a long exposure. It follows the hand smoothly, tapers, and fades within two thirds of a second.
+     It only ever follows the hand and never moves on its own. Night photos are found by their description. */
+  var SKYRE=/milky way|star ?trails?|\bstars?\b|starry|night sky|\bat night\b|astro/i;
+  function isSky(x){return !!(x&&x.p&&x.p.kind==='Travel'&&x.m&&x.m.t!=='v'&&SKYRE.test(x.m.alt||''));}
+  function lightPaint(host){
+    if(reduce||DRY||!window.HTMLCanvasElement||!host||host._lp)return;host._lp=1;
+    var c=el('canvas',{cls:'lp','aria-hidden':'true'});host.appendChild(c);
+    var ctx=c.getContext('2d'),pts=[],raw=null,sm=null,act=false,raf=0,dpr=1,W=0,H=0,LIFE=650,now=0;
+    function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;var cw=Math.max(1,Math.round(W*dpr)),ch=Math.max(1,Math.round(H*dpr));if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}}
+    function at(x,y){var r=host.getBoundingClientRect();return {x:x-r.left,y:y-r.top};}
+    function busy(){return document.body.classList.contains('picking');}
+    function kick(){if(!raf)raf=requestAnimationFrame(frame);}
+    function start(p){size();raw=p;sm={x:p.x,y:p.y};act=true;pts.push({x:p.x,y:p.y,t:performance.now(),brk:1});kick();}
+    function move(p){if(!act){start(p);return;}raw=p;kick();}
+    function end(){act=false;raw=null;}
+    /* one pass along the trail: each piece is a smooth curve through the midpoints, thinner and fainter as it ages */
+    function pass(w,al,rgb){for(var i=1;i<pts.length-1;i++){var p=pts[i],q=pts[i+1];if(p.brk||q.brk)continue;var o=pts[i-1],k=1-(now-p.t)/LIFE;if(k<=0)continue;
+      ctx.strokeStyle='rgba('+rgb+','+(al*k*k).toFixed(3)+')';ctx.lineWidth=w*(.35+.65*k);ctx.beginPath();
+      ctx.moveTo((o.x+p.x)/2,(o.y+p.y)/2);ctx.quadraticCurveTo(p.x,p.y,(p.x+q.x)/2,(p.y+q.y)/2);ctx.stroke();}}
+    function frame(t){raf=0;now=t;
+      if(act&&raw){sm.x+=(raw.x-sm.x)*.35;sm.y+=(raw.y-sm.y)*.35;var l=pts[pts.length-1];if(!l||Math.hypot(sm.x-l.x,sm.y-l.y)>.75)pts.push({x:sm.x,y:sm.y,t:t});}
+      while(pts.length&&now-pts[0].t>LIFE)pts.shift();
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      if(pts.length>2){ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.lineJoin='round';
+        pass(7,.035,'255,214,170');pass(2.6,.11,'255,230,200');pass(1.05,.62,'255,248,236');}
+      if(pts.length||(act&&raw&&(Math.abs(raw.x-sm.x)>.3||Math.abs(raw.y-sm.y)>.3)))kick();}
+    host.addEventListener('pointermove',function(e){if(e.pointerType==='touch'||busy())return;move(at(e.clientX,e.clientY));});
+    host.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')end();});
+    host.addEventListener('touchstart',function(e){if(busy()||!e.touches[0])return;start(at(e.touches[0].clientX,e.touches[0].clientY));},{passive:true});
+    host.addEventListener('touchmove',function(e){if(!act||!e.touches[0])return;move(at(e.touches[0].clientX,e.touches[0].clientY));},{passive:true});
+    host.addEventListener('touchend',end,{passive:true});host.addEventListener('touchcancel',end,{passive:true});
   }
-  function paintWrap(node){var w=el('div',{cls:'lpw'});w.appendChild(node);var c=el('canvas',{'aria-hidden':'true'});w.appendChild(c);attachPaint(w,c);return w;}
+  function paintWrap(node){var w=el('div',{cls:'lpw'});w.appendChild(node);lightPaint(w);return w;}
 
   /* ---------- pages ---------- */
   var RJ=/rajasthan|jaipur|jaisalmer|udaipur|jodhpur|thar|pushkar|bikaner/i;
@@ -678,7 +756,7 @@ function AH_MAIN(PUB,PREVIEW){
 
   /* ---------- nav + menu ---------- */
   var IS_EDITOR=false,PAGE='';
-  function navItems(){var a=[['overview','Overview']];CATS.forEach(function(c){if(c.key==='hotels')a.push(['work','Work']);if(c.nav)a.push([c.key,c.name]);});a.push(['contact','Contact']);return a;}
+  function navItems(){var a=[];CATS.forEach(function(c){if(c.key==='hotels')a.push(['work','Work']);if(c.nav)a.push([c.key,c.name]);});a.push(['contact','Contact']);return a;}
   function renderNav(){
     var nav=$('nav'),ml=$('menu-links');nav.textContent='';ml.textContent='';
     navItems().forEach(function(it){var on=PAGE===it[0]?'on':null;var cur=on?'page':null;nav.appendChild(el('a',{href:'#'+it[0],cls:on,'aria-current':cur,text:it[1]}));ml.appendChild(el('a',{href:'#'+it[0],cls:on,'aria-current':cur,text:it[1]}));});
@@ -691,7 +769,12 @@ function AH_MAIN(PUB,PREVIEW){
   $('menu-btn').addEventListener('click',openMenu);
   $('menu-close').addEventListener('click',closeMenu);
   var head=$('top'),CUR='home';
-  function updateHead(){head.classList.toggle('solid',CUR!=='home');}
+  function headScroll(){var y=window.pageYOffset||document.documentElement.scrollTop||0,
+      lim=CUR==='home'?Math.max(40,(views&&views.home?views.home.offsetHeight:innerHeight)-head.offsetHeight-12):6;
+    head.classList.toggle('scrolled',y>lim);}
+  var hsRaf=0;window.addEventListener('scroll',function(){if(hsRaf)return;hsRaf=requestAnimationFrame(function(){hsRaf=0;headScroll();});},{passive:true});
+  window.addEventListener('resize',headScroll,{passive:true});
+  function updateHead(){head.classList.toggle('solid',CUR!=='home');headScroll();}
 
   /* ---------- contact details ---------- */
   function igUrl(){var h=(STATE.site.instagram||'akclixx').replace(/^@/,'').trim()||'akclixx';return 'https://www.instagram.com/'+encodeURIComponent(h);}
@@ -712,6 +795,63 @@ function AH_MAIN(PUB,PREVIEW){
     box.appendChild(el('a',{href:igUrl(),target:'_blank',rel:'noopener',text:'Instagram · @'+((s.instagram||'akclixx').replace(/^@/,''))}));
     $('foot-ig').setAttribute('href',igUrl());
   }
+
+  /* ---------- journey map (contact page) ----------
+     Each place sits where the photographs were made; the route draws in once when the map comes into view.
+     Choosing a place lists its projects. A project removed in the studio simply drops out of the list. */
+  var JM=[
+    {n:'Udaipur',r:'Rajasthan',lat:24.5854,lon:73.7125,lab:'r',w:[],t:1},
+    {n:'Jaisalmer',r:'Rajasthan',lat:26.9157,lon:70.9083,lab:'tl',w:['suryagarh-jaisalmer'],t:1},
+    {n:'Bikaner',r:'Rajasthan',lat:28.0229,lon:73.3119,lab:'r',w:['narendra-bhawan-bikaner'],t:0},
+    {n:'Pushkar',r:'Rajasthan',lat:26.4899,lon:74.5511,lab:'l',w:[],t:1},
+    {n:'Jaipur',r:'Rajasthan',lat:26.9124,lon:75.7873,lab:'r',w:['jaigarh-festival-2025-jaipur','future-manual-1-0-dhun','pdkfs-artisan-collective-city-palace-jaipur','the-royal-holi-city-palace-jaipur'],t:1},
+    {n:'Spiti',r:'Himachal Pradesh',lat:32.2276,lon:78.0710,lab:'r',w:[],t:1},
+    {n:'Leh',r:'Ladakh',lat:34.1526,lon:77.5771,lab:'r',w:[],t:1}];
+  var JMSEL='Jaipur',jmBuilt=false,jmK=1,jmSvg=null;
+  var JX0=69.3,JX1=79.6,JY0=23.7,JY1=35.1,JC=Math.cos(29.4*Math.PI/180);
+  function jx(lon){return (lon-JX0)*JC*100;}function jy(lat){return (JY1-lat)*100;}
+  function sv(tag,a){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  function jmLinks(p){var out=[];p.w.forEach(function(id){var k=findIdx(STATE.projects,id);if(k>-1)out.push({h:'#'+id,t:STATE.projects[k].title,k:'Work'});});
+    if(p.t&&STATE.projects.some(function(q){return q.kind==='Travel';}))out.push({h:'#travel',t:'Travel photographs',k:'Travel'});return out;}
+  function jmPlaces(){return JM.filter(function(p){return jmLinks(p).length;});}
+  function jmInfo(){var box=$('jm-info');if(!box)return;box.textContent='';var p=null;jmPlaces().forEach(function(q){if(q.n===JMSEL)p=q;});if(!p)return;
+    function deg(v,a,b){return Math.abs(v).toFixed(2)+'° '+(v>=0?a:b);}
+    box.appendChild(el('p',{cls:'jm-place',text:p.n}));
+    box.appendChild(el('p',{cls:'jm-meta',text:p.r+' · '+deg(p.lat,'N','S')+', '+deg(p.lon,'E','W')}));
+    var ul=el('ul',{cls:'jm-links'});jmLinks(p).forEach(function(l){ul.appendChild(el('li',{},[el('a',{href:l.h},[el('span',{cls:'t',text:l.t}),el('span',{cls:'k',text:l.k})])]));});box.appendChild(ul);
+    var rb=el('button',{type:'button',cls:'jm-replay',text:'Replay route'});rb.addEventListener('click',function(){jmDraw(true);});box.appendChild(rb);
+    if(jmSvg)[].forEach.call(jmSvg.querySelectorAll('.jm-pt'),function(g){var on=g.getAttribute('data-n')===JMSEL;g.classList.toggle('on',on);g.setAttribute('aria-pressed',String(on));});}
+  /* text and dots keep the same size on screen whatever the width of the map */
+  function jmScale(){if(!jmSvg)return;var w=jmSvg.getBoundingClientRect().width;if(!w)return;jmK=w/((JX1-JX0)*JC*100);var u=1/jmK;
+    [].forEach.call(jmSvg.querySelectorAll('.jm-grid text'),function(t){t.setAttribute('font-size',(9.5*u).toFixed(1));});
+    [].forEach.call(jmSvg.querySelectorAll('.jm-pt'),function(g){var x=+g.getAttribute('data-x'),y=+g.getAttribute('data-y'),lab=g.getAttribute('data-l'),t=g.querySelector('text');
+      g.querySelector('.dot').setAttribute('r',(4.2*u).toFixed(1));g.querySelector('.ring').setAttribute('r',(9.5*u).toFixed(1));g.querySelector('.hit').setAttribute('r',(22*u).toFixed(1));
+      t.setAttribute('font-size',(10.5*u).toFixed(1));
+      if(lab==='r'){t.setAttribute('x',(x+14*u).toFixed(1));t.setAttribute('y',(y+3.6*u).toFixed(1));t.setAttribute('text-anchor','start');}
+      else if(lab==='l'){t.setAttribute('x',(x-14*u).toFixed(1));t.setAttribute('y',(y+3.6*u).toFixed(1));t.setAttribute('text-anchor','end');}
+      else if(lab==='tl'){t.setAttribute('x',(x+10*u).toFixed(1));t.setAttribute('y',(y-15*u).toFixed(1));t.setAttribute('text-anchor','end');}
+      else if(lab==='t'){t.setAttribute('x',x.toFixed(1));t.setAttribute('y',(y-14*u).toFixed(1));t.setAttribute('text-anchor','middle');}
+      else{t.setAttribute('x',x.toFixed(1));t.setAttribute('y',(y+26*u).toFixed(1));t.setAttribute('text-anchor','middle');}});}
+  function jmDraw(again){if(!jmSvg)return;var r=jmSvg.querySelector('.jm-route');if(!r)return;
+    if(reduce){r.classList.add('on');return;}
+    if(again){r.classList.remove('on');r.getBoundingClientRect();}requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('on');});});}
+  function jmBuild(){var box=$('jm-map');if(!box||jmBuilt)return;jmBuilt=true;
+    var W=(JX1-JX0)*JC*100,Hh=(JY1-JY0)*100,places=jmPlaces();
+    jmSvg=sv('svg',{viewBox:'0 0 '+W.toFixed(0)+' '+Hh.toFixed(0),role:'group','aria-label':'Map of the places Aarin has photographed'});
+    var g=sv('g',{'class':'jm-grid','aria-hidden':'true'});
+    for(var la=24;la<=34;la+=2){g.appendChild(sv('line',{x1:0,x2:W,y1:jy(la),y2:jy(la)}));var t=sv('text',{x:4,y:jy(la)-6});t.textContent=la+'°';g.appendChild(t);}
+    for(var lo=70;lo<=78;lo+=2){g.appendChild(sv('line',{x1:jx(lo),x2:jx(lo),y1:0,y2:Hh}));var t2=sv('text',{x:jx(lo)+6,y:Hh-8});t2.textContent=lo+'° E';g.appendChild(t2);}
+    jmSvg.appendChild(g);
+    jmSvg.appendChild(sv('path',{'class':'jm-route',pathLength:'1','aria-hidden':'true',d:places.map(function(p,i){return (i?'L':'M')+jx(p.lon).toFixed(1)+' '+jy(p.lat).toFixed(1);}).join(' ')}));
+    places.forEach(function(p){var x=jx(p.lon),y=jy(p.lat),pg=sv('g',{'class':'jm-pt',tabindex:'0',role:'button','aria-label':p.n+', '+p.r,'data-n':p.n,'data-x':x.toFixed(1),'data-y':y.toFixed(1),'data-l':p.lab});
+      pg.appendChild(sv('circle',{'class':'hit',cx:x,cy:y,r:20}));pg.appendChild(sv('circle',{'class':'ring',cx:x,cy:y,r:9}));pg.appendChild(sv('circle',{'class':'dot',cx:x,cy:y,r:4}));
+      var tx=sv('text',{});tx.textContent=p.n;pg.appendChild(tx);
+      function pick(){JMSEL=p.n;jmInfo();}
+      pg.addEventListener('click',pick);pg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+      jmSvg.appendChild(pg);});
+    box.appendChild(jmSvg);jmScale();jmInfo();
+    if(window.ResizeObserver)new ResizeObserver(jmScale).observe(box);else window.addEventListener('resize',jmScale);
+    if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();jmDraw(false);}});},{threshold:.35});io.observe(box);}else jmDraw(false);}
 
   /* ---------- home ---------- */
   /* home cover: a slow slideshow that opens on photos matching the visitor's time of day */
@@ -743,7 +883,7 @@ function AH_MAIN(PUB,PREVIEW){
   var LB=[];
   function pad2(n){return (n<10?'0':'')+n;}
   var LBON=false;
-  function tile(x,idx,sizes,d){var b=LBON?el('button',{type:'button',cls:'ph','aria-label':'Open photo: '+(x.m.alt||x.p.title)}):el('div',{cls:'ph still'});if(LBON)b.dataset.i=String(idx);else if(x.m.alt)b.setAttribute('aria-label',x.m.alt);b.appendChild(imgEl(x.m,{sizes:sizes}));
+  function tile(x,idx,sizes,d){var b=LBON?el('button',{type:'button',cls:'ph','aria-label':'Open photo: '+(x.m.alt||x.p.title)}):el('div',{cls:'ph still'});if(LBON)b.dataset.i=String(idx);else if(x.m.alt)b.setAttribute('aria-label',x.m.alt);b.appendChild(imgEl(x.m,{sizes:sizes}));if(isSky(x))lightPaint(b);
     return reveal(b,d||0);}
   function buildWall(box,items){
     var targets=isPhone()?[1.3,0.9]:[2.3,1.25,1.7,2.6,1.4],ti=0,row=[],sum=0,max=isPhone()?2:4;
@@ -843,15 +983,15 @@ function AH_MAIN(PUB,PREVIEW){
     [['grid','Grid'],['index','Index']].forEach(function(v){var b=el('button',{type:'button','aria-pressed':String(mode===v[0]),text:v[1]});b.addEventListener('click',function(){if(mode===v[0])return;lsSet('ah-view',v[0]);renderIndex(key);});vb.appendChild(b);});
     if(mode==='index'){var ul=el('ul',{cls:'ixl'});LB.forEach(function(x,i){var r=el('button',{type:'button',cls:'ph ixr'},[el('span',{cls:'n',text:pad2(i+1)}),el('span',{cls:'t',text:x.m.alt||x.p.title})]);r.dataset.i=String(i);ul.appendChild(el('li',{},[r]));});body.appendChild(ul);return;}
     if(c||LB.length){
-      /* like the reference: wide banners between square, centre-cropped tiles; the full photo opens in the viewer */
+      /* wide banners between 3:4 tiles cropped around the chosen subject; the full photo opens in the viewer */
       var all=LB.slice(),land=all.filter(function(x){return ar(x.m)>=1.3;}),n=all.length,nb=0;
       [2,3,1].some(function(b){if(land.length>=b&&n-b>=3&&(n-b)%3===0){nb=b;return true;}return false;});
       if(!nb&&land.length>=2&&n>=8)nb=2;
       var bans=[];if(nb>=1)bans.push(land[0]);if(nb>=2)bans.push(land[land.length-1]);if(nb>=3)bans.push(land[Math.floor(land.length/2)]);
       var grid=all.filter(function(x){return bans.indexOf(x)<0;});LB=grid;
       /* wide photos run full width, whole and uncropped, at their own shape on every screen */
-      function ban(x){if(!x)return null;var d=el('div',{cls:'ban'});d.style.aspectRatio=String(ar(x.m));var im=imgEl(x.m,{sizes:'(max-width:640px) calc(100vw - 32px), (max-width:1500px) calc(100vw - 60px), 1440px'});d.appendChild(im);return reveal(d,0);}
-      function gridOf(arr,off){var g2=el('div',{cls:'pgrid'});arr.forEach(function(x,k){var i=off+k;g2.appendChild(tile(x,i,szs(TILE,Math.max(1,ar(x.m))),(k%3)*0.08));});
+      function ban(x){if(!x)return null;var d=el('div',{cls:'ban'});d.style.aspectRatio=String(ar(x.m));var im=imgEl(x.m,{sizes:'(max-width:640px) calc(100vw - 32px), (max-width:1500px) calc(100vw - 60px), 1440px'});d.appendChild(im);if(isSky(x))lightPaint(d);return reveal(d,0);}
+      function gridOf(arr,off){var g2=el('div',{cls:'pgrid'});arr.forEach(function(x,k){var i=off+k;g2.appendChild(tile(x,i,szs(TILE,Math.max(1,ar(x.m)/0.75)),(k%3)*0.08));});
         var r3=arr.length%3,kids=g2.children;if(r3===1)kids[kids.length-1].classList.add('d1');if(r3===2)kids[kids.length-2].classList.add('d2a');if(arr.length%2===1)kids[kids.length-1].classList.add('m1');return g2;}
       var tg=el('div',{cls:'tgal'});
       if(bans[0])tg.appendChild(ban(bans[0]));
@@ -882,7 +1022,7 @@ function AH_MAIN(PUB,PREVIEW){
     if(!LB.length)return;lbAt=(i+LB.length)%LB.length;var x=LB[lbAt],fig=$('lb-fig');fig.textContent='';
     var inf=info(x.m),sz=lbFit(x),full=inf.fw?bestW(x.m.id,inf.fw,sz.w,inf.b):blob(x.m.id),first=quick||(inf.fw?wsrc(x.m.id,wlist(inf.fw)[0],inf.b):(inf.s?blob(inf.s):full));
     var im=el('img',{alt:x.m.alt||'',src:first,decoding:'sync'});im.style.width=sz.w+'px';im.style.height=sz.h+'px';
-    fig.appendChild(im);
+    if(isSky(x)){var lw=el('div',{cls:'lbp'});lw.appendChild(im);fig.appendChild(lw);lightPaint(lw);}else fig.appendChild(im);
     if(first!==full){var big=new Image();big.src=full;(big.decode?big.decode():Promise.resolve()).then(function(){if(LB[lbAt]===x&&im.isConnected)im.src=full;},function(){});}
     $('lb-count').textContent=(lbAt+1)+' / '+LB.length;$('lb-t').textContent=x.p.title;$('lb-go').setAttribute('href','#'+x.p.id);
     [lbAt+1,lbAt-1].forEach(function(k){var y=LB[(k+LB.length)%LB.length];if(y){var yi=info(y.m),pre=new Image();pre.src=yi.fw?bestW(y.m.id,yi.fw,lbFit(y).w,yi.b):blob(y.m.id);}});
@@ -940,7 +1080,7 @@ function AH_MAIN(PUB,PREVIEW){
   /* load a page's first screen of photos ahead, so it opens complete: the page is laid out off screen with the
      same code, and its first photos are fetched at exactly the sizes it will ask for */
   var WARMED={},HOLD=[];
-  function warmPage(key,hi){key=key==='overview'?'':key;if(PREVIEW||WARMED[key]||!canWarm()||!(key===''||CAT[key]||key==='work'))return;WARMED[key]=1;
+  function warmPage(key,hi){if(PREVIEW||WARMED[key]||!canWarm()||!(CAT[key]||key==='work'))return;WARMED[key]=1;
     var sLB=LB,sON=LBON,t=$('idx-title'),sT=t.textContent,box=document.createElement('div');DRY=true;
     try{renderIndex(key,box);}catch(_){}
     DRY=false;LB=sLB;LBON=sON;t.textContent=sT;
@@ -1001,7 +1141,7 @@ function AH_MAIN(PUB,PREVIEW){
     a.hidden=b.hidden=list.length<2;
     flushReveal();
   }
-  if(phoneMQ){var onBp=function(){if(CUR==='project'&&SHOWN)renderProject(SHOWN);else if(CUR==='index'&&PAGE==='overview')renderIndex('');else if(CUR==='index'&&PAGE==='lifestyle')renderIndex('lifestyle');};if(phoneMQ.addEventListener)phoneMQ.addEventListener('change',onBp);else if(phoneMQ.addListener)phoneMQ.addListener(onBp);}
+  if(phoneMQ){var onBp=function(){if(CUR==='project'&&SHOWN)renderProject(SHOWN);else if(CUR==='index'&&PAGE==='lifestyle')renderIndex('lifestyle');};if(phoneMQ.addEventListener)phoneMQ.addEventListener('change',onBp);else if(phoneMQ.addListener)phoneMQ.addListener(onBp);}
 
   /* card to project */
   var FLIP=null;
@@ -1037,7 +1177,7 @@ function AH_MAIN(PUB,PREVIEW){
     if(name==='home')startHero();
   }
   function jump(y){try{window.scrollTo({top:y,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,y);}}
-  var ALIAS={portfolios:'work',journeys:'overview',about:'contact',commissions:'work'};
+  var ALIAS={portfolios:'work',journeys:'travel',overview:'home',about:'contact',commissions:'work'};
   function route(){
     var h=(location.hash||'').slice(1);
     ss(function(){h=decodeURIComponent(h);});
@@ -1045,14 +1185,14 @@ function AH_MAIN(PUB,PREVIEW){
     if(h==='review'){startReview();h='';}
     if(ALIAS[h])h=ALIAS[h];
     if(findIdx(STATE.projects,h)>-1){var pr=STATE.projects[findIdx(STATE.projects,h)];renderProject(h);showView('project','work');document.title=pr.title+' · Aarin Husain';jump(0);if(FLIP)runFlip();return;}
-    if(h==='overview'||h==='work'||CAT[h]){renderIndex(h==='overview'?'':h);showView('index',h);document.title=(CAT[h]?CAT[h].name:h==='work'?'Work':'Overview')+' · Aarin Husain';jump(0);return;}
-    if(h==='contact'){showView('contact','contact');document.title='Contact · Aarin Husain';jump(0);return;}
+    if(h==='work'||CAT[h]){renderIndex(h);showView('index',h);document.title=(CAT[h]?CAT[h].name:'Work')+' · Aarin Husain';jump(0);return;}
+    if(h==='contact'){showView('contact','contact');jmBuild();jmScale();document.title='Contact · Aarin Husain';jump(0);return;}
     showView('home');document.title='Aarin Husain · Travel & Lifestyle Photographer, India';jump(0);
   }
   function go(hash){if(location.hash===hash)route();else location.hash=hash;}
   var shutBusy=false;
   function shutName(){var h=(location.hash||'').slice(1);ss(function(){h=decodeURIComponent(h);});if(ALIAS[h])h=ALIAS[h];
-    if(CAT[h])return CAT[h].name;if(h==='overview')return 'Overview';if(h==='work')return 'Work';if(h==='contact')return 'Contact';
+    if(CAT[h])return CAT[h].name;if(h==='work')return 'Work';if(h==='contact')return 'Contact';
     var k=findIdx(STATE.projects,h);if(k>-1)return STATE.projects[k].title;if(h==='studio'||h==='review')return '';return 'Aarin Husain';}
   function shutterRoute(){
     var mainEl=document.querySelector('main'),foot=$('foot'),els=[mainEl,foot].filter(Boolean);
@@ -1068,9 +1208,9 @@ function AH_MAIN(PUB,PREVIEW){
   window.addEventListener('hashchange',shutterRoute);
   /* pages and projects load ahead: on hover, touch or keyboard focus of a link, and quietly for every page once the site is idle */
   function warmFromLink(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var k=a.getAttribute('href').slice(1);
-    if(k==='overview'||k==='work'||CAT[k])warmPage(k,true);else{var n=findIdx(STATE.projects,k);if(n>-1)warmProject(STATE.projects[n],3,true);}}
+    if(k==='work'||CAT[k])warmPage(k,true);else{var n=findIdx(STATE.projects,k);if(n>-1)warmProject(STATE.projects[n],3,true);}}
   document.addEventListener('pointerover',warmFromLink,{passive:true});document.addEventListener('touchstart',warmFromLink,{passive:true});document.addEventListener('focusin',warmFromLink);
-  function warmAll(){idle(function(){['travel','work','lifestyle','hotels','overview'].forEach(function(k,i){setTimeout(function(){warmPage(k);},i*500);});},2500);}
+  function warmAll(){idle(function(){['travel','work','lifestyle','hotels'].forEach(function(k,i){setTimeout(function(){warmPage(k);},i*500);});},2500);}
   if(document.readyState==='complete')warmAll();else window.addEventListener('load',warmAll);
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
