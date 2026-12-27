@@ -189,6 +189,7 @@ textarea{min-height:76px;resize:vertical}
       <div class="wph" id="wph" hidden>
         <div class="row"><button class="btn sm" type="button" id="wp-back">← All projects</button><span class="sp" style="flex:1"></span><button class="btn sm danger" type="button" id="wp-rm">Remove project</button></div>
         <div class="f"><label class="lab" for="wp-title">Project title</label><input type="text" id="wp-title" maxlength="120"></div>
+        <div class="f"><label class="lab" for="wp-note">Project description</label><textarea id="wp-note" maxlength="2000" rows="4" placeholder="A few lines about the project: the place, the brief, the story behind it. Shown under the title on the project page. Leave empty for none."></textarea></div>
       </div>
       <div class="tone" id="tone" title="Colour of each photo, in order" aria-hidden="true"></div>
       <div class="ups" id="ups"></div>
@@ -379,6 +380,7 @@ function render(){
   var wl=isWorkList(),wp=SEC.key==='work'&&WP?wproj(WP):null;
   box.classList.toggle('wl',wl);tone.hidden=wl;$('np-open').hidden=!wl;$('add-l').hidden=wl;$('wph').hidden=!wp;if(!wl)$('np').hidden=true;
   if(wp&&document.activeElement!==$('wp-title'))$('wp-title').value=wp.title||'';
+  if(wp&&document.activeElement!==$('wp-note'))$('wp-note').value=wp.note||'';
   if(wl){renderWorks(list,box);status();return;}
   $('count').textContent=list.length+' photo'+(list.length===1?'':'s');
   $('hint').textContent=wp?'Photos keep their own shape in a loose collage, in this order. The project cover is marked; tap a photo to make it the cover, set its position or remove it.'+(list.length?'':' A project without photos stays hidden on the website.'):SEC.hint+' Drag to reorder, or tap a photo to set its exact position.';
@@ -478,6 +480,8 @@ $('np').addEventListener('submit',function(e){e.preventDefault();var t=$('np-t')
 $('wp-back').addEventListener('click',function(){WP=null;render();sendPreview();});
 $('wp-title').addEventListener('input',function(){var p=wproj(WP);if(!p)return;p.title=this.value.replace(/\s+/g,' ').replace(/^\s+/,'');changed();renderTabs();});
 $('wp-title').addEventListener('blur',function(){var p=wproj(WP);if(p){p.title=p.title.trim();this.value=p.title;}});
+$('wp-note').addEventListener('input',function(){var p=wproj(WP);if(!p)return;p.note=this.value.replace(/\r/g,'').replace(/\n{3,}/g,'\n\n');changed();});
+$('wp-note').addEventListener('blur',function(){var p=wproj(WP);if(!p)return;var t=(p.note||'').trim();this.value=t;if(t!==(p.note||'')){p.note=t;changed();}});
 $('wp-rm').addEventListener('click',function(){var b=this;if(!b._arm){b._arm=1;b.textContent='Tap again to remove';setTimeout(function(){b._arm=0;b.textContent='Remove project';},3000);return;}
   b._arm=0;b.textContent='Remove project';var id=WP;D.projects=D.projects.filter(function(p){return p.id!==id;});WP=null;changed();render();sendPreview();toast('Project removed. Publish to update the website.');});
 
